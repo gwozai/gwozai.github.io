@@ -28,6 +28,35 @@ gwozai.github.io/
 └── pages/                       # 管理页面
 ```
 
+## 组件系统
+
+项目使用统一的组件系统来复用公共代码，避免代码重复。
+
+### 已实现的组件
+
+| 组件名称 | 路径 | 说明 |
+|---------|------|------|
+| gwozai-brand | `js/components.js` | 品牌标识组件 |
+
+### 使用组件
+
+在页面底部添加组件引用：
+
+```html
+<!-- Gwozai Components -->
+<div id="gwozai-components"></div>
+<script src="../../js/components.js"></script>
+```
+
+**路径说明：**
+- `index.html`: `js/components.js`
+- `tools/*/xxx.html`: `../../js/components.js`
+- `pages/admin/xxx.html`: `../js/components.js`
+
+### 更新组件
+
+如需修改品牌样式，只需编辑 `js/components.js` 中的组件定义，所有引用该组件的页面会自动更新。
+
 ## 添加新工具的流程
 
 ### 1. 创建工具页面
@@ -52,35 +81,7 @@ gwozai.github.io/
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>工具名称 - Gwozai工具导航</title>
   <style>
-    /* 样式... */
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      min-height: 100vh;
-      padding: 20px;
-    }
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      background: #fff;
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.15);
-      padding: 28px;
-    }
-    .page-header {
-      margin-bottom: 24px;
-      padding-bottom: 16px;
-      border-bottom: 2px solid #f0f0f0;
-    }
-    .page-header h1 { margin: 0 0 8px; font-size: 28px; }
-    .page-header .back-link {
-      display: inline-block;
-      color: #667eea;
-      text-decoration: none;
-      font-size: 14px;
-    }
-    .page-header .back-link:hover { color: #764ba2; }
+    /* 页面样式 */
   </style>
 </head>
 <body>
@@ -92,18 +93,9 @@ gwozai.github.io/
     <!-- 工具内容 -->
   </div>
 
-  <!-- Gwozai Brand -->
-  <div class="gwozai-brand" onclick="window.location.href='../index.html'">
-    <div class="gwozai-logo">
-      <span class="gwozai-text">gwozai</span>
-      <span class="gwozai-dot">.</span>
-      <span class="gwozai-tech">tech</span>
-    </div>
-    <div class="gwozai-tagline">打造实用工具集</div>
-  </div>
-  <style>
-    .gwozai-brand { /* 同其他页面 */ }
-  </style>
+  <!-- Gwozai Components -->
+  <div id="gwozai-components"></div>
+  <script src="../../js/components.js"></script>
 </body>
 </html>
 ```
