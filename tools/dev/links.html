@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>链接转 PowerShell - Gwozai工具导航</title>
+<meta name="description" content="生成批量打开链接、下载文件和检查签名的 PowerShell 命令">
+<style>
+:root{
+  --ink:#192542;
+  --muted:#546582;
+  --line:#dae1ef;
+  --accent:#5147ae;
+  --terminal:#17243e;
+  --pad:clamp(14px,3vw,24px);
+  --mono:14px/1.7 Consolas,Menlo,monospace;
+  scroll-padding-top:76px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fc;color:var(--ink);font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(920px,94%);margin:20px auto 40px}
+.page-header,header,nav,footer,strong,button,aside{display:flex;align-items:center;gap:10px}
+.page-header,nav,footer{justify-content:space-between}
+a{text-decoration:none;color:var(--muted)}
+a:hover,a:focus-visible{color:var(--accent)}
+#gwozai-components .gwozai-brand{position:static;background:transparent;box-shadow:none;border:0;padding:0}
+header{gap:16px;margin:24px 0}
+h1,h2,p{margin:0}
+h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.03em}
+h2{font-size:21px;margin:30px 0 4px}
+p{color:var(--muted);font-size:14px}
+h2+p{margin-bottom:14px}
+svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.logo{width:54px;height:auto;color:white}
+.jump{position:sticky;top:0;z-index:1;background:#f3f6fc;border-bottom:1px solid var(--line);justify-content:flex-start;gap:clamp(12px,4vw,38px)}
+.jump a{padding:13px 0;font-weight:600;border-bottom:3px solid transparent}
+.jump a[aria-current]{color:var(--accent);border-color:currentColor}
+article{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 14px #21396406}
+article nav,footer{padding:14px var(--pad);flex-wrap:wrap}
+strong{font-size:16px}
+strong svg{color:var(--accent)}
+button{cursor:pointer;border:0;background:transparent;color:var(--accent);font-family:inherit;font-size:14px;font-weight:600;line-height:20px;padding:8px 10px;border-radius:8px;justify-content:center}
+button:hover:enabled{background:#f1f0ff}
+button:disabled{cursor:default;opacity:.55}
+button.copy{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:white;min-width:114px}
+button.copy:hover:enabled{background:linear-gradient(135deg,#5163cb,#603a90)}
+:focus-visible{outline:3px solid #8696ff;outline-offset:2px}
+input,textarea{display:block;border:1px solid #cbd5e6;color:inherit;background:#fafbfe;border-radius:8px;font:inherit;padding:10px 12px}
+textarea,.folder{width:calc(100% - 2 * var(--pad));margin:0 auto}
+textarea{min-height:90px;height:140px;resize:vertical}
+#fileLink{height:90px}
+.folder{margin-bottom:12px}
+footer,aside{font-size:13px;color:var(--muted)}
+footer{padding-block:10px 16px;overflow-wrap:anywhere}
+section,code{background:var(--terminal);color:#c3e8d9}
+section nav{color:white;border-bottom:1px solid #ffffff20}
+section strong svg,pre span{color:#91dfff}
+pre,code{display:block;font:var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+pre{padding:16px var(--pad);margin:0;min-height:84px;max-height:36vh;overflow:auto}
+pre:empty:before{content:'等待输入链接…';color:#aabbd5}
+code{border-radius:8px;margin:0 var(--pad) 18px;padding:12px 16px}
+.shortcut+.shortcut,details{border-top:1px solid var(--line)}
+summary{padding:14px var(--pad);color:var(--accent);cursor:pointer;font-weight:600}
+details p{margin:0 var(--pad)}
+.portbar{justify-content:flex-start;background:#f8f9ff;border-bottom:1px solid var(--line)}
+#port{width:94px;padding:6px 10px}
+#portHint{color:var(--muted);font-size:14px}
+#port[aria-invalid=true]{border-color:#b32c25}
+#port[aria-invalid=true]+output{color:#b32c25}
+aside{justify-content:center;margin-top:24px}
+@media(max-width:560px){
+  main{margin-top:14px}
+  header{gap:10px;margin:18px 0 10px}
+  .logo{width:38px}
+  .jump{justify-content:space-between;gap:0;font-size:14px}
+  h2{font-size:19px;margin-top:22px}
+  strong,button{font-size:14px;gap:6px}
+  button{padding:8px 6px}
+  button.copy{min-width:102px}
+  article nav{gap:6px}
+  input,textarea{font-size:16px}
+  pre,code{font-size:13px}
+  footer{gap:4px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="page-header">
+  <a class="back-link" href="../../index.html">← 返回导航</a>
+  <div id="gwozai-components"></div>
+</div>
+<header>
+<svg class="logo" viewBox="0 0 62 56" aria-hidden="true"><path fill="#5147ae" stroke="none" d="M13 4H56Q62 4 61 10L53 47Q52 52 47 52H6Q0 52 1 46L9 9Q10 4 13 4"/><path stroke-width="4" d="m20 16 12 11-17 12M32 39h11"/></svg>
+<div><h1>链接转 PowerShell</h1><p>复制生成的命令，粘贴到 Windows PowerShell 中运行。</p></div>
+</header>
+<nav class="jump" aria-label="页内导航">
+  <a href="#links" aria-current="location">批量打开</a>
+  <a href="#download">下载验签</a>
+  <a href="#common">常用命令</a>
+  <a href="#ports">端口管理</a>
+</nav>
+<h2 id="links">批量打开链接</h2>
+<p>用默认浏览器打开网址，支持从文本和 Markdown 中提取链接。</p>
+<article>
+<nav><strong><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><label for="source">输入链接</label></strong>
+<div style="display:flex"><button id="sample">填入示例</button><button id="clear">清空</button></div></nav>
+<textarea id="source" spellcheck="false" placeholder="粘贴一个或多个网址，也可以粘贴含链接的文字或 Markdown。&#10;https://example.com"></textarea>
+<footer><output id="count" aria-live="polite"></output><span>自动去重，保留原顺序</span></footer>
+<section>
+<nav><strong><svg viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h7"/></svg>PowerShell 命令</strong>
+<button id="copy" class="copy" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">复制命令</span></button></nav>
+<pre id="result"></pre>
+</section>
+</article>
+<h2 id="download">下载文件并检查签名</h2>
+<p>命令会将文件保存到新的临时子目录，显示 SHA-256 和签名信息。请与发布方提供的哈希值和签名者核对。</p>
+<article>
+<nav><strong><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><label for="fileLink">文件链接</label></strong><button id="fileClear">清空</button></nav>
+<textarea id="fileLink" spellcheck="false" placeholder="粘贴单个文件链接，例如 https://example.com/file.dll"></textarea>
+<footer><output id="fileInfo" aria-live="polite"></output></footer>
+<section>
+<nav><strong>PowerShell 命令</strong><button class="copy" id="fileCopy" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">复制命令</span></button></nav>
+<pre id="fileResult"></pre>
+</section>
+<details>
+<summary>从 CMD 打开管理员 PowerShell（可选）</summary>
+<p>下载和检查签名通常无需管理员权限。如需提升权限，请在 CMD 中运行以下命令并确认权限提示。</p>
+<nav><strong>CMD 命令</strong><button class="copy" id="cmdCopy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">复制命令</span></button></nav>
+<code id="cmdLine">powershell.exe -NoProfile -Command "Start-Process powershell.exe -Verb RunAs"</code>
+</details>
+</article>
+<h2 id="common">常用命令</h2>
+<p>打开系统工具、创建文件夹或访问指定路径。</p>
+<article>
+<div class="shortcut">
+<nav><strong>打开环境变量</strong><button class="copy" id="envCmdCopy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">复制命令</span></button></nav>
+<code id="envCmd">Start-Process rundll32.exe -ArgumentList 'sysdm.cpl,EditEnvironmentVariables'</code>
+</div>
+<div class="shortcut">
+<nav><strong>打开回收站</strong><button class="copy" id="binCmdCopy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">复制命令</span></button></nav>
+<code id="binCmd">Start-Process explorer.exe 'shell:RecycleBinFolder'</code>
+</div>
+<div class="shortcut">
+<nav><strong>打开记事本</strong><button class="copy" id="noteCmdCopy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">复制命令</span></button></nav>
+<input class="folder" id="noteName" aria-label="记事本文件名" placeholder="可选，输入文件名，如 工作记录.txt">
+<code id="noteCmd">Start-Process notepad.exe</code>
+</div>
+<div class="shortcut">
+<nav><strong><label for="newName">创建文件夹</label></strong><button class="copy" id="newCopy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">复制命令</span></button></nav>
+<input class="folder" id="newName" placeholder="输入文件夹名称" value="新建文件夹">
+<input class="folder" id="parentDir" aria-label="上级目录" placeholder="上级目录（留空使用 PowerShell 当前目录）">
+<code id="newCmd"></code>
+</div>
+<div class="shortcut">
+<nav><strong><label for="pathC">打开文件夹</label></strong><button class="copy" id="openC"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">复制命令</span></button></nav>
+<input class="folder" id="pathC" value="C:\Program Files" spellcheck="false">
+<code id="cmdC"></code>
+</div>
+<div class="shortcut">
+<nav><strong><label for="pathD">打开文件夹</label></strong><button class="copy" id="openD"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">复制命令</span></button></nav>
+<input class="folder" id="pathD" value="D:\Program Files" spellcheck="false">
+<code id="cmdD"></code>
+</div>
+</article>
+<h2 id="ports">端口管理</h2>
+<p>结束进程会关闭该进程的所有连接，请先保存工作。</p>
+<article>
+<nav class="portbar"><label for="port"><b>本地 TCP 端口</b></label>
+<input id="port" type="text" inputmode="numeric" value="8081" aria-describedby="portHint">
+<output id="portHint" aria-live="polite"></output></nav>
+<div class="shortcut">
+<nav><strong>查看占用端口的进程</strong><button class="copy" id="lookupCmdCopy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">复制命令</span></button></nav>
+<code id="lookupCmd"></code>
+</div>
+<div class="shortcut">
+<nav><strong>结束进程（需确认）</strong><button class="copy" id="stopCmdCopy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">复制命令</span></button></nav>
+<code id="stopCmd"></code>
+</div>
+</article>
+<aside><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>仅在本地处理，不上传链接</aside>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const jumps=[...document.querySelectorAll('.jump a')]
+function updateJump(){
+  const atEnd=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2
+  const current=atEnd?jumps.at(-1):jumps.filter(link=>$(link.hash.slice(1)).getBoundingClientRect().top<=90).pop()||jumps[0]
+  for(const link of jumps){
+    if(link===current)link.setAttribute('aria-current','location')
+    else link.removeAttribute('aria-current')
+  }
+}
+window.addEventListener('scroll',updateJump,{passive:true})
+window.addEventListener('resize',updateJump)
+updateJump()
+const input=$('source'), result=$('result'), copy=$('copy'), label=copy.querySelector('span')
+
+function extract(text){
+  const links=new Map()
+  // Ignore Markdown link labels, which may themselves look like URLs.
+  text=text.replace(/[,;](?=https?:\/\/)/gi,' ').replace(/\[[^\]\n]*\]\(\s*<?(?=https?:\/\/)/gi,' ')
+  for(let match of text.match(/https?:\/\/[^\s<>"`\\，。；：！？、【】（）“”]+/gi)||[]){
+    match=match.replace(/[.,;!]+$/,'')
+    for(const [left,right] of ['()','[]','{}']){
+      while(match.endsWith(right)&&match.split(right).length>match.split(left).length) match=match.slice(0,-1)
+    }
+    try{
+      const url=new URL(match)
+      if(!url.hostname) continue
+      // Encode PowerShell quotation characters, including typographic quotes.
+      if(!links.has(url.href)) links.set(url.href,match.replace(/'/g,'%27').replace(/[‘’‚‛]/g,encodeURIComponent))
+    }catch{}
+  }
+  return [...links.values()]
+}
+function render(){
+  const links=extract(input.value)
+  $('count').textContent=links.length||!input.value.trim()? `已识别 ${links.length} 个链接`:'未识别到链接，请使用 http:// 或 https:// 开头的网址'
+  copy.disabled=!links.length
+  $('clear').disabled=!input.value
+  $('sample').disabled=!!input.value
+  label.textContent='复制命令'
+  result.replaceChildren()
+  links.forEach((link,i)=>{
+    const verb=document.createElement('span')
+    verb.textContent=(i?'; ':'')+'Start-Process '
+    result.append(verb,"'"+link+"'")
+  })
+}
+input.oninput=render
+$('sample').onclick=()=>{input.value='[项目资料](https://example.com/docs)\n会议记录 https://example.com/notes?id=12&lang=zh\nhttps://example.com/docs';render()}
+$('clear').onclick=()=>{input.value='';render();input.focus()}
+function bindCopy(copy,result){
+const label=copy.querySelector('span')
+let timer
+copy.onclick=async()=>{
+  const command=result.textContent
+  let ok=false
+  try{await navigator.clipboard.writeText(command);ok=true}
+  catch{
+    const selection=getSelection()
+    selection.selectAllChildren(result)
+    try{ok=document.execCommand('copy')}catch{}
+    if(ok)selection.removeAllRanges()
+  }
+  if(command!==result.textContent)return
+  label.textContent=ok?'已复制':'请手动复制选中内容'
+  clearTimeout(timer)
+  timer=setTimeout(()=>label.textContent='复制命令',2400)
+}
+ }
+bindCopy(copy,result)
+bindCopy($('cmdCopy'),$('cmdLine'))
+bindCopy($('fileCopy'),$('fileResult'))
+const fileInput=$('fileLink')
+function renderFile(){
+  const links=extract(fileInput.value)
+  const ready=links.length===1
+  $('fileClear').disabled=!fileInput.value
+  $('fileCopy').disabled=!ready
+  $('fileCopy').querySelector('span').textContent='复制命令'
+  $('fileResult').textContent=''
+  if(!ready){
+    $('fileInfo').textContent=links.length?'一次仅支持一个文件链接':'请输入一个 HTTP 或 HTTPS 链接'
+    return
+  }
+  const url=new URL(links[0])
+  let name=url.pathname.split('/').pop()
+  try{name=decodeURIComponent(name)}catch{}
+  name=name.replace(/[^a-zA-Z0-9_.一-龥-]/g,'_').slice(-100).replace(/[.]+$/,'')
+  if(!name)name='download.bin'
+  if(/^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\.|$)/i.test(name))name='_'+name
+  $('fileInfo').textContent='文件名  '+name+(url.protocol==='http:'?'　HTTP 未加密，文件可能在传输中被篡改。':'')
+  const uri=url.href.replace(/'/g,'%27')
+  $('fileResult').textContent=`& { $ErrorActionPreference = 'Stop'; $dir = New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())); $file = Join-Path $dir.FullName '${name}'; Invoke-WebRequest -UseBasicParsing -Uri '${uri}' -OutFile $file; Get-FileHash -LiteralPath $file -Algorithm SHA256 | Format-List Path,Hash; Get-AuthenticodeSignature -LiteralPath $file | Format-List Status,StatusMessage,SignerCertificate }`
+}
+fileInput.oninput=renderFile
+$('fileClear').onclick=()=>{fileInput.value='';renderFile();fileInput.focus()}
+renderFile()
+render()
+
+for(const id of ['envCmd','binCmd','noteCmd','lookupCmd','stopCmd']) bindCopy($(id+'Copy'),$(id))
+const quotePS=value=>"'"+value.replace(/['‘’‚‛]/g,ch=>ch+ch)+"'"
+const validName=value=>value && !/[\\/:"<>|?*\x00-\x1f]|\.$|^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i.test(value)
+bindCopy($('newCopy'),$('newCmd'))
+function updateShortcut(id,command,error){
+  $(id+'Cmd').textContent=command||error
+  const button=$(id==='new'?'newCopy':'noteCmdCopy')
+  button.disabled=!command
+  button.querySelector('span').textContent='复制命令'
+}
+$('noteName').oninput=()=>{
+  const name=$('noteName').value.trim()
+  updateShortcut('note',!name?'Start-Process notepad.exe':validName(name)?'notepad.exe '+quotePS(name):'', '请输入有效的文件名')
+}
+$('newName').oninput=$('parentDir').oninput=()=>{
+  const name=$('newName').value.trim()
+  const parent=$('parentDir').value.trim().replace(/^"(.*)"$/,'$1')||'.'
+  if(!validName(name))return updateShortcut('new','','请输入有效的文件夹名称')
+  if(parent!=='.'&&!/^(?:[a-z]:\\|\\\\)[^"<>|?*\x00-\x1f]*$/i.test(parent))return updateShortcut('new','','请填写完整的上级目录路径，或留空')
+  updateShortcut('new','New-Item -ItemType Directory -Path '+quotePS(parent)+' -Name '+quotePS(name))
+}
+$('noteName').oninput()
+$('newName').oninput()
+for(const drive of ['C','D']){
+  const path=$('path'+drive), button=$('open'+drive), code=$('cmd'+drive)
+  bindCopy(button,code)
+  path.oninput=()=>{
+    const value=path.value.trim().replace(/^"(.*)"$/,'$1')
+    button.disabled=!/^(?:[A-Za-z]:\\|\\\\)[^"<>|?*\x00-\x1F]*$/.test(value)
+    button.querySelector('span').textContent='复制命令'
+    const literal=value.replace(/['‘’‚‛]/g, ch=>ch+ch)
+    code.textContent=button.disabled?'请输入完整的 Windows 文件夹路径':"& { $folder = '"+literal+"'; if (Test-Path -LiteralPath $folder -PathType Container) { Invoke-Item -LiteralPath $folder } else { Write-Warning 'Folder not found' } }"
+  }
+  path.oninput()
+}
+function renderPort(){
+  const raw=$('port').value.trim()
+  const port=Number(raw)
+  const valid=/^[0-9]{1,5}$/.test(raw)&&port>=1&&port<=65535
+  $('port').setAttribute('aria-invalid',String(!valid))
+  $('portHint').textContent=valid?'仅匹配本机正在监听的 TCP 端口':'请输入 1 到 65535 之间的整数'
+  for(const id of ['lookupCmd','stopCmd']){
+    $(id).textContent=''
+    $(id+'Copy').disabled=!valid
+    $(id+'Copy').querySelector('span').textContent='复制命令'
+  }
+  if(!valid)return
+  const query=`Get-NetTCPConnection -State Listen -ErrorAction Stop | Where-Object { $_.LocalPort -eq ${port} }`
+  const wrap=action=>`& { $listeners = ${query}; if (!$listeners) { Write-Host 'No TCP listener on port ${port}' } else { ${action} } }`
+  $('lookupCmd').textContent=wrap("$listeners | Select-Object LocalAddress,LocalPort,OwningProcess,@{Name='ProcessName';Expression={(Get-Process -Id $_.OwningProcess).ProcessName}} | Format-Table -AutoSize")
+  $('stopCmd').textContent=wrap("$listeners | Select-Object -ExpandProperty OwningProcess -Unique | ForEach-Object { $proc = Get-Process -Id $_ -ErrorAction Stop; $proc | Format-Table Id,ProcessName; $proc | Stop-Process -Confirm }")
+}
+$('port').oninput=renderPort
+renderPort()
+</script>
+<script src="../../js/components.js"></script>
+</body>
+</html>

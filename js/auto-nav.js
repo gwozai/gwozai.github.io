@@ -31,6 +31,7 @@ class AutoNav {
             'dev': [
                 { file: 'conda_path_generator.html', title: 'Conda路径生成器', desc: 'Conda环境变量配置生成工具' },
                 { file: 'env-command-generator.html', title: '环境变量命令生成器', desc: 'PowerShell环境变量一行命令生成工具，支持Java、Maven、Tomcat、MySQL' },
+                { file: 'links.html', title: '链接转 PowerShell', desc: '生成批量打开链接、下载文件和检查签名的 PowerShell 命令' },
                 { file: 'java_env.html', title: 'Java环境配置', desc: 'Java环境变量生成工具' },
                 { file: 'java_powershell.html', title: 'Java PowerShell工具', desc: 'Java相关PowerShell脚本' },
                 { file: 'mysql-setup.html', title: 'MySQL安装配置', desc: 'MySQL数据库安装配置指南' },
@@ -196,6 +197,7 @@ const icons = {
     default: ['#7e91af','#46536b','M4 4h16v16H4zM4 9h16M10 9v11'],
     'conda_path_generator.html': ['#59de98','#03965a','M20 8a9 9 0 1 0 0 8M15 8h5V3M9 12h6'],
     'env-command-generator.html': ['#58667c','#141722','m5 6 6 6-6 6m8 0h6'],
+    'links.html': ['#61bcff','#145edf','m6 6 6 6-6 6m7 0h6'],
     'java_env.html': ['#ffb45b','#fd5429','M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h2a3 3 0 0 1-2 6M4 22h14M9 7c-3-3 3-3 0-6m5 6c-3-2 2-3 0-5'],
     'java_powershell.html': ['#61bcff','#1761ec','m7 6 6 6-6 6m6 0h5M4 4h16'],
     'mysql-setup.html': ['#53d3ef','#0372bf','M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0'],
