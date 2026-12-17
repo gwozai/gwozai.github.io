@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Lolicon API v2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#192f53;font:14px/1.55 system-ui,"PingFang SC",sans-serif;--blue:#2562df;--line:#dde5f0}button,input,select,textarea{font:inherit;color:inherit}button,summary,select,input[type=checkbox]{cursor:pointer}button,a{color:var(--blue);background:none;border:0;text-decoration:none}button:hover,a:hover{filter:brightness(.82)}button:disabled{opacity:.6;cursor:wait}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:68px;padding:0 3%;background:white;border-bottom:1px solid var(--line)}strong{font-size:21px;letter-spacing:2px}small,.muted{color:#627694;font-size:13px}main{max-width:1600px;margin:auto;display:grid;grid-template-columns:310px minmax(0,1fr);gap:28px;padding:26px 3%}form{background:white;border:1px solid var(--line);border-radius:18px;padding:21px;align-self:start}h2{font-size:19px;margin:0}label,summary{font-weight:550}form>label,details label{display:block;margin-top:16px}input:not([type=checkbox]),select,textarea,pre{display:block;width:100%;min-width:0;margin-top:6px;border:1px solid #d4deec;background:#fbfcff;border-radius:9px;padding:9px;font-weight:400}textarea{resize:vertical}::placeholder{color:#8898b2}input[type=checkbox]{accent-color:var(--blue);width:16px;height:16px;vertical-align:middle;margin:0 5px 2px 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.pair>*{min-width:0}details{border-top:1px solid var(--line);padding:14px 0}summary{color:#354c71}.sizes{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 17px}.sizes label{font-size:13px;cursor:pointer;padding:5px 10px;border-radius:7px;background:#f0f4fa;color:#546584;border:1px solid transparent}.sizes input{position:absolute;opacity:0}.sizes label:has(:checked){background:#e8f0ff;color:#1658dd;border-color:#8fb3ff}.sizes label:focus-within{outline:2px solid}.primary{border-radius:10px;background:var(--blue);color:white;font-weight:600;padding:12px 18px;width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}section{min-width:0}.hero{position:relative;background:#c9ebff;overflow:hidden;border-radius:18px;padding:30px 4%;height:170px;display:flex;justify-content:center;flex-direction:column}.hero svg{position:absolute;inset:0;width:100%;height:100%}h1,.hero span{position:relative;margin:0;color:#13386e}h1{font-size:32px;letter-spacing:2px;margin-bottom:5px}nav{margin:25px 0 16px;flex-wrap:wrap}#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{background:white;padding:0;border-radius:14px;overflow:hidden;color:inherit;text-align:left;border:1px solid var(--line)}.card:hover{filter:none;box-shadow:0 6px 22px #13386e18}.pic{grid-template-rows:minmax(0,1fr);display:grid;place-items:center;aspect-ratio:1.04;background:#e4ecf7;color:#566d91;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover;min-height:0;transition:transform .3s}.card:hover img{transform:scale(1.035)}.info{padding:12px 15px}.info>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info small{margin-top:4px}dialog{border:0;border-radius:18px;width:min(920px,95vw);max-height:94dvh;color:inherit;padding:20px;overflow-wrap:anywhere}dialog::backdrop{background:#081834b8}#full img{max-width:100%;max-height:65dvh;display:block;margin:auto}#full{margin:14px auto;text-align:center}#links{display:flex;gap:14px;flex-wrap:wrap}#hint{color:#99411d}#grid.large{grid-template-columns:1fr}.large .pic{aspect-ratio:auto;min-height:100px}.large img{max-height:72vh;object-fit:contain}main.folded{grid-template-columns:minmax(0,1fr)}
+main.folded form{display:none}
+.retry{display:inline-block;padding:7px 15px;background:white;border-radius:9px;color:var(--blue);margin-top:8px}
+.failed{text-align:center;padding:16px 0}
+@media(max-width:380px){header,header .row{gap:3px}header button{padding:2px;font-size:12px}}
+@media(max-width:1080px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{gap:18px;grid-template-columns:280px minmax(0,1fr)}}
+@media(max-width:760px){header{height:58px}header small{display:none}main{display:block;padding:14px}form{display:none;margin-bottom:16px}form.open,#filters{display:block}.hero{height:118px}.hero span{font-size:12px;max-width:52%}h1{font-size:23px}#grid{gap:10px}.info{padding:9px}nav{gap:5px;margin:16px 0}nav h2{font-size:16px}nav button{padding:2px}nav small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.pic img{transition:none}}
+#transfer{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px;scroll-margin-top:12px}
+#transfer .row{flex-wrap:wrap}
+#transfer textarea{font:13px/1.55 ui-monospace,monospace;overflow-wrap:anywhere;margin:10px 0}
+#cmd{background:#163250;color:#e2f5ff;padding:12px}
+#transfer .primary{width:auto;padding:8px 15px}
+#feedback,#error{display:block;margin:6px 0}
+#error{color:#a34022}
+#transfer label{font-size:13px}
+#transfer hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+@media(max-width:760px){header strong{font-size:15px;letter-spacing:0}}
+@media(max-width:380px){header strong{font-size:13px}}
+</style>
+<header><div class="row"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2562df"/><path fill="white" d="M5 18 31 7 21 30 16 20 26 11 13 19Z"/></svg><strong>Lolicon API v2</strong><small>插画浏览器</small></div><div class="row"><button id="filters" aria-controls="panel">筛选参数</button><button id="inspect">〈/〉 请求详情</button></div></header>
+<main>
+<form id="panel">
+<div class="row"><h2>筛选参数</h2><button id="fold" type="button">收起 ‹</button><button type="reset">重置</button></div>
+<label>关键词 <small>keyword</small><input name="keyword" placeholder="搜索标题、作者或标签"></label>
+<label>标签组合 <small>tag</small><textarea name="tag" rows="2" placeholder="天空 | 云&#10;风景"></textarea></label>
+<small>每行需同时满足，行内用 | 表示任选</small>
+<label>画师 UID<input name="uid" inputmode="text" placeholder="多个 ID 用逗号分隔"></label>
+<div class="pair"><label>返回数量<input name="num" type="number" min="1" max="20" value="6" required></label>
+<label>内容分级<select name="r18"><option value="0">全年龄</option><option value="2">混合</option><option value="1">仅 R18</option></select></label></div>
+<small id="rating" hidden>仅限成年人，R18 图片将直接显示。</small>
+<label>画面比例 <small>aspectRatio</small><select name="aspectRatio"><option value="">不限比例</option><option value="gt1">横图</option><option value="lt1">竖图</option><option value="eq1">正方形</option><option value="gt1.7lt1.8">约 16∶9</option><option value="gte1.777lte1.778">精确 16∶9 范围</option><option value="custom">自定义表达式</option></select></label>
+<div id="ratioBox" hidden><input name="ratio" aria-label="自定义比例" placeholder="如 gte1.2lt2"></div>
+<label>图片尺寸 <small>size · 可多选</small></label>
+<div class="sizes" id="sizes"></div>
+<div class="row" style="margin-bottom:17px"><label><input type="checkbox" name="excludeAI">排除 AI 生成</label></div>
+<details><summary>上传日期与高级参数</summary>
+<label>上传起始日 · dateAfter<input type="date" name="dateAfter"></label>
+<label>上传截止日 · dateBefore<input type="date" name="dateBefore"></label>
+<label><input type="checkbox" name="dsc">禁用缩写转换 · dsc</label>
+<label>图片代理 · proxy<select name="proxy"><option value="">接口默认</option><option value="false">关闭代理（原站可能拒绝加载）</option><option>https://i.pixiv.re/{{path}}</option><option value="custom">自定义模板</option></select></label>
+<div id="proxyBox" hidden><textarea aria-label="代理模板" name="template" placeholder="https://i.pixiv.re/{{path}}"></textarea><small>{{pid}} {{p}} {{uid}} {{ext}} {{datePath}} {{path}}</small></div>
+<label>请求方式<select name="methodType"><option>GET</option><option>POST</option></select></label>
+<div id="postBox" hidden><label>POST 标签格式<select name="format"><option>二维数组</option><option>一维数组</option></select></label></div>
+</details>
+<button class="primary" id="go">复制 cURL 命令</button>
+</form>
+<section>
+<div class="hero">
+<svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="sky" x2="1" y2=".25"><stop stop-color="#e1f5ff"/><stop offset="1" stop-color="#75bbff"/></linearGradient><g id="cloud" fill="#fff"><path d="M0 80Q15 60 45 63Q49 38 85 42C106 -12 174 -13 188 34Q222 23 236 56Q270 49 287 80Z"/></g></defs>
+<path fill="url(#sky)" d="M0 0H1000V200H0Z"/>
+<circle cx="875" cy="86" r="48" fill="#fff1b6"/>
+<use href="#cloud" transform="translate(770 57) scale(1.35)"/><use href="#cloud" transform="translate(327 100) scale(.75)" opacity=".8"/><use href="#cloud" transform="translate(560 115) scale(1.2)" opacity=".65"/>
+<path fill="#84bdef" d="M200 200 486 147 550 168 680 129 765 165 917 115 1000 156V200Z"/>
+<path fill="#498bdf" d="M370 200 612 170 718 181 848 146 902 153 1000 124V200Z"/>
+<path fill="#275cb4" d="M660 200 873 170 910 178 1000 150V200Z"/>
+<path d="M295 199Q525 173 530 89C533 39 453 82 509 115Q554 145 649 80" stroke="white" fill="none" stroke-width="2.4" stroke-dasharray="7 7"/>
+<path fill="#fff" d="M604 59 777 22 685 113 660 77Z"/><path fill="#3677df" d="M660 77 777 22 648 71 639 106Z"/><path fill="#184888" d="M639 106 660 77 668 89Z"/>
+</svg>
+<h1>插画漫游</h1><span>复制命令，执行后粘贴结果看图。</span></div>
+<div id="transfer">
+<div class="row"><h2>1. 在终端执行</h2><button class="primary" id="copy">复制 cURL</button></div>
+<textarea id="cmd" aria-label="cURL 命令" readonly rows="3" spellcheck="false"></textarea>
+<label><input type="checkbox" id="autoCopy" checked>Mac 执行后自动复制结果（pbcopy）</label>
+<small role="status" id="feedback"></small>
+<hr>
+<div class="row"><h2>2. 粘贴结果</h2><button id="read">解析 JSON</button></div>
+<textarea id="paste" rows="3" aria-label="JSON 响应" placeholder="在这里粘贴完整 JSON，自动显示图片" spellcheck="false"></textarea>
+<small>再次执行命令并粘贴即可换一批。仅粘贴可信响应，图片由浏览器联网加载。</small>
+<div id="error" role="alert"></div>
+</div>
+<nav id="gallery"><div class="row"><h2>插画画廊</h2><small id="status" role="status"></small></div><div class="row"><button id="layout">大图模式</button></div></nav>
+<p id="hint" role="alert"></p><div id="grid"></div>
+</section></main>
+<dialog id="viewer"><div class="row"><button id="prev">‹ 上一张</button><b id="count"></b><button id="next">下一张 ›</button><button onclick="this.closest('dialog').close()">关闭 ✕</button></div><div id="full"></div><h2 id="titleText"></h2><p id="meta"></p><p class="muted" id="tags"></p><div id="links"></div></dialog>
+<dialog id="debug"><div class="row"><h2>当前参数生成的请求</h2><button onclick="this.closest('dialog').close()">关闭 ✕</button></div><pre id="request"></pre><h2>最近一次响应</h2><pre id="response">暂无</pre></dialog>
+<script>
+const $=id=>document.getElementById(id), form=$('panel'), fields=form.elements, val=k=>fields[k].value.trim()
+
+const endpoint='https://api.lolicon.app/setu/v2'
+const sizes=['regular','original','small','thumb','mini']
+$('sizes').innerHTML=sizes.map((s,i)=>'<label><input type="checkbox" name="size" value="'+s+'" '+(i?'':'checked')+'>'+s+'</label>').join('')
+function sync(){
+ $('rating').hidden=val('r18')==='0'
+ $('ratioBox').hidden=val('aspectRatio')!=='custom'
+ $('proxyBox').hidden=val('proxy')!=='custom'
+ $('postBox').hidden=val('methodType')!=='POST'
+ updateCommand()
+}
+form.onchange=sync
+form.onreset=()=>setTimeout(()=>{sync();$('hint').textContent=''},0)
+const narrow=matchMedia('(max-width:760px)')
+function panelVisible(open){
+ form.classList.toggle('open',open)
+ form.parentElement.classList.toggle('folded',!open)
+ $('filters').textContent=open?'收起筛选':'展开筛选'
+ $('filters').setAttribute('aria-expanded',String(open))
+}
+$('filters').onclick=()=>panelVisible(!form.classList.contains('open'))
+$('fold').onclick=()=>{panelVisible(false);$('filters').focus()}
+form.addEventListener('invalid',()=>panelVisible(true),true)
+narrow.onchange=()=>panelVisible(!narrow.matches)
+panelVisible(!narrow.matches)
+function build(method=val('methodType')){
+ const post=method==='POST'
+ const p={num:+val('num'),r18:+val('r18')}
+ const selected=new FormData(form).getAll('size')
+ if(!selected.length)throw Error('请至少选择一个图片尺寸')
+ p.size=selected.length===1?selected[0]:selected
+ if(val('keyword'))p.keyword=val('keyword')
+ if(val('uid')){
+ const ids=val('uid').split(/[，,\s]+/).map(Number)
+ if(ids.some(n=>!Number.isSafeInteger(n)||n<1))throw Error('UID 请填写正整数')
+ p.uid=ids.length===1?ids[0]:ids
+ }
+ const groups=val('tag').split('\n').map(line=>line.split(/[|｜]/).map(s=>s.trim()).filter(Boolean)).filter(g=>g.length)
+ if(groups.length)p.tag=post&&fields.format.selectedIndex===0?groups:groups.map(g=>g.join('|'))
+ for(const k of ['aspectRatio','proxy']){
+ if(!val(k))continue
+ p[k]=val(k)==='custom'?val(k==='proxy'?'template':'ratio'):val(k)
+ if(!p[k])throw Error('请填写自定义 '+k)
+ }
+ if(post&&p.proxy==='false')p.proxy=false
+ for(const k of ['dsc','excludeAI'])if(fields[k].checked)p[k]=true
+ if(val('dateAfter'))p.dateAfter=+new Date(val('dateAfter')+'T00:00:00')
+ if(val('dateBefore'))p.dateBefore=+new Date(val('dateBefore')+'T23:59:59.999')
+ if(p.dateAfter>p.dateBefore)throw Error('起始日不能晚于截止日')
+ const q=new URLSearchParams()
+ for(const [k,v] of Object.entries(p))for(const x of [].concat(v))q.append(k,x)
+ return {method,suffix:post?'':'?'+q,body:post?JSON.stringify(p,null,2):undefined}
+}
+$('inspect').onclick=()=>{
+ try{const r=build();$('request').textContent=r.method+' '+endpoint+r.suffix+'\n'+(r.body||'')}
+ catch(e){$('request').textContent=e.message}
+ $('debug').showModal()
+}
+let items=[],idx=0
+function add(parent,tag,str,cls=''){
+ const el=document.createElement(tag);el.className=cls;el.textContent=str;parent.append(el);return el
+}
+function urls(e){
+ return sizes.map(s=>[s,e.urls?.[s]]).filter(([,url])=>/^https?:\/\//i.test(url))
+}
+function picture(box,e,retry=false){
+ box.replaceChildren()
+ const sources=urls(e)
+ const card=box.closest('.card')
+ if(card)card.removeAttribute('data-failed')
+ if(!sources.length){box.textContent='无可用图片';return}
+ const img=new Image()
+ img.alt=e.title||'插画'
+ img.loading=retry?'eager':'lazy'
+ let i=0
+ function attempt(){
+   const url=new URL(sources[i][1])
+   if(retry&&!url.search)url.searchParams.set('_retry',Date.now())
+   img.src=url.href
+ }
+ img.onerror=()=>{
+   if(img.parentNode!==box)return
+   if(++i<sources.length){attempt();return}
+   box.replaceChildren()
+   const message=add(box,'div','','failed')
+   add(message,'div','图片加载失败')
+   const action=add(message,card?'span':'button','↻ 重试','retry')
+   if(card)card.dataset.failed='true'
+   else action.onclick=()=>picture(box,e,true)
+ }
+ const loading=add(box,'span','加载中…')
+ img.onload=()=>loading.remove()
+ img.style.display='block'
+ loading.style.position='absolute'
+ box.style.position='relative'
+ box.append(img)
+ attempt()
+}
+function show(i){
+ idx=(i+items.length)%items.length
+ const e=items[idx]
+ $('count').textContent=(idx+1)+' / '+items.length
+ $('titleText').textContent=(e.r18?'[R18] ':'')+e.title
+ $('meta').textContent=e.author+' · UID '+e.uid+' · PID '+e.pid+' · '+e.width+' × '+e.height+' · '+new Date(e.uploadDate).toLocaleDateString()+(e.aiType===2?' · AI 生成':'')
+ $('tags').textContent=(e.tags||[]).map(t=>'#'+t).join('  ')
+ $('links').replaceChildren()
+ for(const [s,url] of urls(e)){
+ const a=add($('links'),'a',s+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer'
+ }
+ if(!$('viewer').open)$('viewer').showModal()
+ picture($('full'),e)
+}
+$('prev').onclick=()=>show(idx-1);$('next').onclick=()=>show(idx+1)
+$('viewer').onkeydown=e=>{if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)}
+$('layout').onclick=()=>{$('layout').textContent=$('grid').classList.toggle('large')?'网格模式':'大图模式'}
+function render(json,rating,source,elapsed){
+ if(!Array.isArray(json?.data)||json.data.some(e=>!e||typeof e.r18!=='boolean'||(e.tags&&!Array.isArray(e.tags))))throw Error('接口返回的数据格式异常。')
+
+ $('response').textContent=source+'\n'+JSON.stringify(json,null,2)
+ items=json.data.filter(e=>rating==='2'||e.r18===(rating==='1'))
+ $('status').textContent=items.length+' 张 · '+elapsed
+ $('grid').replaceChildren()
+ $('hint').textContent=json.error||(!items.length?(json.data.length?'没有符合当前内容分级的作品。':'接口没有返回作品，请减少筛选条件。'):'')
+ items.forEach((e,i)=>{
+ const card=add($('grid'),'button','','card')
+ picture(add(card,'div','','pic'),e)
+ const info=add(card,'div','','info')
+ add(info,'b',(e.r18?'[R18] ':'')+(e.title||'无题'));add(info,'small',e.author+' · '+e.width+' × '+e.height)
+ card.onclick=()=>card.dataset.failed?picture(card.querySelector('.pic'),e,true):show(i)
+ })
+ if(narrow.matches)panelVisible(false)
+
+}
+function quoteShell(value){
+ return "'"+value.split("'").join("'\\''")+"'"
+}
+function updateCommand(){
+ $('feedback').textContent=''
+ try{
+  if(!fields.num.validity.valid)throw Error('数量需为 1 到 20 之间的整数')
+  const r=build()
+  let cmd='curl -sS --max-time 30 -H '+quoteShell('Accept: application/json')
+  if(r.body)cmd+=' -H '+quoteShell('Content-Type: application/json')+' --data-raw '+quoteShell(JSON.stringify(JSON.parse(r.body)))
+  cmd+=' '+quoteShell(endpoint+r.suffix)
+  if($('autoCopy').checked)cmd+=' | pbcopy'
+  $('cmd').value=cmd
+  $('copy').disabled=false
+ }catch(e){
+  $('cmd').value=''
+  $('feedback').textContent=e.message
+  $('copy').disabled=true
+ }
+}
+async function copyCommand(){
+ updateCommand()
+ if(!$('cmd').value)return
+ try{await navigator.clipboard.writeText($('cmd').value)}
+ catch{
+  $('cmd').focus()
+  $('cmd').select()
+  if(!document.execCommand('copy')){
+   $('feedback').textContent='命令已选中，请手动复制。'
+   return
+  }
+ }
+ $('feedback').textContent=$('autoCopy').checked?'已复制。在 Mac 终端执行后，直接回来粘贴。':'已复制。在终端执行后，复制完整 JSON。'
+}
+$('copy').onclick=copyCommand
+$('autoCopy').onchange=updateCommand
+form.oninput=updateCommand
+form.onsubmit=e=>{
+ e.preventDefault()
+ if(narrow.matches)panelVisible(false)
+ $('transfer').scrollIntoView({block:'start'})
+ copyCommand()
+}
+function importResponse(){
+ const raw=$('paste').value.trim()
+ $('error').textContent=''
+ if(!raw)return
+ try{
+  const data=JSON.parse(raw)
+  if(data?.error&&!data.data?.length)throw Error(String(data.error))
+  render(data,val('r18'),'粘贴的响应','已导入')
+  $('paste').value=''
+  $('paste').placeholder='粘贴下一批 JSON 即可替换当前画廊'
+  $('gallery').scrollIntoView({block:'start'})
+ }catch(e){
+  $('error').textContent=e instanceof SyntaxError?'请粘贴完整的 JSON 响应，去掉命令和终端提示符。':e.message
+ }
+}
+$('paste').oninput=importResponse
+$('paste').onpaste=e=>{
+ const text=e.clipboardData?.getData('text/plain')
+ if(!text)return
+ e.preventDefault()
+ $('paste').value=text
+ importResponse()
+}
+$('read').onclick=importResponse
+sync()
+</script>
+<div id="gwozai-components"></div>
+<script src="../../js/components.js"></script>
+</html>
