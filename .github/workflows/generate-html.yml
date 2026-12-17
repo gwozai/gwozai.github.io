@@ -27,7 +27,7 @@ jobs:
           cp -R index.html manifest.json service-worker.js sitemap.xml archive assets components css js pages tools videos _site/
           python3 scripts/build_navigation.py _site
           node -e "console.log(new (require('./_site/js/auto-nav.js'))().getStats())"
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: _site
