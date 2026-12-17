@@ -182,9 +182,6 @@ const GwozaiComponents = {
         // 加载 HTML
         const element = this.loadHTML(component);
         
-        // 加载脚本
-        this.loadScript(component.script);
-        
         return element;
     },
 
@@ -204,6 +201,8 @@ const GwozaiComponents = {
             const element = this.loadComponent(name);
             if (element) {
                 container.appendChild(element);
+                // 组件脚本需要查询已挂载的元素。
+                this.loadScript(this.components[name].script);
             }
         }
     }

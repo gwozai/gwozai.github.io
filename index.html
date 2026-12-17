@@ -1,311 +1,50 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gwozai 工具导航 - 智能工具集合</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-        .container { 
-            max-width: 1200px; 
-            margin: 0 auto; 
-        }
-        .header {
-            text-align: center;
-            margin-bottom: 40px;
-            color: white;
-        }
-        .header h1 {
-            font-size: 3em;
-            margin-bottom: 10px;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
-        }
-        .header p {
-            font-size: 1.2em;
-            opacity: 0.9;
-        }
-        .stats {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin: 30px 0;
-            flex-wrap: wrap;
-        }
-        .stat-item {
-            background: rgba(255,255,255,0.2);
-            padding: 15px 25px;
-            border-radius: 25px;
-            color: white;
-            text-align: center;
-            backdrop-filter: blur(10px);
-        }
-        .stat-number {
-            display: block;
-            font-size: 1.8em;
-            font-weight: bold;
-        }
-        .quick-links {
-            text-align: center;
-            margin: 30px 0;
-        }
-        .quick-link {
-            display: inline-block;
-            margin: 0 10px;
-            padding: 10px 20px;
-            background: rgba(255,255,255,0.9);
-            color: #333;
-            text-decoration: none;
-            border-radius: 25px;
-            transition: all 0.3s ease;
-            font-weight: 500;
-        }
-        .quick-link:hover {
-            background: white;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-        #auto-nav {
-            background: rgba(255,255,255,0.95);
-            border-radius: 20px;
-            padding: 30px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-        .footer {
-            text-align: center;
-            margin-top: 40px;
-            color: white;
-            opacity: 0.8;
-        }
-        .search-container {
-            max-width: 600px;
-            margin: 0 auto 30px auto;
-            position: relative;
-        }
-        #search-input {
-            width: 100%;
-            padding: 15px 20px;
-            font-size: 16px;
-            border: none;
-            border-radius: 25px;
-            background: rgba(255,255,255,0.9);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
-        }
-        #search-input:focus {
-            outline: none;
-            background: white;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-            transform: translateY(-2px);
-        }
-        #search-results {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-            max-height: 300px;
-            overflow-y: auto;
-            z-index: 1000;
-            display: none;
-        }
-        .search-result-item {
-            padding: 12px 20px;
-            cursor: pointer;
-            border-bottom: 1px solid #f0f0f0;
-            transition: background 0.2s ease;
-        }
-        .search-result-item:hover {
-            background: #f8f9fa;
-        }
-        .search-result-item:last-child {
-            border-bottom: none;
-        }
-        .search-highlight {
-            background: #fff3cd;
-            padding: 2px 4px;
-            border-radius: 3px;
-        }
-        @media (max-width: 768px) {
-            .header h1 { font-size: 2em; }
-            .stats { gap: 15px; }
-            .stat-item { padding: 10px 15px; }
-            #auto-nav { padding: 20px; margin: 0 10px; }
-            .search-container { margin: 0 10px 30px 10px; }
-        }
-    </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gwozai 工具导航</title>
+    <link rel="stylesheet" href="css/navigation.css">
 </head>
 <body>
-    <div class="container">
-        <!-- 页面标题 -->
-        <div class="header">
-            <h1>🚀 Gwozai 工具导航</h1>
-            <p>一站式智能工具集合，提升效率从这里开始</p>
-        </div>
-
-        <!-- 统计信息 -->
-        <div class="stats">
-            <div class="stat-item">
-                <span class="stat-number" id="total-tools">14</span>
-                <span>个工具</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number">5</span>
-                <span>个分类</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number">∞</span>
-                <span>种可能</span>
-            </div>
-        </div>
-
-        <!-- 搜索功能 -->
-        <div class="search-container">
-            <input type="text" id="search-input" placeholder="🔍 搜索工具..." />
-            <div id="search-results"></div>
-        </div>
-
-        <!-- 快速链接 -->
-        <div class="quick-links">
-            <a href="#" onclick="createNewTool()" class="quick-link">➕ 创建工具</a>
-        </div>
-
-        <!-- 自动生成的工具导航 -->
-        <div id="auto-nav">
-            <div style="text-align: center; padding: 40px; color: #666;">
-                <div style="font-size: 2em; margin-bottom: 10px;">🔄</div>
-                <p>正在加载工具导航...</p>
+    <header class="glass">
+        <a class="brand" href="./index.html">
+            <svg viewBox="0 0 28 28" aria-hidden="true" fill="currentColor" stroke="none">
+                <rect y="2" width="12" height="12" rx="4"/><rect y="16" width="12" height="12" rx="4"/>
+                <rect x="14" y="16" width="12" height="12" rx="4"/>
+                <rect x="15" y="1" width="12" height="12" rx="4" transform="rotate(18 21 7)"/>
+            </svg>Gwozai
+        </a>
+        <nav aria-label="工具分类"></nav>
+        <button class="create" onclick="document.querySelector('dialog').showModal()">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>创建工具
+        </button>
+    </header>
+    <main>
+        <h1>工具导航</h1>
+        <label class="search glass">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input id="search-input" type="search" placeholder="搜索工具名称或功能" autocomplete="off" aria-label="搜索工具名称或功能">
+            <kbd>⌘ K</kbd>
+        </label>
+        <div class="toolbar">
+            <h2 aria-live="polite"></h2>
+            <div class="views glass" role="group" aria-label="显示方式">
+                <button aria-label="网格视图" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button>
+                <button aria-label="列表视图" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></svg></button>
             </div>
         </div>
-
-        <!-- 页脚 -->
-        <div class="footer">
-            <p>© 2025 Gwozai Tools Collection | 持续更新中 ✨</p>
-            <p style="margin-top: 10px; font-size: 0.9em;">
-                使用 <code>node pages/admin/create-tool.js</code> 快速创建新工具
-            </p>
-        </div>
-    </div>
-
-    <!-- 自动导航脚本 -->
+        <div id="auto-nav"></div>
+        <p id="empty" hidden>没有找到匹配的工具，试试其他关键词或分类。</p>
+    </main>
+    <footer id="gwozai-components"></footer>
+    <dialog aria-labelledby="create-title">
+        <h2 id="create-title">创建工具</h2>
+        <p>在项目根目录运行以下命令，按提示创建工具。</p>
+        <code>node pages/admin/create-tool.js</code>
+        <form method="dialog"><button class="create">关闭</button></form>
+    </dialog>
     <script src="js/auto-nav.js"></script>
-    
-    <!-- Gwozai 组件 -->
-    <div id="gwozai-components"></div>
     <script src="js/components.js"></script>
-    <script>
-        // 创建新工具提示
-        function createNewTool() {
-            alert('请在项目根目录运行：\nnode pages/admin/create-tool.js\n\n这将启动交互式工具创建向导！');
-        }
-
-        // 更新统计数据
-        document.addEventListener('DOMContentLoaded', () => {
-            setTimeout(() => {
-                if (window.autoNav) {
-                    const stats = window.autoNav.getStats();
-                    document.getElementById('total-tools').textContent = stats.total;
-                    
-                    // 初始化搜索功能
-                    initSearch();
-                }
-            }, 100);
-        });
-        
-        // 搜索功能
-        function initSearch() {
-            const searchInput = document.getElementById('search-input');
-            const searchResults = document.getElementById('search-results');
-            
-            searchInput.addEventListener('input', function() {
-                const query = this.value.toLowerCase().trim();
-                
-                if (query.length < 2) {
-                    searchResults.style.display = 'none';
-                    return;
-                }
-                
-                const results = searchTools(query);
-                displaySearchResults(results, query);
-            });
-            
-            // 点击外部关闭搜索结果
-            document.addEventListener('click', function(e) {
-                if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
-                    searchResults.style.display = 'none';
-                }
-            });
-        }
-        
-        // 搜索工具
-        function searchTools(query) {
-            const results = [];
-            const toolsData = window.autoNav.toolsData;
-            
-            Object.entries(toolsData).forEach(([category, tools]) => {
-                tools.forEach(tool => {
-                    if (tool.title.toLowerCase().includes(query) || 
-                        tool.desc.toLowerCase().includes(query)) {
-                        results.push({
-                            ...tool,
-                            category: category,
-                            categoryName: window.autoNav.categories[category].name
-                        });
-                    }
-                });
-            });
-            
-            return results;
-        }
-        
-        // 显示搜索结果
-        function displaySearchResults(results, query) {
-            const searchResults = document.getElementById('search-results');
-            
-            if (results.length === 0) {
-                searchResults.innerHTML = '<div class="search-result-item">🔍 未找到相关工具</div>';
-            } else {
-                searchResults.innerHTML = results.map(tool => {
-                    const highlightedTitle = highlightText(tool.title, query);
-                    const highlightedDesc = highlightText(tool.desc, query);
-                    
-                    return `
-                        <div class="search-result-item" onclick="openTool('${tool.category}', '${tool.file}')">
-                            <div style="font-weight: 600; color: #333; margin-bottom: 4px;">
-                                ${highlightedTitle}
-                            </div>
-                            <div style="font-size: 0.9em; color: #666;">
-                                ${highlightedDesc} · ${tool.categoryName}
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
-            
-            searchResults.style.display = 'block';
-        }
-        
-        // 高亮搜索关键词
-        function highlightText(text, query) {
-            const regex = new RegExp(`(${query})`, 'gi');
-            return text.replace(regex, '<span class="search-highlight">$1</span>');
-        }
-        
-        // 打开工具
-        function openTool(category, file) {
-            window.location.href = `tools/${category}/${file}`;
-        }
-    </script>
-
 </body>
 </html>

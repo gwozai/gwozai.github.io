@@ -39,6 +39,7 @@ class AutoNav {
                 { file: 'random.html', title: '随机图片', desc: '随机二次元图片展示' }
             ],
             'fun': [
+                { file: 'saltline.html', title: 'Saltline FPS', desc: '第一人称射击游戏' },
                 { file: 'ai.html', title: 'AI聊天助手', desc: 'AI对话和智能问答' },
                 { file: 'danmaku-wall.html', title: '弹幕墙', desc: '动态弹幕展示墙' },
                 { file: 'random-text.html', title: '随机一句', desc: '随机文字生成器' },
@@ -52,229 +53,86 @@ class AutoNav {
         };
     }
 
-    // 生成导航卡片HTML
     generateToolCard(tool, category) {
-        const categoryInfo = this.categories[category];
-        const linkUrl = tool.url || `tools/${category}/${tool.file}`;
-        const isExternal = tool.url && tool.url.startsWith('http');
-        
+        const [light, dark, path] = icons[tool.file || tool.title] || icons.default;
+        const href = tool.url || `tools/${category}/${tool.file}`;
         return `
-            <div class="tool-card" data-category="${category}">
-                <a href="${linkUrl}" class="tool-link" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''}>
-                    <div class="tool-content">
-                        <h3 class="tool-title">${tool.title}${isExternal ? ' ↗' : ''}</h3>
-                        <p class="tool-desc">${tool.desc}</p>
-                        <div class="tool-category" style="background-color: ${categoryInfo.color}">
-                            ${categoryInfo.name}
-                        </div>
-                    </div>
-                    <div class="tool-arrow">→</div>
-                </a>
-            </div>
-        `;
+            <a class="tool-link" data-category="${category}" href="${href}"
+                ${tool.url ? 'target="_blank" rel="noopener noreferrer"' : ''}>
+                <span class="icon" style="--light:${light};--dark:${dark}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>
+                </span>
+                <div class="tool-content">
+                    <h3>${tool.title}</h3>
+                    <p title="${tool.desc}">${tool.desc}</p>
+                </div>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${tool.url ? 'M5 19 19 5M6 5h13v13' : 'm9 5 7 7-7 7'}"/></svg>
+            </a>`;
     }
 
-    // 生成分类导航
-    generateCategoryNav() {
-        let navHTML = '<div class="category-nav">';
-        navHTML += '<button class="category-btn active" data-category="all">🌟 全部工具</button>';
-        
-        Object.entries(this.categories).forEach(([key, category]) => {
-            const count = this.toolsData[key]?.length || 0;
-            navHTML += `<button class="category-btn" data-category="${key}">${category.name} (${count})</button>`;
-        });
-        
-        navHTML += '</div>';
-        return navHTML;
-    }
-
-    // 生成完整导航
-    generateNavigation() {
-        let html = this.generateCategoryNav();
-        html += '<div class="tools-grid">';
-        
-        // 按分类生成工具卡片
-        Object.entries(this.toolsData).forEach(([category, tools]) => {
-            tools.forEach(tool => {
-                html += this.generateToolCard(tool, category);
-            });
-        });
-        
-        html += '</div>';
-        return html;
-    }
-
-    // 添加样式
-    addStyles() {
-        const style = document.createElement('style');
-        style.textContent = `
-            .category-nav {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin-bottom: 30px;
-                justify-content: center;
-            }
-            
-            .category-btn {
-                padding: 8px 16px;
-                border: 2px solid #e1e5e9;
-                background: white;
-                border-radius: 25px;
-                cursor: pointer;
-                transition: all 0.3s ease;
-                font-weight: 500;
-            }
-            
-            .category-btn:hover,
-            .category-btn.active {
-                background: #667eea;
-                color: white;
-                border-color: #667eea;
-                transform: translateY(-2px);
-            }
-            
-            .tools-grid {
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-                gap: 20px;
-                margin-top: 20px;
-            }
-            
-            .tool-card {
-                background: white;
-                border-radius: 12px;
-                box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-                transition: all 0.3s ease;
-                overflow: hidden;
-            }
-            
-            .tool-card:hover {
-                transform: translateY(-5px);
-                box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-            }
-            
-            .tool-link {
-                display: flex;
-                align-items: center;
-                padding: 20px;
-                text-decoration: none;
-                color: inherit;
-            }
-            
-            .tool-content {
-                flex: 1;
-            }
-            
-            .tool-title {
-                margin: 0 0 8px 0;
-                font-size: 1.2em;
-                color: #333;
-                font-weight: 600;
-            }
-            
-            .tool-desc {
-                margin: 0 0 12px 0;
-                color: #666;
-                font-size: 0.9em;
-                line-height: 1.4;
-            }
-            
-            .tool-category {
-                display: inline-block;
-                padding: 4px 8px;
-                border-radius: 12px;
-                color: white;
-                font-size: 0.8em;
-                font-weight: 500;
-            }
-            
-            .tool-arrow {
-                font-size: 1.5em;
-                color: #667eea;
-                margin-left: 15px;
-                transition: transform 0.3s ease;
-            }
-            
-            .tool-card:hover .tool-arrow {
-                transform: translateX(5px);
-            }
-            
-            .tool-card[style*="display: none"] {
-                display: none !important;
-            }
-            
-            .tool-card.search-match {
-                animation: searchPulse 0.5s ease-in-out;
-            }
-            
-            @keyframes searchPulse {
-                0% { transform: scale(1); }
-                50% { transform: scale(1.02); }
-                100% { transform: scale(1); }
-            }
-            
-            @media (max-width: 768px) {
-                .tools-grid {
-                    grid-template-columns: 1fr;
-                }
-                
-                .category-nav {
-                    justify-content: flex-start;
-                    overflow-x: auto;
-                    padding-bottom: 10px;
-                }
-                
-                .category-btn {
-                    white-space: nowrap;
-                }
-            }
-        `;
-        document.head.appendChild(style);
-    }
-
-    // 添加分类筛选功能
-    addFilterFunctionality() {
-        document.addEventListener('click', (e) => {
-            if (e.target.classList.contains('category-btn')) {
-                // 更新按钮状态
-                document.querySelectorAll('.category-btn').forEach(btn => 
-                    btn.classList.remove('active'));
-                e.target.classList.add('active');
-                
-                // 筛选工具
-                const category = e.target.dataset.category;
-                const toolCards = document.querySelectorAll('.tool-card');
-                
-                toolCards.forEach(card => {
-                    if (category === 'all' || card.dataset.category === category) {
-                        card.style.display = 'block';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            }
-        });
-    }
-
-    // 初始化导航系统
-    init(containerId = 'auto-nav') {
-        const container = document.getElementById(containerId);
-        if (!container) {
-            console.error('Auto-nav container not found');
-            return;
+    init() {
+        const grid = document.getElementById('auto-nav');
+        const nav = document.querySelector('header nav');
+        const search = document.getElementById('search-input');
+        const views = document.querySelectorAll('.views button');
+        const labels = { all: '全部工具' };
+        for (const [key, category] of Object.entries(this.categories)) {
+            labels[key] = category.name.split(' ').pop();
         }
-        
-        // 添加样式
-        this.addStyles();
-        
-        // 生成导航内容
-        container.innerHTML = this.generateNavigation();
-        
-        // 添加筛选功能
-        this.addFilterFunctionality();
-        
-        console.log('Auto navigation system initialized');
+        nav.innerHTML = Object.entries(labels).map(([key, name]) =>
+            `<button data-category="${key}">${name.slice(0, 2)}<span>${name.slice(2)}</span></button>`
+        ).join('');
+        grid.innerHTML = Object.entries(this.toolsData).map(([key, tools]) =>
+            tools.map(tool => this.generateToolCard(tool, key)).join('')
+        ).join('');
+
+        let selected = 'all';
+        const update = () => {
+            const query = search.value.trim().toLowerCase();
+            let count = 0;
+            for (const button of nav.children) {
+                button.setAttribute('aria-pressed', button.dataset.category === selected);
+            }
+            for (const card of grid.children) {
+                card.hidden = (selected !== 'all' && card.dataset.category !== selected)
+                    || !card.textContent.toLowerCase().includes(query);
+                if (!card.hidden) count++;
+            }
+            document.querySelector('.toolbar h2').innerHTML =
+                `${labels[selected]}<small>${count}</small>`;
+            document.getElementById('empty').hidden = count > 0;
+        };
+        for (const button of nav.children) {
+            button.onclick = () => {
+                selected = button.dataset.category;
+                button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                update();
+                window.scrollTo(0, 0);
+            };
+        }
+        views.forEach((button, index) => {
+            button.onclick = () => {
+                grid.classList.toggle('list', index === 1);
+                views.forEach(view => view.setAttribute('aria-pressed', view === button));
+            };
+        });
+        search.oninput = update;
+        search.onkeydown = event => {
+            if (event.key === 'Enter' && !event.isComposing) {
+                grid.querySelector('a:not([hidden])')?.click();
+            }
+        };
+        document.querySelector('kbd').textContent = /Mac/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
+        document.onkeydown = event => {
+            if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k'
+                && !document.querySelector('dialog').open) {
+                event.preventDefault();
+                window.scrollTo(0, 0);
+                search.focus();
+                search.select();
+            }
+        };
+        update();
     }
 
     // 添加新工具（供外部调用）
@@ -287,40 +145,6 @@ class AutoNav {
         // 重新初始化导航
         this.init();
     }
-    
-    // 搜索工具并高亮显示
-    searchAndHighlight(query) {
-        const toolCards = document.querySelectorAll('.tool-card');
-        let hasResults = false;
-        
-        toolCards.forEach(card => {
-            const title = card.querySelector('.tool-title').textContent.toLowerCase();
-            const desc = card.querySelector('.tool-desc').textContent.toLowerCase();
-            
-            if (title.includes(query.toLowerCase()) || desc.includes(query.toLowerCase())) {
-                card.style.display = 'block';
-                card.classList.add('search-match');
-                hasResults = true;
-                
-                // 移除动画类
-                setTimeout(() => card.classList.remove('search-match'), 500);
-            } else {
-                card.style.display = 'none';
-            }
-        });
-        
-        return hasResults;
-    }
-    
-    // 重置搜索显示
-    resetSearch() {
-        const toolCards = document.querySelectorAll('.tool-card');
-        toolCards.forEach(card => {
-            card.style.display = 'block';
-            card.classList.remove('search-match');
-        });
-    }
-
     // 获取工具统计
     getStats() {
         const stats = {};
@@ -348,3 +172,30 @@ document.addEventListener('DOMContentLoaded', () => {
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = AutoNav;
 }
+// 每个图标使用 24 × 24 的坐标系，新增工具没有专属图标时使用默认值。
+const icons = {
+    default: ['#7e91af','#46536b','M4 4h16v16H4zM4 9h16M10 9v11'],
+    'conda_path_generator.html': ['#59de98','#03965a','M20 8a9 9 0 1 0 0 8M15 8h5V3M9 12h6'],
+    'env-command-generator.html': ['#58667c','#141722','m5 6 6 6-6 6m8 0h6'],
+    'java_env.html': ['#ffb45b','#fd5429','M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h2a3 3 0 0 1-2 6M4 22h14M9 7c-3-3 3-3 0-6m5 6c-3-2 2-3 0-5'],
+    'java_powershell.html': ['#61bcff','#1761ec','m7 6 6 6-6 6m6 0h5M4 4h16'],
+    'mysql-setup.html': ['#53d3ef','#0372bf','M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0'],
+    'powershell-download-generator.html': ['#b198ff','#7244eb','M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5'],
+    'nvm-guide.html': ['#85da59','#209644','M12 2 3 7v10l9 5 9-5V7zM9 15V9l6 6V9'],
+    'nvm-manual-install.html': ['#ffbf55','#ee7f13','m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M8 5l9 5'],
+    'springboot.html': ['#a1dc54','#2b9d35','M3 20Q9 11 16 9M6 17C1 5 15 8 21 3q1 19-15 14Z'],
+    'windows-config.html': ['#64c3ff','#006be9','M3 5l18-3v20L3 19zM3 12h18M11 4v16'],
+    'SQL 时间随机化': ['#928aff','#5641ca','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2'],
+    'md5.html': ['#768ba9','#34445d','M10 3 6 21M18 3l-4 18M4 9h17M3 15h17'],
+    'encrypt-tool.html': ['#59d7c7','#09878c','M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3'],
+    'video-player.html': ['#ff859c','#f32153','M6 3v18l15-9Z'],
+    'random.html': ['#61baff','#5861ef','M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M16 8h.1'],
+    'saltline.html': ['#64748b','#20293c','M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 2v6m0 8v6M2 12h6m8 0h6'],
+    'ai.html': ['#ba98ff','#8742ea','M12 2Q12 12 2 12q10 0 10 10 0-10 10-10Q12 12 12 2Z'],
+    'danmaku-wall.html': ['#64df95','#14ae57','M3 4h18v13H9l-6 4zM7 9h10M7 13h6'],
+    'random-text.html': ['#ff9a66','#fa4755','M4 12q0-7 6-7M4 12h6v7H4zM14 12q0-7 6-7m-6 7h6v7h-6z'],
+    'site-navigation.html': ['#5ccaff','#2066ea','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M16 8l-3 6-5 2 3-6Z'],
+    'currenttime.html': ['#576272','#131823','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2'],
+    'miniolink.html': ['#ff7f83','#cc2542','m8 14 8-8M10 8l3-3a5 5 0 0 1 7 7l-3 3M14 16l-3 3a5 5 0 0 1-7-7l3-3'],
+    'text-converter.html': ['#5ec3fc','#3864ef','M4 9V5h16v4M12 5v14M8 19h8']
+};

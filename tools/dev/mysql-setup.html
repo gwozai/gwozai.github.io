@@ -14,7 +14,16 @@
         }
 
         .command {
-            font-family: Consolas, Monaco, 'Andale Mono', monospace
+            font-family: Consolas, Monaco, 'Andale Mono', monospace;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        @media print {
+            .command {
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+            }
         }
 
         .img-container {
@@ -52,7 +61,7 @@
         </div>
         <div class="bg-white rounded-lg shadow-md p-6 mb-8">
             <h2 class="text-xl font-semibold text-blue-600 mb-4">2. my.ini 配置文件</h2><textarea id="iniContent" readonly class="w-full h-96 px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 font-mono text-sm"></textarea>
-            <div class="mt-4 flex flex-wrap gap-2"><button onclick="downloadIniFile()" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">下载 my.ini 文件</button><button onclick="copyIniContent()" class="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-colors">复制配置内容</button></div>
+            <div class="mt-4 flex flex-wrap gap-2"><button onclick="downloadIniFile()" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">下载 my.ini 文件</button><button onclick="copyField('iniContent', this)" class="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-colors">复制配置内容</button></div>
         </div>
         <div class="bg-white rounded-lg shadow-md p-6 mb-8">
             <div class="flex justify-between items-center mb-4">
@@ -62,65 +71,7 @@
         </div>
         <div class="bg-white rounded-lg shadow-md p-6">
             <h2 class="text-xl font-semibold text-blue-600 mb-4">4. 常见问题解决</h2>
-            <div class="space-y-4">
-                <div>
-                    <h3 class="text-lg font-medium text-gray-800 mb-2">忘记 MySQL 密码怎么办？</h3>
-                    <div class="pl-4 border-l-4 border-blue-200">
-                        <ol class="list-decimal list-inside space-y-2 text-sm">
-                            <li>关闭 MySQL 服务：<code class="bg-gray-100 px-1 py-0.5 rounded">net stop mysql</code></li>
-                            <li>以跳过密码验证方式启动：
-                                <div class="mt-2 mb-2">
-                                    <p class="text-sm font-medium text-gray-700 mb-1">基本命令：</p>
-                                    <code class="bg-gray-100 px-1 py-0.5 rounded text-sm">mysqld --console --skip-grant-tables --shared-memory</code>
-                                </div>
-                                <div class="mt-2 mb-2">
-                                    <p class="text-sm font-medium text-gray-700 mb-1">完整命令（包含日志和配置参数）：</p>
-                                    <div class="bg-gray-800 text-white p-3 rounded-md text-xs font-mono break-all">
-mysqld --console --skip-grant-tables --shared-memory --log-error-verbosity=3 --general-log=ON --general-log-file=mysql-reset.log --slow-query-log=ON --slow-query-log-file=mysql-slow.log --log-queries-not-using-indexes=ON --port=3306 --bind-address=127.0.0.1
-                                    </div>
-                                </div>
-                                <div class="mt-2 text-xs text-gray-600">
-                                    <p><strong>参数说明：</strong></p>
-                                    <ul class="list-disc list-inside ml-2 space-y-1">
-                                        <li><code>--console</code>: 显示控制台输出</li>
-                                        <li><code>--skip-grant-tables</code>: 跳过权限表验证</li>
-                                        <li><code>--shared-memory</code>: 启用共享内存连接</li>
-                                        <li><code>--log-error-verbosity=3</code>: 错误日志详细级别</li>
-                                        <li><code>--general-log=ON</code>: 启用通用日志</li>
-                                        <li><code>--slow-query-log=ON</code>: 启用慢查询日志</li>
-                                        <li><code>--bind-address=127.0.0.1</code>: 只允许本地连接（安全）</li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li>新开命令窗口，无密码登录：<code class="bg-gray-100 px-1 py-0.5 rounded">mysql -uroot -p</code> (直接回车)</li>
-                            <li>重置密码：
-                                <pre class="bg-gray-100 p-2 rounded mt-1 overflow-x-auto"><code>use mysql;
-update user set authentication_string='' where user='root';
-\q</code></pre>
-                            </li>
-                            <li>关闭第2步的命令窗口，重启MySQL服务：<code class="bg-gray-100 px-1 py-0.5 rounded">net start mysql</code></li>
-                            <li>无密码登录并设置新密码：
-                                <pre class="bg-gray-100 p-2 rounded mt-1 overflow-x-auto"><code>mysql -uroot -p
-ALTER USER 'root'@'localhost' IDENTIFIED BY '<span id="resetPassword">123456</span>';
-FLUSH PRIVILEGES;
-ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '<span id="resetPassword">123456</span>';</code></pre>
-                            </li>
-                        </ol>
-                    </div>
-                </div>
-                <div>
-                    <h3 class="text-lg font-medium text-gray-800 mb-2">如何为已安装的 MySQL 添加配置文件？</h3>
-                    <div class="pl-4 border-l-4 border-blue-200">
-                        <ol class="list-decimal list-inside space-y-2 text-sm">
-                            <li>关闭 MySQL 服务：<code class="bg-gray-100 px-1 py-0.5 rounded">net stop mysql</code></li>
-                            <li>删除 MySQL 服务：<code class="bg-gray-100 px-1 py-0.5 rounded">sc delete mysql</code></li>
-                            <li>删除 data 文件夹（注意备份数据）</li>
-                            <li>放置生成的 my.ini 文件到 MySQL 根目录</li>
-                            <li>重新安装 MySQL 服务并初始化</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
+            <div id="troubleshooting" class="space-y-4"></div>
         </div>
         <footer class="mt-8 text-center text-gray-500 text-sm">
             <p>MySQL 命令行安装配置工具 &copy; 2025</p>
@@ -130,41 +81,25 @@ ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '<span id
        const images = {
     "downloadMysql": "./img/4cc3c67b996ff7909a4e4bf63cb36917.png",
     "myiniLocation": "./img/affc30806db6662047125862f606e630.png",
-    "cmdAdmin": "./img/5066be03edc234f1d5b5ca37050edadf.png",
-    "initPassword": "./img/577a24863ea7d1a88557eedc554cd279.png",
     "dataFolder": "./img/76bee9147a12e2f39045c0e2fb19727b.png",
-    "startMysql": "./img/a02e31b836e85400dbe8ca10d5deae6d.png",
-    "loginMysql": "./img/7e89cf4eed3dbe7a84952ebcef73ad5e.png",
-    "changePassword": "./img/f371df9be03194c2933c9d01af3d672a.png",
-    "verifyConfig": "./img/37ad034deb7e32a9924e718d109d6897.png",
-    "exitMysql": "./img/fbb9bc3e866b487b869aba3523c9b168.png",
-    "oneLineLogin": "./img/80d47025ea8d7953a141db6897eacbab.png",
     "envVariable1": "./img/326377e4af19e6f1918c2aad53f1174c.png",
     "envVariable2": "./img/f3abb4fb034ec19345615c3f8af77c16.png",
     "envVariable3": "./img/8cfd9d22253125ea29c3ede9cb2eebca.png",
-    "verifyEnv": "./img/3d2fbbb3e61f3fc7a5895a5b1406e8b3.png",
-    "stopMysql": "./img/5e5e626684a16feeace8a3d999cba6ee.png",
-    "deleteDataFolder": "./img/a1315e940e30e8cccb1ff894247e4478.png",
-    "skipPassword": "./img/d653e5c47e3ff4897a56c031a336fe10.png",
-    "noPasswordLogin": "./img/32e7a393eb9275a9aeb2d4b9a79f7709.png",
-    "resetPassword": "./img/fb7c8d5610a17b15d99fa02562fff117.png",
-    "closeCmd": "./img/2cdbc841a977404d482ad730b6258e0d.png",
-    "restartMysql": "./img/3d5e599e51b165445c8ff69b07352d5e.png",
-    "emptyPasswordLogin": "./img/b1dab3925dd28da0009fc1953abb3be3.png",
-    "setNewPassword": "./img/8f61b5c696df5d13fb4549dbb4d51159.png",
-    "exitAfterReset": "./img/69110d60be44e8034ab933fee5b513c4.png"
 };
         document.addEventListener('DOMContentLoaded', function() {
             generateIniFile();
         });
 
         function generateIniFile() {
-            const mysqlPath = document.getElementById('mysqlPath').value;
-            const port = document.getElementById('port').value;
+            const mysqlPath = document.getElementById('mysqlPath').value.trim().replace(/[\\/]+$/, '');
+            if (!mysqlPath) {
+                alert('请填写 MySQL 安装路径');
+                return;
+            }
+            const port = document.getElementById('port').value || '3306';
             const charset = document.getElementById('charset').value;
             const maxConnections = document.getElementById('maxConnections').value;
             const timezone = document.getElementById('timezone').value;
-            const defaultPassword = document.getElementById('defaultPassword').value;
             const dataDir = `${mysqlPath}\\data`;
             const iniContent = `[client]
 # 设置mysql客户端连接服务端时默认使用的端口
@@ -174,10 +109,6 @@ port=${port}
 default-character-set = ${charset}
 
 [mysql]
-# MySQL 提示符配置
-# 用户名@主机名+mysql版本号+数据库名
-prompt=\\\\u@\\\\h \\\\v [\\\\d]>\\\\_
-
 # 设置mysql客户端默认字符集
 default-character-set = ${charset}
 
@@ -206,8 +137,7 @@ default-storage-engine=INNODB
 # 配置时区
 default-time_zone='${timezone}'`;
             document.getElementById('iniContent').value = iniContent;
-            document.getElementById('resetPassword').textContent = defaultPassword;
-            updateInstallSteps();
+            updateInstallSteps(mysqlPath, port, iniContent);
         }
 
         function downloadIniFile() {
@@ -225,11 +155,12 @@ default-time_zone='${timezone}'`;
             URL.revokeObjectURL(url);
         }
 
-        function copyIniContent() {
-            const iniContent = document.getElementById('iniContent');
-            iniContent.select();
-            document.execCommand('copy');
-            const button = event.target;
+        function copyField(id, button) {
+            document.getElementById(id).select();
+            if (!document.execCommand('copy')) {
+                alert('请手动复制已选中的内容');
+                return;
+            }
             const originalText = button.textContent;
             button.textContent = '复制成功!';
             button.classList.remove('bg-gray-600', 'hover:bg-gray-700');
@@ -252,67 +183,56 @@ default-time_zone='${timezone}'`;
         function extractTempPassword() {
             const tempPasswordInput = document.getElementById('tempPassword');
             const extractedPasswordDiv = document.getElementById('extractedPassword');
-            const loginCommandDiv = document.getElementById('loginCommand');
-            const generatedCommandDiv = document.getElementById('generatedCommand');
-            
-            const inputText = tempPasswordInput.value;
-            
-            if (!inputText.trim()) {
-                extractedPasswordDiv.style.display = 'none';
-                loginCommandDiv.style.display = 'none';
-                return;
-            }
-            
-            // 匹配 MySQL 初始化生成的临时密码格式
-            // A temporary password is generated for root@localhost: xxxxxxxxx
-            const passwordRegex = /A temporary password is generated for root@localhost:\s*([A-Za-z0-9!@#$%^&*()_+\-=\[\]{}|;':",./<>?`~]+)/i;
-            const match = inputText.match(passwordRegex);
-            
-            if (match && match[1]) {
-                const password = match[1].trim();
-                extractedPasswordDiv.textContent = `识别到的临时密码: ${password}`;
-                extractedPasswordDiv.style.display = 'block';
-                
-                // 生成登录命令
-                generatedCommandDiv.textContent = `mysql -uroot -p${password}`;
-                loginCommandDiv.style.display = 'block';
-            } else {
-                // 尝试其他可能的密码格式
-                const alternativeRegex = /password.*?([A-Za-z0-9!@#$%^&*()_+\-=\[\]{}|;':",./<>?`~]{8,})/gi;
-                const altMatch = inputText.match(alternativeRegex);
-                
-                if (altMatch && altMatch.length > 0) {
-                    // 取最后一个匹配的密码（通常是最新的）
-                    const lastMatch = altMatch[altMatch.length - 1];
-                    const passwordMatch = lastMatch.match(/([A-Za-z0-9!@#$%^&*()_+\-=\[\]{}|;':",./<>?`~]{8,})/);
-                    if (passwordMatch) {
-                        const password = passwordMatch[1];
-                        extractedPasswordDiv.textContent = `可能的临时密码: ${password}`;
-                        extractedPasswordDiv.style.display = 'block';
-                        extractedPasswordDiv.className = 'mt-2 text-sm text-orange-600 font-mono';
-                        
-                        generatedCommandDiv.textContent = `mysql -uroot -p${password}`;
-                        loginCommandDiv.style.display = 'block';
-                    }
-                } else {
-                    extractedPasswordDiv.textContent = '未能识别到临时密码，请确保粘贴了完整的 mysqld --initialize --console 输出';
-                    extractedPasswordDiv.style.display = 'block';
-                    extractedPasswordDiv.className = 'mt-2 text-sm text-red-600 font-mono';
-                    loginCommandDiv.style.display = 'none';
-                }
-            }
+            const input = tempPasswordInput.value.trim();
+            extractedPasswordDiv.style.display = input ? 'block' : 'none';
+            if (!input) return;
+
+            const match = input.match(/A temporary password is generated for root@localhost:\s*(\S+)/i);
+            const password = match?.[1] || input.match(/^\S+$/)?.[0];
+            extractedPasswordDiv.textContent = password
+                ? `临时密码：${password}`
+                : '请粘贴完整的初始化输出或单独粘贴临时密码。';
         }
 
-        function updateInstallSteps() {
-            const mysqlPath = document.getElementById('mysqlPath').value;
-            const defaultPassword = document.getElementById('defaultPassword').value;
+        function escapeHtml(value) {
+            return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+        }
+
+        function psLiteral(value) {
+            return "'" + value.replace(/['‘’‚‛]/g, "$&$&") + "'";
+        }
+
+        function command(text) {
+            return `<pre class="bg-gray-800 text-white p-3 rounded-md command mb-2">${escapeHtml(text)}</pre>`;
+        }
+
+        function updateInstallSteps(path, port, iniContent) {
+            const mysqlPath = escapeHtml(path);
+            const iniPath = path + '\\my.ini';
+            const lines = iniContent.split('\n').map(psLiteral).join(', ');
+            const writeIni = `[System.IO.File]::WriteAllText(${psLiteral(iniPath)}, (@(${lines}) -join [Environment]::NewLine))`;
+            const password = document.getElementById('defaultPassword').value;
+            const sqlPassword = password.replaceAll('\\', '\\\\').replaceAll("'", "''");
+            const changePassword = `ALTER USER 'root'@'localhost' IDENTIFIED BY '${sqlPassword}';`;
+            const bin = psLiteral(path + '\\bin');
+            const defaults = psLiteral('--defaults-file=' + iniPath);
+            const install = `.\\mysqld.exe --install MySQL ${defaults}`;
+            const enterBin = `Set-Location -LiteralPath ${bin} -ErrorAction Stop`;
+            const resetServer = `.\\mysqld.exe ${defaults} --console --skip-grant-tables --shared-memory`;
+            const startReset = enterBin + '; Stop-Service -Name MySQL -ErrorAction Stop; ' + resetServer;
+            const setHome = `[Environment]::SetEnvironmentVariable('MYSQL_HOME', ${psLiteral(path)}, 'Machine')`;
+            const setPath = [
+                "$currentPath = [Environment]::GetEnvironmentVariable('Path', 'Machine')",
+                `$mysqlBinPath = ${bin}`,
+                "if (($currentPath -split ';') -notcontains $mysqlBinPath) { [Environment]::SetEnvironmentVariable('Path', \"$currentPath;$mysqlBinPath\", 'Machine') }"
+            ];
             const installStepsHTML = `
                 <div>
-                    <h3 class="text-lg font-medium text-gray-800 mb-3">步骤 1: 删除以前安装的 MySQL 服务</h3>
-                    <p class="mb-2 text-gray-600">以管理员身份运行命令提示符，先杀死占用3306端口的进程：</p>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command mb-2">for /f "tokens=5" %a in ('netstat -ano ^| find ":3306"') do taskkill /f /pid %a</div>
-                    <p class="mb-2 text-gray-600">然后删除所有可能存在的MySQL服务：</p>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command">sc query mysql & net stop mysql & sc delete mysql & sc query mysql57 & net stop mysql57 & sc delete mysql57 & sc query mysql80 & net stop mysql80 & sc delete mysql80</div>
+                    <h3 class="text-lg font-medium text-gray-800 mb-3">步骤 1: 检查端口和旧服务（可选）</h3>
+                    <p class="mb-2 text-gray-600">以管理员身份打开 PowerShell。仅在重装时删除旧服务，先备份数据，逐个确认要删除的服务。</p>
+                    ${command(`Get-Service -Name MySQL,MySQL57,MySQL80 -ErrorAction SilentlyContinue | ForEach-Object { if ((Read-Host "删除服务 $($_.Name)？输入 YES 确认") -eq 'YES') { Stop-Service -InputObject $_ -ErrorAction Stop; sc.exe delete $_.Name } }`)}
+                    <p class="mb-2 text-gray-600">检查端口 ${port}。仅在确认可以停止对应进程时选择“是”。</p>
+                    ${command(`Get-NetTCPConnection -LocalPort ${port} -State Listen -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique | ForEach-Object { Get-Process -Id $_ } | Stop-Process -Confirm`)}
                 </div>
 
                 <div>
@@ -322,54 +242,41 @@ default-time_zone='${timezone}'`;
                 </div>
 
                 <div>
-                    <h3 class="text-lg font-medium text-gray-800 mb-3">步骤 3: 解压二进制包，放置 my.ini 配置文件</h3>
+                    <h3 class="text-lg font-medium text-gray-800 mb-3">步骤 3: 解压二进制包，用 PowerShell 写入 my.ini</h3>
                     <p class="mb-2 text-gray-600">将下载的二进制包解压到 <span class="font-mono bg-gray-100 px-1 py-0.5 rounded">${mysqlPath}</span> 目录下</p>
-                    <p class="mb-2 text-gray-600">将生成的 my.ini 文件放在 MySQL 根目录下</p>
+                    <p class="mb-2 text-gray-600">解压后，在 PowerShell 中执行以下命令，将上方预览的配置写入 <code class="break-all">${escapeHtml(iniPath)}</code>。已有文件会被覆盖，请先备份。</p>
+                    <textarea id="writeIniCommand" aria-label="写入 my.ini 的 PowerShell 命令" readonly rows="1" wrap="off" class="command w-full bg-gray-800 text-white p-3 rounded-md">${escapeHtml(writeIni)}</textarea>
+                    <button type="button" onclick="copyField('writeIniCommand', this)" class="no-print mt-2 bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-md">复制 PowerShell 写入命令</button>
                     ${createImageContainer(images.myiniLocation,"my.ini 文件位置")}
                 </div>
 
                 <div>
                     <h3 class="text-lg font-medium text-gray-800 mb-3">步骤 4: 安装并配置 MySQL</h3>
-                    <p class="mb-2 text-gray-600">以管理员身份运行命令提示符，切换到 MySQL 的 bin 目录：</p>
-                    ${createImageContainer(images.cmdAdmin,"以管理员身份运行命令提示符")}
-                    <div class="bg-gray-800 text-white p-3 rounded-md command mb-2">cd /d ${mysqlPath}\\bin</div>
+                    <p class="mb-2 text-gray-600">以管理员身份打开 PowerShell，切换到 MySQL 的 bin 目录，步骤 5 继续使用此窗口。</p>
+                    ${command(enterBin)}
                     <p class="mb-2 text-gray-600">安装 MySQL 服务并指定配置文件：</p>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command mb-2">mysqld --install "MySQL" --defaults-file="${mysqlPath}\\my.ini"</div>
-                    <p class="mb-2 text-gray-600">初始化 MySQL：</p>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command mb-2">mysqld --initialize --console</div>
-                    ${createImageContainer(images.initPassword,"初始化生成随机密码")}
+                    ${command(install)}
+                    <p class="mb-2 text-gray-600">仅在首次安装且数据目录为空时初始化 MySQL：</p>
+                    ${command(`.\\mysqld.exe ${defaults} --initialize --console`)}
                     <p class="mb-2 text-gray-600 font-semibold">注意：记住初始化生成的临时密码</p>
                     ${createImageContainer(images.dataFolder,"初始化生成的 data 文件夹")}
                     <p class="mb-2 text-gray-600">启动 MySQL 服务：</p>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command">net start mysql</div>
-                    ${createImageContainer(images.startMysql,"启动 MySQL 服务")}
+                    ${command('Start-Service -Name MySQL')}
                 </div>
 
                 <div>
                     <h3 class="text-lg font-medium text-gray-800 mb-3">步骤 5: 登录并修改密码</h3>
                     <div class="mb-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
-                        <label for="tempPassword" class="block text-sm font-medium text-blue-700 mb-1">临时密码 (粘贴 mysqld --initialize --console 生成的密码):</label>
+                        <label for="tempPassword" class="block text-sm font-medium text-blue-700 mb-1">提取临时密码（可选）</label>
                         <textarea id="tempPassword" placeholder="请粘贴完整的初始化输出，系统将自动识别临时密码..." class="w-full h-20 px-3 py-2 border border-blue-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm" oninput="extractTempPassword()"></textarea>
                         <div id="extractedPassword" class="mt-2 text-sm text-green-600 font-mono" style="display: none;"></div>
-                        <div id="loginCommand" class="mt-2" style="display: none;">
-                            <label class="block text-sm font-medium text-blue-700 mb-1">生成的登录命令:</label>
-                            <div class="bg-gray-800 text-white p-3 rounded-md text-sm font-mono" id="generatedCommand"></div>
-                        </div>
                     </div>
-                    <p class="mb-2 text-gray-600">使用临时密码登录：</p>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command mb-2">mysql -uroot -p</div>
-                    ${createImageContainer(images.loginMysql,"使用临��密码登录")}
-                    <p class="mb-2 text-gray-600">修改 root 密码为 ${defaultPassword}：</p>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command mb-2">ALTER USER 'root'@'localhost' IDENTIFIED BY '${defaultPassword}';</div>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command mb-2">FLUSH PRIVILEGES;</div>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command mb-2">ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '${defaultPassword}';</div>
-                    ${createImageContainer(images.changePassword,"修改 root 密码")}
-                    <p class="mb-2 text-gray-600">验证配置文件是否生效：</p>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command mb-2">\\s</div>
-                    ${createImageContainer(images.verifyConfig,"验证配置文件是否生效")}
-                    <p class="mb-2 text-gray-600">退出 MySQL：</p>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command">\\q</div>
-                    ${createImageContainer(images.exitMysql,"退出 MySQL")}
+                    <p class="mb-2 text-gray-600">在 PowerShell 中执行登录命令，看到 Enter password 时输入临时密码。</p>
+                    ${command(`.\\mysql.exe --host=127.0.0.1 --port=${port} --user=root --password`)}
+                    <p class="mb-2 text-gray-600">登录后，在 mysql&gt; 提示符下修改 root 密码、查看连接状态并退出。</p>
+                    ${command(changePassword)}
+                    ${command('\\s')}
+                    ${command('\\q')}
                 </div>
 
                 <div>
@@ -378,15 +285,7 @@ default-time_zone='${timezone}'`;
                     <div class="mb-6 p-4 bg-green-50 rounded-lg border border-green-200">
                         <h4 class="text-md font-medium text-green-700 mb-3">方法一：使用 PowerShell 命令（推荐）</h4>
                         <p class="mb-2 text-gray-600">以管理员身份运行 PowerShell，执行以下命令为所有用户配置环境变量：</p>
-                        
-                        <p class="mb-1 text-sm font-medium text-gray-700">设置 MYSQL_HOME 系统变量：</p>
-                        <div class="bg-gray-800 text-white p-3 rounded-md command mb-3 text-sm">[Environment]::SetEnvironmentVariable("MYSQL_HOME", "${mysqlPath}", "Machine")</div>
-                        
-                        <p class="mb-1 text-sm font-medium text-gray-700">添加 MySQL bin 目录到 Path：</p>
-                        <div class="bg-gray-800 text-white p-3 rounded-md command mb-3 text-sm">\$currentPath = [Environment]::GetEnvironmentVariable("Path", "Machine")<br>\$mysqlBinPath = "${mysqlPath}\\bin"<br>if (\$currentPath -notlike "*\$mysqlBinPath*") {<br>&nbsp;&nbsp;&nbsp;&nbsp;[Environment]::SetEnvironmentVariable("Path", "\$currentPath;\$mysqlBinPath", "Machine")<br>}</div>
-                        
-                        <p class="mb-1 text-sm font-medium text-gray-700">一行命令版本（复制使用）：</p>
-                        <div class="bg-gray-800 text-white p-3 rounded-md command mb-2 text-sm">[Environment]::SetEnvironmentVariable("MYSQL_HOME", "${mysqlPath}", "Machine"); \$currentPath = [Environment]::GetEnvironmentVariable("Path", "Machine"); \$mysqlBinPath = "${mysqlPath}\\bin"; if (\$currentPath -notlike "*\$mysqlBinPath*") { [Environment]::SetEnvironmentVariable("Path", "\$currentPath;\$mysqlBinPath", "Machine") }</div>
+                        ${command([setHome, ...setPath].join('; '))}
                     </div>
                     
                     <div class="mb-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
@@ -398,70 +297,41 @@ default-time_zone='${timezone}'`;
                         ${createImageContainer(images.envVariable3,"添加 %MYSQL_HOME%\\bin")}
                     </div>
                     
-                    <p class="mb-2 text-gray-600 font-semibold">验证环境变量配置（需要重新打开命令窗口）：</p>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command mt-2">mysql --version</div>
-                    ${createImageContainer(images.verifyEnv,"验证 MySQL 环境变量")}
+                    <p class="mb-2 text-gray-600 font-semibold">重新打开 PowerShell，验证环境变量配置：</p>
+                    ${command('mysql.exe --version')}
                 </div>
 
                 <div>
                     <h3 class="text-lg font-medium text-gray-800 mb-3">步骤 7: 验证安装</h3>
-                    <p class="mb-2 text-gray-600">一行命令登录 MySQL：</p>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command mb-2">mysql -uroot -hlocalhost -p${defaultPassword}</div>
-                    ${createImageContainer(images.oneLineLogin,"一行命令登录 MySQL")}
-                </div>
-
-                <div class="mt-8 pt-6 border-t border-gray-200">
-                    <h3 class="text-lg font-medium text-gray-800 mb-3">忘记密码解决方法</h3>
-                    <p class="mb-2 text-gray-600">1. 关闭 MySQL 服务：</p>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command mb-2">net stop mysql</div>
-                    ${createImageContainer(images.stopMysql,"关闭 MySQL 服务")}
-
-                    <p class="mb-2 text-gray-600">2. 跳过 MySQL 密码验证：</p>
-                    <div class="mb-3">
-                        <p class="text-sm font-medium text-gray-700 mb-1">基本命令：</p>
-                        <div class="bg-gray-800 text-white p-3 rounded-md command mb-2">mysqld --console --skip-grant-tables --shared-memory</div>
-                        
-                        <p class="text-sm font-medium text-gray-700 mb-1">完整命令（推荐，包含详细日志）：</p>
-                        <div class="bg-gray-800 text-white p-3 rounded-md text-xs font-mono break-all mb-2">
-mysqld --console --skip-grant-tables --shared-memory --log-error-verbosity=3 --general-log=ON --general-log-file=mysql-reset.log --slow-query-log=ON --slow-query-log-file=mysql-slow.log --log-queries-not-using-indexes=ON --port=3306 --bind-address=127.0.0.1
-                        </div>
-                        
-                        <div class="text-xs text-blue-600 bg-blue-50 p-2 rounded border">
-                            <p><strong>日志文件位置：</strong>MySQL 数据目录下（通常是 data 文件夹）</p>
-                            <p><strong>作用：</strong>方便追踪重置密码过程中的所有操作和可能的错误</p>
-                        </div>
-                    </div>
-                    ${createImageContainer(images.skipPassword,"跳过 MySQL 密码验证")}
-
-                    <p class="mb-2 text-gray-600">3. 在新的命令窗口中，无密码方式进入 MySQL：</p>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command mb-2">mysql -uroot -p</div>
-                    ${createImageContainer(images.noPasswordLogin,"无密码方式进入 MySQL")}
-
-                    <p class="mb-2 text-gray-600">4. 将登录密码设置为空：</p>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command mb-2">use mysql;</div>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command mb-2">update user set authentication_string='' where user='root';</div>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command mb-2">\\q</div>
-                    ${createImageContainer(images.resetPassword,"将登录密码设置为空")}
-
-                    <p class="mb-2 text-gray-600">5. 关闭第二步的 cmd 窗口：</p>
-                    ${createImageContainer(images.closeCmd,"关闭第二步的 cmd 窗口")}
-
-                    <p class="mb-2 text-gray-600">6. 启动 MySQL 服务：</p>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command mb-2">net start mysql</div>
-                    ${createImageContainer(images.restartMysql,"启动 MySQL 服务")}
-
-                    <p class="mb-2 text-gray-600">7. 无密码方式登录 MySQL：</p>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command mb-2">mysql -uroot -p</div>
-                    ${createImageContainer(images.emptyPasswordLogin,"无密码方式登录 MySQL")}
-
-                    <p class="mb-2 text-gray-600">8. 修改密码为 ${defaultPassword}：</p>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command mb-2">ALTER USER 'root'@'localhost' IDENTIFIED BY '${defaultPassword}';</div>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command mb-2">FLUSH PRIVILEGES;</div>
-                    <div class="bg-gray-800 text-white p-3 rounded-md command mb-2">ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '${defaultPassword}';</div>
-                    ${createImageContainer(images.setNewPassword,"修改密码")}
+                    <p class="mb-2 text-gray-600">在 PowerShell 中执行以下命令，按提示输入新密码：</p>
+                    ${command(`mysql.exe --host=127.0.0.1 --port=${port} --user=root --password`)}
                 </div>
             `;
             document.getElementById('installSteps').innerHTML = installStepsHTML;
+            document.getElementById('troubleshooting').innerHTML = `
+                <div>
+                    <h3 class="text-lg font-medium text-gray-800 mb-2">忘记 MySQL 密码怎么办？</h3>
+                    <p class="mb-2">1. 在管理员 PowerShell 中停止服务，临时跳过权限检查。仅在可信环境中操作，保持窗口打开。</p>
+                    ${command(startReset)}
+                    <p class="mb-2">如需排查启动错误，可用以下命令替换上面的命令：</p>
+                    ${command(startReset + ' --log-error-verbosity=3')}
+                    <p class="mb-2">2. 另开一个 PowerShell 窗口，通过本机共享内存登录。</p>
+                    ${command(enterBin + '; .\\mysql.exe --protocol=MEMORY --user=root --skip-password')}
+                    <p class="mb-2">3. 在 mysql&gt; 提示符下重新加载权限，设置新密码并退出。</p>
+                    ${command('FLUSH PRIVILEGES;')}
+                    ${command(changePassword)}
+                    ${command('\\q')}
+                    <p class="mb-2">4. 回到第一个窗口按 Ctrl+C，等临时实例退出后启动服务，再按步骤 7 验证。</p>
+                    ${command('Start-Service -Name MySQL')}
+                </div>
+                <div>
+                    <h3 class="text-lg font-medium text-gray-800 mb-2">如何为已安装的 MySQL 添加配置文件？</h3>
+                    <p class="mb-2">备份数据和原配置，确认 my.ini 指向原数据目录。以管理员身份打开 PowerShell，停止并移除旧服务注册。</p>
+                    ${command(enterBin + '; Stop-Service -Name MySQL -ErrorAction Stop; sc.exe delete MySQL')}
+                    <p class="mb-2">执行步骤 3 的 PowerShell 命令写入 my.ini，确认旧服务已移除后重新注册。保留原 data 目录，跳过初始化。</p>
+                    ${command(install + '; if ($LASTEXITCODE -eq 0) { Start-Service -Name MySQL }')}
+                </div>
+            `;
         }
     </script>
 
