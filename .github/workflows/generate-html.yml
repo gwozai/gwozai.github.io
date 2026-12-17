@@ -1,52 +1,50 @@
-name: Generate Navigation HTML
+name: Build navigation and publish Pages
 
 on:
   push:
-    branches:
-      - main  # 监听 main 分支的提交
+    branches: [main]
   pull_request:
-    branches:
-      - main  # 监听对 main 分支的 PR
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  generate-html:
+  build:
     runs-on: ubuntu-latest
-    
     steps:
-      # Step 1: 检出代码仓库
-      - name: Checkout repository
-        uses: actions/checkout@v3
+      - uses: actions/checkout@v6
         with:
-          fetch-depth: 0  # 获取完整的代码历史
-
-      # Step 2: 设置 Python 环境
-      - name: Set up Python
-        uses: actions/setup-python@v4
+          persist-credentials: false
+      - name: Test generator and navigation
+        run: |
+          node --test tests/create-tool.test.js
+          python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Assemble static site
+        run: |
+          mkdir _site
+          cp -R index.html manifest.json service-worker.js sitemap.xml archive assets components css js pages tools videos _site/
+          python3 scripts/build_navigation.py _site
+          node -e "console.log(new (require('./_site/js/auto-nav.js'))().getStats())"
+      - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
-          python-version: '3.9'  # 指定 Python 版本
+          path: _site
 
-      # Step 3: 安装依赖
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install pandas openpyxl
-
-      # Step 4: 运行脚本生成 HTML 文件
-      - name: Run script
-        run: python index.py
-
-      # Step 5: 提交生成的 HTML 文件到仓库
-      - name: Commit and push changes
-        # 只在检测到 index.html 有更改时提交
-        run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          
-          # 检查是否有更改
-          if [[ -n $(git status -s | grep index.html) ]]; then
-            git add index.html
-            git commit -m "Auto-generate index.html"
-            git push
-          else
-            echo "No changes to index.html, skipping commit"
-          fi
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4

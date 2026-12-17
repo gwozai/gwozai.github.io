@@ -1,5 +1,5 @@
 /**
- * 自动导航系统 - 扫描工具目录并生成导航
+ * 自动导航系统 - 按工具配置生成导航
  */
 class AutoNav {
     constructor() {
@@ -12,6 +12,17 @@ class AutoNav {
         };
         
         this.toolsData = this.getToolsData();
+        if (scannedTools) {
+            for (const [category, files] of Object.entries(scannedTools)) {
+                const pending = new Map(files.map(tool => [tool.file || tool.url, tool]));
+                // 现有工具沿用手动排序和文案，已移除的 HTML 不再展示。
+                const existing = this.toolsData[category].filter(tool => {
+                    const found = pending.delete(tool.file || tool.url);
+                    return tool.url || found;
+                });
+                this.toolsData[category] = [...existing, ...pending.values()];
+            }
+        }
     }
 
     // 手动配置的工具数据（避免文件系统扫描限制）
@@ -54,17 +65,18 @@ class AutoNav {
     }
 
     generateToolCard(tool, category) {
-        const [light, dark, path] = icons[tool.file || tool.title] || icons.default;
-        const href = tool.url || `tools/${category}/${tool.file}`;
+        const key = tool.file || tool.title;
+        const [light, dark, path] = tool.icon || (Object.hasOwn(icons, key) ? icons[key] : icons.default);
+        const href = tool.url || `tools/${category}/${encodeURIComponent(tool.file)}`;
         return `
-            <a class="tool-link" data-category="${category}" href="${href}"
+            <a class="tool-link" data-category="${category}" href="${escapeHTML(href)}"
                 ${tool.url ? 'target="_blank" rel="noopener noreferrer"' : ''}>
                 <span class="icon" style="--light:${light};--dark:${dark}">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>
                 </span>
                 <div class="tool-content">
-                    <h3>${tool.title}</h3>
-                    <p title="${tool.desc}">${tool.desc}</p>
+                    <h3>${escapeHTML(tool.title)}</h3>
+                    <p title="${escapeHTML(tool.desc)}">${escapeHTML(tool.desc)}</p>
                 </div>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${tool.url ? 'M5 19 19 5M6 5h13v13' : 'm9 5 7 7-7 7'}"/></svg>
             </a>`;
@@ -124,8 +136,7 @@ class AutoNav {
         };
         document.querySelector('kbd').textContent = /Mac/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
         document.onkeydown = event => {
-            if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k'
-                && !document.querySelector('dialog').open) {
+            if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
                 event.preventDefault();
                 window.scrollTo(0, 0);
                 search.focus();
@@ -160,8 +171,15 @@ class AutoNav {
     }
 }
 
+// Pages 构建时写入扫描结果，本地直接打开仍使用手动配置。
+const scannedTools = null;
+
+function escapeHTML(text) {
+    return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+}
+
 // 自动初始化
-document.addEventListener('DOMContentLoaded', () => {
+if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', () => {
     window.autoNav = new AutoNav();
     if (document.getElementById('auto-nav')) {
         window.autoNav.init();

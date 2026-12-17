@@ -16,9 +16,9 @@
             </svg>Gwozai
         </a>
         <nav aria-label="工具分类"></nav>
-        <button class="create" onclick="document.querySelector('dialog').showModal()">
+        <a class="create" href="pages/admin/create-tool.html">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>创建工具
-        </button>
+        </a>
     </header>
     <main>
         <h1>工具导航</h1>
@@ -38,12 +38,6 @@
         <p id="empty" hidden>没有找到匹配的工具，试试其他关键词或分类。</p>
     </main>
     <footer id="gwozai-components"></footer>
-    <dialog aria-labelledby="create-title">
-        <h2 id="create-title">创建工具</h2>
-        <p>在项目根目录运行以下命令，按提示创建工具。</p>
-        <code>node pages/admin/create-tool.js</code>
-        <form method="dialog"><button class="create">关闭</button></form>
-    </dialog>
     <script src="js/auto-nav.js"></script>
     <script src="js/components.js"></script>
 </body>

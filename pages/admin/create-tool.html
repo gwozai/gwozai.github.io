@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>创建工具 - Gwozai 工具导航</title>
+    <link rel="stylesheet" href="create-tool.css">
+</head>
+<body>
+<header>
+    <a href="../../index.html">‹　返回导航</a>
+    <span id="mode">GitHub Pages</span>
+</header>
+<main>
+    <section class="settings">
+        <h1>创建工具</h1>
+        <div class="switch" id="modes" aria-label="工具来源" role="group">
+            <button value="template" aria-pressed="true">新建页面</button>
+            <button value="import" aria-pressed="false">导入 HTML</button>
+            <button value="link" aria-pressed="false">外部链接</button>
+        </div>
+        <form id="settings">
+            <div id="templates">
+                <h2>页面模板</h2>
+                <div class="choices"></div>
+            </div>
+            <div id="upload" hidden>
+                <label>导入单个 HTML 文件<input type="file" id="file" accept=".html,.htm"></label>
+                <p>仅导入可信的独立页面，最大 1 MB。下载时会添加导航注释，预览禁用脚本和外部资源，图标和名称只用于导航。</p>
+            </div>
+            <label id="link" hidden>工具网址<input name="url" type="url" placeholder="https://example.com"></label>
+            <div class="pair">
+                <label>工具名称<input name="title" maxlength="60" required placeholder="例如 JSON 格式化"></label>
+                <label>分类<select name="category"></select></label>
+            </div>
+            <label>工具描述<textarea name="desc" rows="2" maxlength="180" placeholder="用一句话介绍工具的用途"></textarea></label>
+            <label id="filename">文件名<input name="name" maxlength="60" placeholder="根据名称自动生成" spellcheck="false"></label>
+            <p id="path"></p>
+            <h2>图标与颜色</h2>
+            <div id="symbols" class="options" role="group" aria-label="图标"></div>
+            <div id="colors" class="options" role="group" aria-label="颜色"></div>
+        </form>
+    </section>
+    <section class="preview">
+        <div class="row">
+            <h2>实时预览</h2>
+            <div class="switch" id="devices" role="group" aria-label="预览宽度">
+                <button value="desktop" aria-pressed="true">桌面</button>
+                <button value="mobile" aria-pressed="false">手机</button>
+            </div>
+        </div>
+        <div class="stage">
+            <iframe title="工具页面预览" sandbox="allow-scripts"></iframe>
+            <p id="placeholder" hidden></p>
+        </div>
+        <div class="card">
+            <span id="icon"></span>
+            <div><strong></strong><p></p></div>
+            <span id="arrow">›</span>
+        </div>
+        <div class="actions">
+            <button id="prompt">复制 AI 提示词</button>
+            <button id="download">① 下载 HTML</button>
+            <a class="primary" id="github" target="_blank" rel="noopener noreferrer">② 上传到 GitHub ↗</a>
+        </div>
+        <div role="status" id="status"></div>
+        <textarea id="manual" hidden readonly aria-label="手动复制内容" rows="4"></textarea>
+        <p class="help">在 GitHub 上传下载好的文件，点击 Commit changes 提交到 main。<a href="https://github.com/gwozai/gwozai.github.io/actions/workflows/generate-html.yml" target="_blank" rel="noopener noreferrer">查看发布进度 ↗</a></p>
+    </section>
+</main>
+<footer id="gwozai-components"></footer>
+<script src="../../js/auto-nav.js"></script>
+<script src="tool-template.js"></script>
+<script src="editor.js"></script>
+<script src="../../js/components.js"></script>
+</body>
+</html>
