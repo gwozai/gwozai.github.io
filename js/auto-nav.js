@@ -30,16 +30,14 @@ class AutoNav {
         return {
             'dev': [
                 { file: 'conda_path_generator.html', title: 'Conda路径生成器', desc: 'Conda环境变量配置生成工具' },
-                { file: 'env-command-generator.html', title: '环境变量命令生成器', desc: 'PowerShell环境变量一行命令生成工具，支持Java、Maven、Tomcat、MySQL' },
+                { file: 'curl-notepad.html', title: 'curl 在线记事本', desc: '生成 curl 命令，读取、备份或写入在线记事本' },
                 { file: 'links.html', title: '链接转 PowerShell', desc: '生成批量打开链接、下载文件和检查签名的 PowerShell 命令' },
                 { file: 'java_env.html', title: 'Java环境配置', desc: 'Java环境变量生成工具' },
                 { file: 'java_powershell.html', title: 'Java PowerShell工具', desc: 'Java相关PowerShell脚本' },
                 { file: 'mysql-setup.html', title: 'MySQL安装配置', desc: 'MySQL数据库安装配置指南' },
-                { file: 'powershell-download-generator.html', title: 'PowerShell 下载解压命令生成器', desc: '生成 PowerShell 下载并解压 zip 文件的一行命令' },
                 { file: 'nvm-guide.html', title: 'NVM 安装指南', desc: 'macOS 上的 NVM 安装与卸载完整指南，支持官方脚本和 Homebrew 两种方式' },
                 { file: 'nvm-manual-install.html', title: 'NVM 手动安装指南', desc: 'NVM 和 Node.js 14 macOS 手动解压安装完整指南' },
                 { file: 'springboot.html', title: 'SpringBoot工具', desc: 'SpringBoot开发辅助工具' },
-                { file: 'windows-config.html', title: 'Windows 环境配置指南', desc: 'Windows 环境变量设置、软件安装和故障排除完整指南' },
                 { url: 'https://voiceless-chocolate-lz4padqhj4.edgeone.app/', title: 'SQL 时间随机化', desc: '把 SQL 文件中的时间字面量随机替换到指定范围内，全程本地离线完成' }
             ],
             'security': [
@@ -194,18 +192,16 @@ if (typeof module !== 'undefined' && module.exports) {
 }
 // 每个图标使用 24 × 24 的坐标系，新增工具没有专属图标时使用默认值。
 const icons = {
+    'curl-notepad.html': ['#a5a9ff','#5d51bf','M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6'],
     default: ['#7e91af','#46536b','M4 4h16v16H4zM4 9h16M10 9v11'],
     'conda_path_generator.html': ['#59de98','#03965a','M20 8a9 9 0 1 0 0 8M15 8h5V3M9 12h6'],
-    'env-command-generator.html': ['#58667c','#141722','m5 6 6 6-6 6m8 0h6'],
     'links.html': ['#61bcff','#145edf','m6 6 6 6-6 6m7 0h6'],
     'java_env.html': ['#ffb45b','#fd5429','M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h2a3 3 0 0 1-2 6M4 22h14M9 7c-3-3 3-3 0-6m5 6c-3-2 2-3 0-5'],
     'java_powershell.html': ['#61bcff','#1761ec','m7 6 6 6-6 6m6 0h5M4 4h16'],
     'mysql-setup.html': ['#53d3ef','#0372bf','M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0'],
-    'powershell-download-generator.html': ['#b198ff','#7244eb','M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5'],
     'nvm-guide.html': ['#85da59','#209644','M12 2 3 7v10l9 5 9-5V7zM9 15V9l6 6V9'],
     'nvm-manual-install.html': ['#ffbf55','#ee7f13','m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M8 5l9 5'],
     'springboot.html': ['#a1dc54','#2b9d35','M3 20Q9 11 16 9M6 17C1 5 15 8 21 3q1 19-15 14Z'],
-    'windows-config.html': ['#64c3ff','#006be9','M3 5l18-3v20L3 19zM3 12h18M11 4v16'],
     'SQL 时间随机化': ['#928aff','#5641ca','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2'],
     'md5.html': ['#768ba9','#34445d','M10 3 6 21M18 3l-4 18M4 9h17M3 15h17'],
     'encrypt-tool.html': ['#59d7c7','#09878c','M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3'],
