@@ -26,15 +26,17 @@
             <h1 class="text-2xl font-bold text-center text-gray-800 mb-6">环境变量配置工具</h1>
 
             <div class="mb-8">
-                <div class="flex items-center mb-2">
+                <div class="flex flex-wrap items-center gap-y-2 mb-2">
                     <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white font-bold mr-3">1</div>
                     <h2 class="text-xl font-semibold text-gray-700">输入环境路径</h2>
+                    <button type="button" id="clearPathsBtn" class="ml-auto px-3 py-2 rounded text-sm text-white hover:opacity-90"
+                            style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)">清空所有路径</button>
                 </div>
                 <p class="text-gray-600 mb-4 pl-11">请输入需要配置的环境路径，留空则不配置</p>
 
                 <div class="space-y-4 pl-11">
                     <div>
-                        <label for="javaPath" class="block text-sm font-medium text-gray-700 mb-1">Java 路径</label>
+                        <label for="javaPath" class="block text-sm font-medium text-gray-700 mb-1">Java 路径（bin 目录将置于系统 PATH 首位）</label>
                         <input type="text" id="javaPath" placeholder="例如: C:\Program Files\Java\jdk-17" 
                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
                         <div id="javaPathError" class="hidden text-danger text-sm mt-1"></div>
@@ -132,6 +134,17 @@
             mavenPathInput.value = "D:\\Program Files\\apache-maven-3.8.5";
             tomcatPathInput.value = "D:\\Program Files\\apache-tomcat-10.1.28";
 
+            document.getElementById('clearPathsBtn').addEventListener('click', function() {
+                for (const input of [javaPathInput, mavenPathInput, tomcatPathInput, mysqlPathInput]) {
+                    input.value = '';
+                }
+                scriptContent.textContent = '';
+                scriptSection.classList.add('hidden');
+                errorMessage.textContent = '';
+                errorSection.classList.add('hidden');
+                javaPathInput.focus();
+            });
+
             generateBtn.addEventListener('click', function() {
                 const javaPath = javaPathInput.value.trim();
                 const mavenPath = mavenPathInput.value.trim();
@@ -205,17 +218,30 @@
                             `<# Set ${home} #> $env:${home} = ${quote(path)}`,
                             `[Environment]::SetEnvironmentVariable('${home}', $env:${home}, 'Machine')`
                         );
-                        entries.push(`'%${home}%\\bin'`);
+                        if (home !== 'JAVA_HOME') entries.push(`'%${home}%\\bin'`);
                     } else {
                         entries.push(quote(path));
                     }
                 }
 
                 commands.push(
-                    "<# Update machine PATH #> $path = [Environment]::GetEnvironmentVariable('Path', 'Machine')",
-                    "$newPath = $path",
-                    `foreach ($entry in @(${entries.join(', ')})) { if (($newPath -split ';') -notcontains $entry) { $newPath = $newPath.TrimEnd(';') + ';' + $entry } }`,
-                    "if ($newPath -ne $path) { [Environment]::SetEnvironmentVariable('Path', $newPath, 'Machine') }",
+                    "<# Read unexpanded machine PATH #> $envKey = 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment'",
+                    "$path = (Get-Item -LiteralPath $envKey -ErrorAction Stop).GetValue('Path', '', 'DoNotExpandEnvironmentNames')",
+                    "$parts = @($path -split ';')"
+                );
+                if (javaPath) {
+                    commands.push(
+                        "<# Put Java first #> $javaBin = '%JAVA_HOME%\\bin'",
+                        "$jdkBin = $env:JAVA_HOME.TrimEnd('\\') + '\\bin'",
+                        `$parts = @($javaBin) + @($parts | Where-Object { $_.Trim().Trim('"').TrimEnd('\\') -notin @($javaBin, $jdkBin) })`
+                    );
+                }
+                if (entries.length) {
+                    commands.push(`foreach ($entry in @(${entries.join(', ')})) { if ($parts -notcontains $entry) { $parts += $entry } }`);
+                }
+                commands.push(
+                    "$newPath = $parts -join ';'",
+                    "if ($newPath -cne $path) { New-ItemProperty -LiteralPath $envKey -Name Path -Value $newPath -PropertyType ExpandString -Force -ErrorAction Stop | Out-Null }",
                     "<# Refresh session PATH #> $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')",
                     '$env:Path = [Environment]::ExpandEnvironmentVariables("$newPath;$userPath")'
                 );
