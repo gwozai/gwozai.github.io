@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-CATEGORIES = ('dev', 'security', 'media', 'fun', 'utility')
+CATEGORIES = ('dev', 'api', 'security', 'media', 'fun', 'utility')
 
 
 class Metadata(HTMLParser):
@@ -16,6 +16,7 @@ class Metadata(HTMLParser):
         self.active = None
         self.description = ''
         self.custom = {}
+        self.redirect = False
 
     def handle_starttag(self, tag, attrs):
         if tag in self.fields and not self.fields[tag]:
@@ -24,6 +25,9 @@ class Metadata(HTMLParser):
             attrs = dict(attrs)
             if (attrs.get('name') or '').lower() == 'description':
                 self.description = attrs.get('content') or ''
+            if (attrs.get('http-equiv') or '').lower() == 'refresh' and re.search(
+                    r';\s*url\s*=', attrs.get('content') or '', re.I):
+                self.redirect = True
 
     def handle_endtag(self, tag):
         if tag == self.active:
@@ -53,6 +57,8 @@ def entry_for(file):
         parser = Metadata()
         parser.feed(file.read_text(encoding='utf-8-sig'))
         parser.close()
+        if parser.redirect:
+            return None
         info = parser.custom
         title = ''.join(parser.fields['title']).strip() or ''.join(parser.fields['h1']).strip()
         title = re.sub(r'\s*[-|–—]\s*Gwozai\s*工具导航$', '', title, flags=re.I)
@@ -73,8 +79,9 @@ def build(root):
     inventory = {}
     for category in CATEGORIES:
         files = sorted((root / 'tools' / category).iterdir())
-        inventory[category] = [entry_for(f) for f in files if f.is_file()
-                               and (f.suffix.lower() in ('.html', '.htm') or f.name.endswith('.link.json'))]
+        entries = (entry_for(f) for f in files if f.is_file()
+                   and (f.suffix.lower() in ('.html', '.htm') or f.name.endswith('.link.json')))
+        inventory[category] = [entry for entry in entries if entry is not None]
         print(category, len(inventory[category]))
     target = root / 'js/auto-nav.js'
     source = target.read_text(encoding='utf-8')

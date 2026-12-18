@@ -25,6 +25,8 @@ class NavigationTest(unittest.TestCase):
         (self.dev / '新 工具.html').write_text('<title>新 &amp; 工具</title><!-- desc: 描述 -->')
         (self.dev / 'test.link.json').write_text('{"title":"Link","url":"https://example.com/"}')
         (self.dev / 'data.json').write_text('[]')
+        shutil.copy('tools/dev/curl-notepad.html', self.dev)
+        shutil.copy('tools/api/curl-notepad.html', self.root / 'tools/api')
         js = """const t = require('./pages/admin/tool-template');
         console.log(t.build({title:'Demo', desc:'测试', category:'dev', color:'绿'}, {dev:1}).html);"""
         (self.dev / 'demo.html').write_bytes(subprocess.check_output(['node', '-e', js]))
@@ -41,6 +43,8 @@ class NavigationTest(unittest.TestCase):
         self.assertIn('icon', tools['demo.html'])
         self.assertIn('https://example.com/', tools)
         self.assertNotIn('mysql-setup.html', tools)
+        self.assertNotIn('curl-notepad.html', tools)
+        self.assertEqual([item['file'] for item in catalog['api']], ['curl-notepad.html'])
 
     def test_bad_url(self):
         file = self.dev / 'bad.link.json'

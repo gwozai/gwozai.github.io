@@ -364,6 +364,9 @@ bindCopy(copy,result)
 
 bindCopy($('fileCopy'),$('fileResult'))
 const fileInput=$('fileLink')
+function downloadCommand(name,uri){
+  return `& { $ErrorActionPreference = 'Stop'; $dir = New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())); $file = Join-Path $dir.FullName '${name}'; Invoke-WebRequest -UseBasicParsing -Uri '${uri}' -OutFile $file; Get-FileHash -LiteralPath $file -Algorithm SHA256 | Format-List Path,Hash; Get-AuthenticodeSignature -LiteralPath $file | Format-List Status,StatusMessage,SignerCertificate }`
+}
 function renderFile(){
   const links=extract(fileInput.value)
   const ready=links.length===1
@@ -383,7 +386,7 @@ function renderFile(){
   if(/^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\.|$)/i.test(name))name='_'+name
   $('fileInfo').textContent='文件名  '+name+(url.protocol==='http:'?'　HTTP 未加密，文件可能在传输中被篡改。':'')
   const uri=url.href.replace(/'/g,'%27')
-  $('fileResult').textContent=`& { $ErrorActionPreference = 'Stop'; $dir = New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())); $file = Join-Path $dir.FullName '${name}'; Invoke-WebRequest -UseBasicParsing -Uri '${uri}' -OutFile $file; Get-FileHash -LiteralPath $file -Algorithm SHA256 | Format-List Path,Hash; Get-AuthenticodeSignature -LiteralPath $file | Format-List Status,StatusMessage,SignerCertificate }`
+  $('fileResult').textContent=downloadCommand(name,uri)
 }
 fileInput.oninput=renderFile
 $('fileClear').onclick=()=>{fileInput.value='';renderFile();fileInput.focus()}
@@ -580,6 +583,7 @@ const downloads=[
   },
   {
     title:'Ventoy 1.1.19 · Windows',
+    downloadSource:'备用下载（HTTP）',
     file:'ventoy-1.1.19-windows.zip',
     hash:'08c5b2ffabcb81da89eb24fc3607842cb58ada3ee67579f16682208aef685b00',
     note:'优先从官方发布页下载。HTTP 备用源未经验证，请先校验压缩包再解压。',
@@ -590,7 +594,7 @@ const downloads=[
     }
   }
 ]
-for(const {title,file,hash,sources,note} of downloads){
+for(const {title,file,hash,sources,note,downloadSource} of downloads){
   const row=$('commandRow').content.firstElementChild.cloneNode(true)
   row.querySelector('strong').textContent=title
   const filename=row.querySelector('p')
@@ -610,6 +614,16 @@ for(const {title,file,hash,sources,note} of downloads){
     const info=document.createElement('p')
     info.textContent=note
     links.after(info)
+  }
+  if(downloadSource){
+    const download=$('commandRow').content.firstElementChild.cloneNode(true)
+    download.querySelector('strong').textContent=title
+    download.querySelector('p').textContent='通过 HTTP 备用源下载到临时目录，显示文件路径、SHA-256 和签名状态。解压前请与官方哈希值核对。'
+    const script=download.querySelector('code')
+    script.textContent=downloadCommand(file,sources[downloadSource])
+    bindCopy(download.querySelector('button'),script)
+    $('downloads').append(download)
+    row.querySelector('strong').textContent='Ventoy · 校验本地压缩包'
   }
   const code=row.querySelector('code')
   code.textContent=`(Get-FileHash -LiteralPath './${file}' -Algorithm SHA256 -ErrorAction Stop).Hash -eq '${hash}'`

@@ -102,6 +102,7 @@ h3 { text-wrap: balance; margin: 0; font-size: 16px; font-weight: 600; overflow-
     .tool-link { padding: 18px 16px; gap: 12px }
     nav button { padding: 10px clamp(4px, 2vw, 12px); font-size: 13px }
     nav span { display: none }
+    nav button[data-category="api"] span { display: inline }
     .search input { height: 48px }
 }
 @media (prefers-reduced-motion: no-preference) {

@@ -5,6 +5,7 @@ class AutoNav {
     constructor() {
         this.categories = {
             'dev': { name: '🛠️ 开发工具', color: '#007acc', description: '开发环境配置和编程工具' },
+            'api': { name: '🔌 API', color: '#5147ae', description: 'API 请求和命令工具' },
             'security': { name: '🔐 安全工具', color: '#dc3545', description: '加密解密和安全检测工具' },
             'media': { name: '🎵 媒体工具', color: '#28a745', description: '音视频处理和媒体相关工具' },
             'fun': { name: '🎮 娱乐功能', color: '#ffc107', description: '趣味工具和互动娱乐' },
@@ -30,15 +31,18 @@ class AutoNav {
         return {
             'dev': [
                 { file: 'conda_path_generator.html', title: 'Conda路径生成器', desc: 'Conda环境变量配置生成工具' },
-                { file: 'curl-notepad.html', title: 'curl 在线记事本', desc: '生成 curl 命令，读取、备份或写入在线记事本' },
                 { file: 'links.html', title: '链接转 PowerShell', desc: '生成批量打开链接、下载文件和检查签名的 PowerShell 命令' },
                 { file: 'java_env.html', title: 'Java环境配置', desc: 'Java环境变量生成工具' },
                 { file: 'java_powershell.html', title: 'Java PowerShell工具', desc: 'Java相关PowerShell脚本' },
                 { file: 'mysql-setup.html', title: 'MySQL安装配置', desc: 'MySQL数据库安装配置指南' },
+                { file: 'minio-ops-guide.html', title: 'MinIO 运维命令手册', desc: '按场景查找和复制 MinIO Client 命令，涵盖对象存储、分享、版本恢复与生命周期管理' },
                 { file: 'nvm-guide.html', title: 'NVM 安装指南', desc: 'macOS 上的 NVM 安装与卸载完整指南，支持官方脚本和 Homebrew 两种方式' },
                 { file: 'nvm-manual-install.html', title: 'NVM 手动安装指南', desc: 'NVM 和 Node.js 14 macOS 手动解压安装完整指南' },
                 { file: 'springboot.html', title: 'SpringBoot工具', desc: 'SpringBoot开发辅助工具' },
                 { url: 'https://voiceless-chocolate-lz4padqhj4.edgeone.app/', title: 'SQL 时间随机化', desc: '把 SQL 文件中的时间字面量随机替换到指定范围内，全程本地离线完成' }
+            ],
+            'api': [
+                { file: 'curl-notepad.html', title: 'curl 在线记事本', desc: '生成 curl 命令，读取、备份或写入在线记事本' }
             ],
             'security': [
                 { file: 'md5.html', title: 'MD5哈希工具', desc: 'MD5加密和验证工具' },

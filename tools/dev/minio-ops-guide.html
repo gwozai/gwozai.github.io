@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="按场景查找和复制 MinIO Client 命令，涵盖对象存储、分享、版本恢复与生命周期管理">
+<title>MinIO 运维命令手册 - Gwozai工具导航</title>
+<style>
+:root{color-scheme:light;--bg:#f5f6f8;--panel:#fff;--ink:#192234;--muted:#657287;--line:#e1e5eb;--accent:#9e2346;--accentbg:#f9edf1;--code:#152337;--green:#176b4e;--amber:#946115;--radius:12px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.topbar{min-height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:14px 30px;gap:20px;position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.3px}.brandmark{display:grid;place-items:center;background:var(--accent);width:38px;height:38px;border-radius:9px;color:white;font:bold 21px ui-monospace,monospace}.node{font:13px ui-monospace,SFMono-Regular,monospace;border-radius:7px;border:1px solid #dfced6;background:#fff6f9;padding:7px 12px;color:var(--accent);max-width:50%;overflow:hidden;text-overflow:ellipsis}.layout{display:grid;grid-template-columns:248px minmax(0,1fr);max-width:1550px;margin:auto;min-height:100vh}.sidebar{background:white;border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:68px;height:calc(100vh - 68px);overflow:auto}.nav-heading{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:14px 12px 7px}.navlink{display:flex;padding:8px 12px;border-radius:7px;align-items:center;gap:8px;font-size:14px;line-height:1.4;color:#445167;margin:2px 0}.navlink:hover,.navlink.active{background:var(--accentbg);color:var(--accent)}.navlink span:first-child{flex:1}.navlink small{color:#8490a2;font-size:12px}.main{min-width:0;padding:32px 38px 64px;max-width:1200px;width:100%;margin:0 auto}.eyebrow{font-weight:650;font-size:13px;letter-spacing:.06em;color:var(--accent);margin:0 0 8px}.hero h1{font-size:36px;line-height:1.2;letter-spacing:-1px;margin:0 0 8px}.hero p{color:var(--muted);margin:0 0 22px}.overview{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.card{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:20px;min-width:0}.card h2{font-size:17px;margin:0 0 14px}.server-row{display:grid;grid-template-columns:90px 1fr;gap:9px;padding:5px 0;font-size:14px}.server-row span:first-child{color:var(--muted)}code{font-family:SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:13px}.server-row code{overflow-wrap:anywhere}.warning{margin:14px 0 0;font-size:13px;color:var(--amber);line-height:1.55}.stats{display:flex;gap:13px;margin-bottom:14px}.stat{flex:1;background:var(--bg);border-radius:8px;padding:9px 12px}.stat strong{display:block;font-size:25px;line-height:1.25}.stat span{font-size:13px;color:var(--muted)}.quick-list{display:flex;flex-wrap:wrap;gap:8px}.quick-list a{border:1px solid var(--line);border-radius:7px;padding:6px 10px;font-size:13px;font-weight:600}.quick-list a:hover{border-color:var(--accent);color:var(--accent)}.bucketdetails{margin:16px 0 20px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.bucketdetails summary{cursor:pointer;padding:13px 20px;font-weight:650;font-size:15px}.buckets{width:100%;border-collapse:collapse;text-align:left;font-size:14px}.buckets td,.buckets th{padding:10px 20px;border-top:1px solid var(--line)}.buckets th{background:#f7f8fa;color:var(--muted);font-weight:600}.buckets td:first-child{white-space:nowrap;color:#80344e;font:bold 13px ui-monospace,monospace}.searchbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0 20px}.searchwrap{flex:1;min-width:200px;position:relative}.searchwrap input{width:100%;padding:12px 44px 12px 40px;border:1px solid #cfd6df;border-radius:9px;background:white;outline:none;color:var(--ink)}.searchwrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #9e23461a}.search-icon{position:absolute;left:13px;top:13px;width:20px;height:20px;color:var(--muted)}.clear{border:0;background:transparent;position:absolute;right:9px;top:9px;color:var(--muted);font-size:22px;line-height:30px}.tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--line);background:white;border-radius:9px}.tabs button{border:0;border-radius:6px;padding:7px 13px;font-size:14px;background:white;color:var(--muted)}.tabs button.active{background:var(--accentbg);color:var(--accent);font-weight:650}.resultcount{color:var(--muted);font-size:13px;margin-bottom:16px}.section{scroll-margin-top:90px;margin-bottom:34px}.section-head{display:flex;gap:12px;align-items:center;margin:0 0 8px}.section-head h2{font-size:22px;letter-spacing:-.25px;margin:0}.level{border:1px solid var(--line);border-radius:5px;font-size:12px;color:var(--muted);padding:1px 7px}.level.advanced{color:var(--accent);border-color:#e7ccd5;background:var(--accentbg)}.note{color:var(--muted);font-size:14px;margin:0 0 13px;line-height:1.65}.commands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.command{min-width:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}.command-head{min-height:52px;display:flex;align-items:center;gap:8px;padding:11px 13px;justify-content:space-between}.command-title{font-size:14px;font-weight:650;flex:1;line-height:1.45}.risky{font-size:11px;white-space:nowrap;color:var(--amber);background:#fff6dc;border:1px solid #efdfb2;padding:2px 6px;border-radius:4px}.copy{border:1px solid var(--line);border-radius:6px;background:white;color:#46536a;display:flex;align-items:center;gap:5px;font-size:12px;padding:4px 8px;white-space:nowrap}.copy:hover{color:var(--accent);border-color:var(--accent)}.copy.copied{color:var(--green);border-color:#8bb8a6}.copy svg{width:13px;height:13px}.code{margin:0;background:var(--code);color:#e7eefb;font:13px/1.65 SFMono-Regular,Consolas,"Liberation Mono",monospace;padding:13px 14px;white-space:pre-wrap;overflow-wrap:anywhere;flex:1;min-height:54px}.riskcommand{border-color:#e7d5ae}.riskcommand .command-head{background:#fffdf7}.section[hidden],.command[hidden]{display:none}.empty{border:1px dashed var(--line);border-radius:12px;text-align:center;background:white;padding:35px;color:var(--muted)}.footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-top:20px}.footer a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}.mobile-nav{display:none}.toast{position:fixed;right:20px;bottom:20px;padding:12px 18px;border-radius:9px;background:#172a3f;color:white;font-size:14px;z-index:10;box-shadow:0 10px 30px #0002;opacity:0;transform:translateY(6px);transition:.15s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.backtop{display:inline-block;margin-top:14px;color:var(--accent);font-weight:650}
+@media(max-width:1000px){.layout{grid-template-columns:205px minmax(0,1fr)}.main{padding:26px 22px}.commands{grid-template-columns:1fr}.overview{grid-template-columns:1fr}.sidebar{padding:15px 10px}.topbar{padding:13px 20px}}
+@media(max-width:680px){.topbar{min-height:60px;padding:10px 16px}.brand{gap:8px;font-size:15px}.brandmark{width:34px;height:34px}.node{font-size:11px;padding:6px}.layout{display:block}.sidebar{display:none}.main{padding:22px 16px 40px}.hero h1{font-size:29px}.hero p{font-size:14px}.mobile-nav{display:block;margin:12px 0}.mobile-nav select{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:white;color:var(--ink)}.card{padding:15px}.server-row{grid-template-columns:76px 1fr}.buckets td,.buckets th{padding:10px 12px}.buckets td:first-child{white-space:normal;overflow-wrap:anywhere}.searchwrap{flex-basis:100%}.tabs{width:100%}.tabs button{flex:1}.section-head h2{font-size:20px}.section{scroll-margin-top:75px}.note{font-size:14px}.code{font-size:13px}}
+@media print{.topbar,.sidebar,.searchbar,.mobile-nav,.copy,.toast,.backtop{display:none}.layout{display:block}.main{padding:0}.commands{grid-template-columns:1fr 1fr}.code{color:#000;background:#f3f3f3}.command{break-inside:avoid}.section{break-inside:auto}.footer{display:none}}
+.back-link{flex-shrink:0;padding:6px 10px;border-radius:7px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;font-size:13px;font-weight:600}
+.toast{bottom:92px}
+.parameter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px 12px}
+.parameter-grid label{display:grid;align-content:start;gap:4px;min-width:0;color:var(--muted);font-size:13px}
+.parameter-grid input{width:100%;min-width:0;border:1px solid #cfd6df;border-radius:7px;background:white;color:var(--ink);padding:6px 9px;font:13px/1.5 SFMono-Regular,Consolas,monospace}
+.parameter-grid input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.parameter-grid input[aria-invalid="true"]{border-color:var(--accent)}
+.connection-params .endpoint-field{grid-column:1/-1}
+.command-params{border-top:1px solid var(--line);padding:8px 13px;font-size:13px}
+.command-params summary{cursor:pointer;color:var(--accent);width:fit-content;font-weight:650}
+.command-params .parameter-grid{margin:9px 0 3px}
+.copy:disabled{opacity:.55;cursor:default}
+@media print{.command-params{display:none}}
+</style>
+</head>
+<body id="top">
+<header class="topbar"><div class="brand"><div class="brandmark">M</div>MinIO 运维手册</div><a class="back-link" href="../../index.html">← 返回导航</a></header>
+<div class="layout"><aside class="sidebar" aria-label="章节导航"><div id="nav"></div></aside>
+<main class="main"><div class="hero"><p class="eyebrow">MinIO Client · macOS</p><h1>MinIO 运维命令手册</h1><p>填写连接参数，在命令卡片中修改路径或选项，即可预览并复制生成的命令。</p></div>
+<div class="overview">
+<section class="card"><h2>连接参数</h2>
+  <div class="parameter-grid connection-params" id="connectionParams">
+    <label>节点别名<input id="alias" value="n8nminio" autocomplete="off" spellcheck="false"></label>
+    <label>访问密钥 ID<input id="accessKey" value="YOUR_ACCESS_KEY" autocomplete="off" spellcheck="false"></label>
+    <label class="endpoint-field">S3 API 地址<input id="endpoint" value="http://192.0.2.10:3001" type="url" autocomplete="off" spellcheck="false"></label>
+  </div>
+  <p class="warning">连接参数会自动保存到当前浏览器，并应用到相关命令。配置节点时，在 Mac 终端按提示输入 Secret Key。</p>
+  <p id="connectionError" class="warning" role="status" hidden></p>
+  <p id="connectionStorageError" class="warning" role="status" hidden>当前浏览器无法保存连接参数，刷新后可能需要重新填写。</p>
+</section>
+<section class="card"><h2>常用入口</h2><div class="stats"><div class="stat"><strong id="commandTotal">–</strong><span>命令示例</span></div><div class="stat"><strong>7</strong><span>存储桶</span></div></div><div class="quick-list"><a href="#s4">查看文件</a><a href="#s6">上传</a><a href="#s7">下载</a><a href="#s9">分享下载</a><a href="#s10">临时收件</a><a href="#admin">服务状态</a><a href="#lifecycle">自动清理</a><a href="#versions">文件恢复</a></div></section>
+</div>
+<details class="bucketdetails" open><summary>存储桶与用途</summary><table class="buckets"><thead><tr><th>桶名</th><th>用途</th></tr></thead><tbody><tr><td>album</td><td>主网盘；windows-setup/、mac-setup/ 安装包及 Tailscale、Clash Verge、CC Switch 等缓存</td></tr><tr><td>dish-images</td><td>菜品图片</td></tr><tr><td>docs</td><td>文档与运维指南</td></tr><tr><td>goods-images</td><td>商品图片</td></tr><tr><td>html</td><td>静态网页（原配置为 public，待核验）</td></tr><tr><td>openclaw-backups</td><td>OpenClaw 备份</td></tr><tr><td>temp-upload</td><td>临时收件（预签名 POST）</td></tr></tbody></table></details>
+<div class="mobile-nav"><select id="mobileNav" aria-label="跳转到章节"><option value="">跳转到章节</option></select></div>
+<div class="searchbar" id="search"><div class="searchwrap"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="query" type="search" placeholder="搜索命令、说明或桶名…" aria-label="搜索命令"><button class="clear" id="clear" aria-label="清空搜索" hidden>×</button></div><div class="tabs" aria-label="命令分类"><button data-level="全部" class="active">全部</button><button data-level="基础">基础</button><button data-level="高级">高级</button></div></div>
+<div class="resultcount" id="resultCount" aria-live="polite"></div><div id="sections"></div><div id="empty" class="empty" hidden>没有找到匹配的命令，请更换关键词或切换分类。</div>
+<footer class="footer">命令仅供参考，不会连接服务器或自动执行。节点和桶名为示例，实际支持情况以本机 mc 版本为准。危险操作需确认目标并备份。<br>参考：<a href="https://docs.min.io/aistor/reference/cli/" target="_blank" rel="noopener noreferrer">MinIO 官方 CLI 文档</a> · <a href="https://docs.min.io/aistor/reference/cli/mc-share/mc-share-upload/" target="_blank" rel="noopener noreferrer">临时分享上传</a> · <a href="https://docs.min.io/aistor/reference/cli/mc-ilm-rule/" target="_blank" rel="noopener noreferrer">生命周期管理</a><br><a class="backtop" href="#top">返回顶部</a></footer></main></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const GROUPS = [
+    {
+        id: "s2",
+        title: "安装、配置和检查连接",
+        level: "基础",
+        note: "已安装 mc 时无需重复配置。查看 alias 可能显示凭据，切勿公开。",
+        commands: [
+            {"title":"Mac 安装 mc（已安装则跳过）","code":"brew install minio/stable/mc","risk":false},
+            {"title":"查看 mc 路径和版本","code":"command -v mc\nmc --version","risk":false},
+            {"title":"查看默认节点配置（可能显示凭据）","code":"mc alias list {{alias}}","risk":false},
+            {"title":"查看所有桶，确认连接和权限","code":"mc ls {{alias}}","risk":false},
+            {"title":"配置默认节点","code":"read -s \"MINIO_PASSWORD?请输入 MinIO 密码: \"\necho\nmc alias set {{alias}} {{endpoint}} {{accessKey}} \"$MINIO_PASSWORD\" --api S3v4\nunset MINIO_PASSWORD\nmc ls {{alias}}","risk":false}
+        ]
+    },
+    {
+        id: "s4",
+        title: "查看桶、文件、容量与搜索",
+        level: "基础",
+        note: "对象前缀相当于文件夹。查询、搜索、容量统计均为只读操作。",
+        commands: [
+            {"title":"查看全部桶","code":"mc ls {{alias}}","risk":false},
+            {"title":"查看主网盘根目录","code":"mc ls {{remote:album}}","risk":false},
+            {"title":"查看 Windows 安装包","code":"mc ls {{remote:album/windows-setup/}}","risk":false},
+            {"title":"递归查看桶内全部对象","code":"mc ls --recursive {{remote:album}}","risk":false},
+            {"title":"查看桶的存储用量","code":"mc du {{remote:album}}","risk":false},
+            {"title":"查找所有 exe 安装包","code":"mc find {{remote:album}} --name {{pattern:*.exe}}","risk":false},
+            {"title":"查看单个对象的大小、时间、元数据等","code":"mc stat {{remote:album/windows-setup/example.exe}}","risk":false},
+            {"title":"直接查看远程文本文件","code":"mc cat {{remote:docs/minio-share-upload-guide.md}}","risk":false}
+        ]
+    },
+    {
+        id: "s5",
+        title: "建桶",
+        level: "基础",
+        note: "S3 不需要提前建立虚拟文件夹，上传时指定对象前缀即可。",
+        commands: [
+            {"title":"创建临时收件桶（已存在时跳过）","code":"mc mb -p {{remote:temp-upload}}","risk":false},
+            {"title":"创建示例桶","code":"mc mb -p {{remote:example-bucket}}","risk":false}
+        ]
+    },
+    {
+        id: "s6",
+        title: "上传文件到 MinIO",
+        level: "基础",
+        note: "同名文件可能被覆盖，上传前使用 mc stat 检查。",
+        commands: [
+            {"title":"上传 Windows 安装包到指定目录","code":"mc cp {{local:~/Downloads/setup.exe}} {{remote:album/windows-setup/}}","risk":false},
+            {"title":"上传 Mac 安装包","code":"mc cp {{local:~/Downloads/setup.dmg}} {{remote:album/mac-setup/}}","risk":false},
+            {"title":"上传并指定远程文件名","code":"mc cp {{local:~/Downloads/setup.exe}} {{remote:album/windows-setup/my-setup.exe}}","risk":false},
+            {"title":"递归上传本地目录中的内容","code":"mc cp --recursive {{local:~/Downloads/installers/}} {{remote:album/windows-setup/}}","risk":false},
+            {"title":"上传运维文档","code":"mc cp {{local:~/Downloads/MinIO常用操作手册.md}} {{remote:docs/}}","risk":false},
+            {"title":"上传后确认","code":"mc ls {{remote:album/windows-setup/}}","risk":false}
+        ]
+    },
+    {
+        id: "s7",
+        title: "下载文件到本机",
+        level: "基础",
+        note: "下载示例使用 Mac 的 Downloads 目录。",
+        commands: [
+            {"title":"下载单个对象到 Mac 下载目录","code":"mc cp {{remote:album/windows-setup/example.exe}} {{local:~/Downloads/}}","risk":false},
+            {"title":"下载 MinIO 运维指南","code":"mc cp {{remote:docs/minio-share-upload-guide.md}} {{local:~/Downloads/}}","risk":false},
+            {"title":"递归下载 Windows 安装包目录","code":"mkdir -p {{local:~/Downloads/windows-setup/}}\nmc cp --recursive {{remote:album/windows-setup/}} {{local:~/Downloads/windows-setup/}}","risk":false},
+            {"title":"下载整个 OpenClaw 备份桶","code":"mkdir -p {{local:~/Downloads/openclaw-backups/}}\nmc cp --recursive {{remote:openclaw-backups/}} {{local:~/Downloads/openclaw-backups/}}","risk":false}
+        ]
+    },
+    {
+        id: "s8",
+        title: "复制、移动与重命名",
+        level: "基础",
+        note: "移动和重命名会删除源对象；重要文件建议先复制再确认。",
+        commands: [
+            {"title":"桶内复制","code":"mc cp {{remote:album/windows-setup/example.exe}} {{remote:album/example.exe}}","risk":false},
+            {"title":"跨桶复制","code":"mc cp {{remote:temp-upload/report.pdf}} {{remote:docs/report.pdf}}","risk":false},
+            {"title":"桶内重命名（本质为复制后删除源对象）","code":"mc mv {{remote:album/old.exe}} {{remote:album/new.exe}}","risk":true},
+            {"title":"跨桶移动（成功后源对象不再保留）","code":"mc mv {{remote:temp-upload/report.pdf}} {{remote:docs/report.pdf}}","risk":true}
+        ]
+    },
+    {
+        id: "s9",
+        title: "临时分享下载（发给别人下载）",
+        level: "基础",
+        note: "仅向预期收件人发送完整预签名 URL，链接包含临时授权。",
+        commands: [
+            {"title":"生成 24 小时有效的下载链接","code":"mc share download --expire={{duration:24h}} {{remote:album/windows-setup/example.exe}}","risk":false},
+            {"title":"生成 1 小时有效的下载链接","code":"mc share download --expire={{duration:1h}} {{remote:docs/report.pdf}}","risk":false},
+            {"title":"为一个前缀下的文件分别生成临时下载链接","code":"mc share download --recursive --expire={{duration:24h}} {{remote:album/windows-setup/}}","risk":false},
+            {"title":"从预签名 URL 下载","code":"curl -fL -o {{local:example.exe}} {{url:完整预签名下载URL}}","risk":false}
+        ]
+    },
+    {
+        id: "s10",
+        title: "临时分享上传（让别人传文件给自己）",
+        level: "基础",
+        note: "这是预签名 POST 上传，不是网页链接。对方执行完整 curl 命令，Windows 使用 curl.exe，保留所有签名字段。 详细指南位于 n8nminio/docs/minio-share-upload-guide.md；为每位收件人使用独立前缀可减少同名覆盖。",
+        commands: [
+            {"title":"创建临时收件桶","code":"mc mb -p {{remote:temp-upload}}","risk":false},
+            {"title":"生成24小时上传命令","code":"mc share upload --recursive --expire={{duration:24h}} {{remote:temp-upload/}}","risk":false},
+            {"title":"生成24小时上传命令（独立任务）","code":"mc share upload --recursive --expire={{duration:24h}} {{remote:temp-upload/task-001/}}","risk":false},
+            {"title":"查看收到的文件","code":"mc ls --recursive {{remote:temp-upload}}","risk":false},
+            {"title":"下载到 Mac","code":"mc cp {{remote:temp-upload/report.pdf}} {{local:~/Downloads/}}","risk":false},
+            {"title":"将收到的文件复制到正式存储桶","code":"mc cp {{remote:temp-upload/report.pdf}} {{remote:docs/report.pdf}}","risk":false}
+        ]
+    },
+    {
+        id: "s11",
+        title: "匿名访问和静态网页",
+        level: "基础",
+        note: "公开读取不应等同于公开写入。修改前确认现有匿名访问策略与依赖。",
+        commands: [
+            {"title":"查看 html 桶的匿名访问策略","code":"mc anonymous get {{remote:html}}","risk":false},
+            {"title":"查看 album 桶的匿名访问策略","code":"mc anonymous get {{remote:album}}","risk":false},
+            {"title":"上传静态页面（index.html 为示例）","code":"mc cp {{local:~/Downloads/index.html}} {{remote:html/index.html}}","risk":false},
+            {"title":"允许匿名下载/读取（不以此开放写入）","code":"mc anonymous set download {{remote:html}}","risk":true},
+            {"title":"恢复私有（将影响已有匿名访问）","code":"mc anonymous set none {{remote:html}}","risk":true},
+            {"title":"静态页面 URL（需公开读取）","code":"{{static:html/index.html}}","risk":false}
+        ]
+    },
+    {
+        id: "s12",
+        title: "批量同步和备份",
+        level: "基础",
+        note: "mirror 不保留全部历史版本，不要随意加 --remove 或 --overwrite。",
+        commands: [
+            {"title":"下载并同步 docs 桶到本机","code":"mkdir -p {{local:~/Downloads/minio-backup/docs/}}\nmc mirror {{remote:docs}} {{local:~/Downloads/minio-backup/docs/}}","risk":false},
+            {"title":"下载并同步 OpenClaw 备份","code":"mkdir -p {{local:~/Downloads/minio-backup/openclaw-backups/}}\nmc mirror {{remote:openclaw-backups}} {{local:~/Downloads/minio-backup/openclaw-backups/}}","risk":false},
+            {"title":"本地文档同步到远程（仅预演）","code":"mc mirror --dry-run {{local:~/Downloads/minio-backup/docs/}} {{remote:docs/}}","risk":false},
+            {"title":"确认后同步文档到远程","code":"mc mirror {{local:~/Downloads/minio-backup/docs/}} {{remote:docs/}}","risk":true}
+        ]
+    },
+    {
+        id: "s13",
+        title: "删除对象与清理临时文件",
+        level: "基础",
+        note: "请先确认对象、前缀以及备份。预演和删除命令分开执行。",
+        commands: [
+            {"title":"删除指定文件：先预演，再执行（预演）","code":"mc rm --dry-run {{remote:temp-upload/report.pdf}}","risk":false},
+            {"title":"清理指定任务前缀：先预演，再按需执行（预演）","code":"mc rm --recursive --force --dry-run {{remote:temp-upload/task-001/}}","risk":false},
+            {"title":"检查示例桶是否为空","code":"mc ls --recursive {{remote:example-bucket}}","risk":false},
+            {"title":"确认后删除指定文件","code":"mc rm {{remote:temp-upload/report.pdf}}","risk":true},
+            {"title":"确认后删除任务前缀","code":"mc rm --recursive --force {{remote:temp-upload/task-001/}}","risk":true},
+            {"title":"确认空桶后删除示例桶","code":"mc rb {{remote:example-bucket}}","risk":true}
+        ]
+    },
+    {
+        id: "s14",
+        title: "常见问题排查",
+        level: "基础",
+        note: "先检查网络，再检查账号权限、签名、系统时间与实际路径。",
+        commands: [
+            {"title":"查看 mc 安装版本","code":"mc --version","risk":false},
+            {"title":"检查 TCP 端口是否可达（Mac）","code":"nc -vz {{host}} {{port}}","risk":false},
+            {"title":"查看服务健康状态（HTTP API 路径）","code":"curl -fsS {{endpoint}}/minio/health/live","risk":false},
+            {"title":"检查默认节点和实际对象权限","code":"mc ls {{alias}}\nmc ls {{remote:album}}","risk":false},
+            {"title":"核对当前 mc 版本支持的命令参数","code":"mc share upload --help\nmc mirror --help\nmc rm --help","risk":false}
+        ]
+    },
+    {
+        id: "admin",
+        title: "服务器管理与日志",
+        level: "高级",
+        note: "管理命令通常需要管理员权限。日志和配置可能包含敏感内容，不应公开。",
+        commands: [
+            {"title":"查看服务状态、节点与磁盘","code":"mc admin info {{alias}}","risk":false},
+            {"title":"查看服务日志","code":"mc admin logs {{alias}}","risk":false},
+            {"title":"实时 API 请求","code":"mc admin trace {{alias}}","risk":false},
+            {"title":"仅追踪失败请求","code":"mc admin trace --errors {{alias}}","risk":false},
+            {"title":"查看压缩配置","code":"mc admin config get {{alias}} compression","risk":false},
+            {"title":"导出配置（包含敏感凭据）","code":"(umask 077; mc admin config export {{alias}} > {{local:~/minio-config.txt)}}","risk":false}
+        ]
+    },
+    {
+        id: "versions",
+        title: "版本控制与恢复",
+        level: "高级",
+        note: "版本控制会占用额外存储；仅在确认需求后开启。下载历史版本不会覆盖远端对象。",
+        commands: [
+            {"title":"查看版本控制状态","code":"mc version info {{remote:docs}}","risk":false},
+            {"title":"启用版本控制","code":"mc version enable {{remote:docs}}","risk":true},
+            {"title":"列出所有历史版本","code":"mc ls --versions --recursive {{remote:docs}}","risk":false},
+            {"title":"下载指定历史版本","code":"mc cp --version-id {{version:版本ID}} {{remote:docs/example.md}} {{local:~/Downloads/}}","risk":false},
+            {"title":"暂停生成新版本","code":"mc version suspend {{remote:docs}}","risk":true}
+        ]
+    },
+    {
+        id: "lifecycle",
+        title: "生命周期与自动清理",
+        level: "高级",
+        note: "规则可能影响已有文件。开启版本控制后，当前版本与非当前版本的过期策略需要分别考虑。",
+        commands: [
+            {"title":"查看配置规则","code":"mc ilm rule ls {{remote:temp-upload}}","risk":false},
+            {"title":"导出规则","code":"mc ilm rule export {{remote:temp-upload}}","risk":false},
+            {"title":"设置7天自动过期（整个临时桶）","code":"mc ilm rule add --expire-days {{days:7}} {{remote:temp-upload}}","risk":true},
+            {"title":"仅清理 task-001/ 下7天前的文件","code":"mc ilm rule add --prefix {{prefix:task-001/}} --expire-days {{days:7}} {{remote:temp-upload}}","risk":true}
+        ]
+    },
+    {
+        id: "quota",
+        title: "容量配额",
+        level: "高级",
+        note: "达到硬配额后新的写入请求可能失败，设置前应检查现有用量。",
+        commands: [
+            {"title":"查询容量配额","code":"mc quota info {{remote:temp-upload}}","risk":false},
+            {"title":"设置10GB硬配额","code":"mc quota set {{remote:temp-upload}} --size {{size:10GB}}","risk":true},
+            {"title":"取消配额","code":"mc quota clear {{remote:temp-upload}}","risk":true}
+        ]
+    },
+    {
+        id: "iam",
+        title: "用户与访问权限",
+        level: "高级",
+        note: "优先使用最小权限账号。内置 readonly 策略并非仅限单桶，自定义单桶策略需单独审查。",
+        commands: [
+            {"title":"列出用户","code":"mc admin user ls {{alias}}","risk":false},
+            {"title":"列出策略","code":"mc admin policy ls {{alias}}","risk":false},
+            {"title":"查看用户","code":"mc admin user info {{alias}} {{user:developer}}","risk":false},
+            {"title":"创建新用户（使用实际强密码）","code":"read -rs \"MINIO_NEW_PASSWORD?请输入新用户密码: \" &&\n  mc admin user add {{alias}} {{user:developer}} \"$MINIO_NEW_PASSWORD\"\nunset MINIO_NEW_PASSWORD","risk":true},
+            {"title":"附加只读策略","code":"mc admin policy attach {{alias}} {{policy:readonly}} --user {{user:developer}}","risk":true},
+            {"title":"禁用用户","code":"mc admin user disable {{alias}} {{user:developer}}","risk":true},
+            {"title":"启用用户","code":"mc admin user enable {{alias}} {{user:developer}}","risk":true},
+            {"title":"删除用户","code":"mc admin user rm {{alias}} {{user:developer}}","risk":true}
+        ]
+    },
+    {
+        id: "advanced",
+        title: "对象工具与高级运维",
+        level: "高级",
+        note: "以下为高级工具及查询示例。复制、对象锁、通知等须先确认服务端支持及配置。",
+        commands: [
+            {"title":"查看对象标签","code":"mc tag list {{remote:album/example.exe}}","risk":false},
+            {"title":"监听桶内对象变化","code":"mc watch {{remote:temp-upload}}","risk":false},
+            {"title":"比较本地与远程目录","code":"mc diff {{local:~/Downloads/minio-backup/docs/}} {{remote:docs/}}","risk":false},
+            {"title":"查看桶复制规则","code":"mc replicate ls {{remote:docs}}","risk":false},
+            {"title":"检查对象保留状态","code":"mc retention info {{remote:docs/example.md}}","risk":false},
+            {"title":"检查对象锁定状态","code":"mc legalhold info {{remote:docs/example.md}}","risk":false},
+            {"title":"查看事件通知","code":"mc event ls {{remote:temp-upload}}","risk":false},
+            {"title":"查看加密命令帮助","code":"mc encrypt --help","risk":false},
+            {"title":"查看数据修复命令帮助","code":"mc admin heal --help","risk":false},
+            {"title":"查看 Prometheus 监控配置帮助","code":"mc admin prometheus --help","risk":false},
+            {"title":"查看服务控制帮助","code":"mc admin service --help","risk":false}
+        ]
+    }
+];
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
+const placeholder = /\{\{([^}:]+)(?::([^}]+))?\}\}/g;
+const connectionStorageKey = "gwozai.minioOpsGuide.connection.v1";
+const connectionFieldIds = ["alias", "accessKey", "endpoint"];
+
+function restoreConnectionInputs() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(connectionStorageKey));
+    for (const id of connectionFieldIds) {
+      if (typeof saved?.[id] === "string") $(id).value = saved[id];
+    }
+  } catch {
+    // Unavailable storage or malformed data leaves the example values in place.
+  }
+}
+
+function saveConnectionInputs() {
+  const values = Object.fromEntries(connectionFieldIds.map(id => [id, $(id).value]));
+  try {
+    localStorage.setItem(connectionStorageKey, JSON.stringify(values));
+    $("connectionStorageError").hidden = true;
+  } catch {
+    $("connectionStorageError").hidden = false;
+  }
+}
+
+const parameterLabels = {
+  remote: "远程路径（桶名/对象路径）", local: "本地路径", pattern: "文件名匹配",
+  duration: "有效期（如 24h）", url: "预签名下载 URL", static: "静态页面路径（桶名/对象路径）",
+  version: "版本 ID", days: "过期天数", prefix: "对象前缀", size: "容量（如 10GB）",
+  user: "用户名", policy: "策略名称"
+};
+
+function shellArg(value) {
+  if (/^[a-zA-Z0-9_./:@%+=,][a-zA-Z0-9_./:@%+=,-]*$/.test(value)) return value;
+  return "'" + value.replaceAll("'", "'\"'\"'") + "'";
+}
+
+function readConnection() {
+  const alias = $("alias").value.trim();
+  const accessKey = $("accessKey").value.trim();
+  let endpoint;
+  try {
+    const url = new URL($("endpoint").value.trim());
+    if (["http:", "https:"].includes(url.protocol) && url.pathname === "/" &&
+        !url.username && !url.password && !url.search && !url.hash) endpoint = url;
+  } catch { /* Invalid URL while editing. */ }
+  const errors = [
+    ["alias", !/^[a-zA-Z][a-zA-Z0-9_-]*$/.test(alias), "节点别名须以字母开头，可包含字母、数字、下划线和连字符。"],
+    ["accessKey", !accessKey || accessKey.startsWith("-"), "请输入有效的访问密钥 ID。"],
+    ["endpoint", !endpoint, "请输入 HTTP 或 HTTPS 服务地址，例如 https://minio.example.com:9000。"]
+  ];
+  for (const [id, invalid] of errors) $(id).setAttribute("aria-invalid", invalid);
+  const message = errors.filter(([, invalid]) => invalid).map(([, , error]) => error).join(" ");
+  $("connectionError").textContent = message;
+  $("connectionError").hidden = !message;
+  return {
+    alias: errors[0][1] ? "" : alias,
+    accessKey: errors[1][1] ? "" : accessKey,
+    endpoint: endpoint?.origin,
+    host: endpoint?.hostname.replace(/^\[|\]$/g, ""),
+    port: endpoint && (endpoint.port || (endpoint.protocol === "https:" ? "443" : "80"))
+  };
+}
+
+function formatParameter(type, value, connection) {
+  if (!value || /[\x00-\x1f\x7f]/.test(value)) return null;
+  switch (type) {
+    case "remote":
+      return connection.alias && !value.startsWith("/") ? shellArg(connection.alias + "/" + value) : null;
+    case "local":
+      if (value === "~") return '"$HOME"';
+      if (value.startsWith("~/")) return '"$HOME"' + shellArg(value.slice(1));
+      return shellArg(value.startsWith("-") ? "./" + value : value);
+    case "static":
+      return connection.endpoint && !value.startsWith("/")
+        ? connection.endpoint + "/" + value.split("/").map(encodeURIComponent).join("/") : null;
+    case "days":
+      return /^[1-9]\d*$/.test(value) ? value : null;
+    case "duration":
+      return /^(?:[0-9]+[smhd])+$/.test(value) ? value : null;
+    case "size":
+      return /^[1-9]\d*(?:\.\d+)?(?:B|[KMGTPE]i?B)?$/i.test(value) ? value : null;
+    default:
+      return value.startsWith("-") ? null : shellArg(value);
+  }
+}
+
+function renderParameters(template) {
+  const fields = new Map();
+  for (const [token, type, value] of template.matchAll(placeholder)) {
+    if (value !== undefined) fields.set(token, { type, value });
+  }
+  if (!fields.size) return "";
+  const labels = [...fields.values()];
+  let remoteIndex = 0;
+  const inputs = [...fields].map(([token, {type, value}]) => {
+    const label = type === "remote" && labels.filter(field => field.type === type).length === 2
+      ? ["源路径（桶名/对象路径）", "目标路径（桶名/对象路径）"][remoteIndex++] : parameterLabels[type];
+    return `<label>${label}<input data-param="${esc(token)}" value="${esc(value)}" autocomplete="off" spellcheck="false"></label>`;
+  });
+  return `<details class="command-params"><summary>修改参数</summary><div class="parameter-grid">${inputs.join("")}</div></details>`;
+}
+
+function updateCommand(card, template, connection) {
+  const fields = new Map();
+  for (const input of card.querySelectorAll("[data-param]")) {
+    const type = input.dataset.param.slice(2).split(":", 1)[0];
+    const value = formatParameter(type, input.value, connection);
+    const missingConnection = (type === "remote" && !connection.alias) || (type === "static" && !connection.endpoint);
+    input.setAttribute("aria-invalid", !value && !missingConnection);
+    fields.set(input.dataset.param, value);
+  }
+  let valid = true;
+  const code = template.replace(placeholder, (token, type, defaultValue) => {
+    const value = defaultValue === undefined
+      ? connection[type] && shellArg(connection[type]) : fields.get(token);
+    if (!value) valid = false;
+    return value || "";
+  });
+  card.querySelector("code").textContent = valid ? code : "请检查连接或命令参数。";
+  card.querySelector(".copy").disabled = !valid;
+}
+let level='全部',timer;const count=GROUPS.reduce((n,g)=>n+g.commands.length,0);$('commandTotal').textContent=count;
+$('nav').innerHTML=['基础','高级'].map(l=>'<div class="nav-heading">'+l+'操作</div>'+GROUPS.filter(g=>g.level===l).map(g=>'<a class="navlink" href="#'+g.id+'" data-nav="'+g.id+'"><span>'+esc(g.title)+'</span><small>'+g.commands.length+'</small></a>').join('')).join('');
+$('mobileNav').innerHTML+='<optgroup label="基础操作">'+GROUPS.filter(g=>g.level==='基础').map(g=>'<option value="'+g.id+'">'+esc(g.title)+'</option>').join('')+'</optgroup><optgroup label="高级操作">'+GROUPS.filter(g=>g.level==='高级').map(g=>'<option value="'+g.id+'">'+esc(g.title)+'</option>').join('')+'</optgroup>';
+$('sections').innerHTML=GROUPS.map(g=>'<section class="section" id="'+g.id+'"><div class="section-head"><h2>'+esc(g.title)+'</h2><span class="level '+(g.level==='高级'?'advanced':'')+'">'+g.level+'</span></div><p class="note">'+esc(g.note)+'</p><div class="commands">'+g.commands.map((c,i)=>'<article class="command '+(c.risk?'riskcommand':'')+'" data-index="'+i+'"><div class="command-head"><div class="command-title">'+esc(c.title)+'</div>'+(c.risk?'<span class="risky">谨慎</span>':'')+'<button class="copy" data-group="'+g.id+'" data-index="'+i+'" aria-label="复制 '+esc(c.title)+'">'+icon+'<span>复制</span></button></div><pre class="code"><code></code></pre>'+renderParameters(c.code)+'</article>').join('')+'</div></section>').join('');
+const cards = GROUPS.flatMap(group => group.commands.map((command, index) => ({
+  template: command.code, card: $(group.id).querySelector(`.command[data-index="${index}"]`)
+})));
+
+let connection;
+function refreshCommands() {
+  connection = readConnection();
+  for (const {card, template} of cards) updateCommand(card, template, connection);
+  filter();
+}
+
+function filter() {
+  const query = $("query").value.trim().toLowerCase();
+  let total = 0, sections = 0;
+  for (const group of GROUPS) {
+    const section = $(group.id);
+    let shown = 0;
+    for (const [index, card] of [...section.querySelectorAll(".command")].entries()) {
+      const command = group.commands[index];
+      const text = [group.title, group.note, command.title, command.code, card.querySelector("code").textContent].join(" ").toLowerCase();
+      card.hidden = (level !== "全部" && group.level !== level) || !text.includes(query);
+      if (!card.hidden) shown++;
+    }
+    section.hidden = !shown;
+    document.querySelector(`[data-nav="${group.id}"]`).style.display = shown ? "" : "none";
+    if (shown) sections++;
+    total += shown;
+  }
+  $("resultCount").textContent = `显示 ${total} 条命令 · ${sections} 个分类`;
+  $("empty").hidden = total > 0;
+  $("clear").hidden = !query;
+}
+
+$("connectionParams").addEventListener("input", () => {
+  saveConnectionInputs();
+  refreshCommands();
+});
+$("sections").addEventListener("input", event => {
+  if (!event.target.matches("[data-param]")) return;
+  const card = event.target.closest(".command");
+  const command = cards.find(item => item.card === card);
+  updateCommand(card, command.template, connection);
+});
+function resetFilters(){level='全部';$('query').value='';document.querySelectorAll('[data-level]').forEach(b=>b.classList.toggle('active',b.dataset.level===level));filter()}
+document.querySelectorAll('[data-level]').forEach(b=>b.addEventListener('click',()=>{level=b.dataset.level;document.querySelectorAll('[data-level]').forEach(x=>x.classList.toggle('active',x===b));filter()}));
+$('query').addEventListener('input',filter);$('clear').addEventListener('click',()=>{$('query').value='';filter();$('query').focus()});
+$('mobileNav').addEventListener('change',e=>{if(e.target.value){resetFilters();$(e.target.value).scrollIntoView({behavior:'smooth'});e.target.value=''}});
+document.querySelectorAll('.quick-list a').forEach(a=>a.addEventListener('click',resetFilters));
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('show'),2200)}
+async function copyText(text){if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text);return true}catch{}}const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch{}ta.remove();return ok}
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const code=b.closest('.command').querySelector('code').textContent;if(await copyText(code)){b.classList.add('copied');b.querySelector('span').textContent='已复制';toast('命令已复制到剪贴板');setTimeout(()=>{b.classList.remove('copied');b.querySelector('span').textContent='复制'},1800)}else toast('无法访问剪贴板，请手动复制代码')});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('query').focus()}});
+restoreConnectionInputs();
+refreshCommands();
+</script>
+<!-- Gwozai Components -->
+<div id="gwozai-components"></div>
+<script src="../../js/components.js"></script>
+</body>
+</html>
