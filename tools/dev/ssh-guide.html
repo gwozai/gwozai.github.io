@@ -1,0 +1,116 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>从 Mac 出发 · SSH 免密连接手册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#13294a;font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}header{background:#102950;color:white}main,.hero{width:min(1160px,94%);margin:auto}.hero,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}.hero{padding:30px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3vw,39px);letter-spacing:-1px}header p{color:#bdd0ec}svg{width:370px;max-width:100%}nav{padding:16px 0;flex-wrap:wrap}a,button{color:#145bc5;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}nav a{margin-right:16px}small,.hint{color:#506583;font-size:13px}.grid{display:grid;grid-template-columns:355px minmax(0,1fr);gap:24px;align-items:start}aside,article,footer{background:white;border:1px solid #dce3ef;border-radius:16px;padding:24px;min-width:0}article{padding:26px 32px}h2{font-size:21px}h3{font-size:18px;line-height:1.5}label,legend{font-size:14px;font-weight:650}label{display:block;margin:15px 0 5px}input,select,textarea,button{font:inherit;border:1px solid #c9d5e6;background:white;border-radius:8px;padding:9px 11px;max-width:100%}input,select,textarea{width:100%;color:inherit}textarea,code,pre,.terminal{font:14px/1.65 Menlo,Consolas,monospace}textarea{resize:vertical;display:block}button{cursor:pointer;font-size:13px;padding:5px 10px}button:hover{background:#e7efff}button:focus-visible,:focus-visible{outline:3px solid #549cff}fieldset{border:0;margin:18px 0 0;padding:0;min-width:0}.tabs{display:flex;background:#eef3fa;border-radius:9px;padding:4px;margin-top:5px}.tabs button{flex:1;color:#405776;background:none;border:none;padding:8px 3px;font-size:14px}.tabs [aria-pressed=true],.primary{background:#165fda;color:white}.primary:hover{background:#0e4daa}.pair{display:grid;grid-template-columns:1fr 85px;gap:10px}.note{padding:12px 15px;background:#edf5ff;border-left:3px solid #3777dd;margin:12px 0;font-size:14px}.warn{color:#804300;background:#fff6e3;border-color:#d89822}.error{color:#ad3428;font-size:13px}section{position:relative;padding:22px 0 20px 43px;border-bottom:1px solid #e3e9f1}section:last-child{border:none;padding-bottom:0}b.num{position:absolute;left:0;top:21px;border-radius:50%;background:#e2eeff;color:#155bc1;width:30px;line-height:30px;text-align:center}p{margin:7px 0;overflow-wrap:anywhere}.cmd{background:#112948;color:#f4f8ff;border-radius:10px;margin:11px 0;overflow:hidden}.cmd .bar{font-size:13px;padding:7px 14px;background:#1d395e;color:#cbe0ff}.cmd button{background:transparent;border:1px solid #547195;color:#fff;flex-shrink:0}.cmd button:hover{background:#36537d}pre{padding:13px 16px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}details{border-top:1px solid #e0e7f0;padding:13px 0}summary{cursor:pointer;font-weight:600;color:#234e85}aside details{margin-top:14px;padding-bottom:0}aside .cmd pre{font-size:12px}footer{margin:22px 0 42px}footer h2{margin-bottom:14px}footer a{display:inline-block;margin-right:15px;overflow-wrap:anywhere}.file{display:block;padding:9px 0;border-bottom:1px solid #e9edf4;overflow-wrap:anywhere}.terminal{color:#145bc5;background:#edf4ff;border-radius:6px;padding:5px 10px}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#102950;color:white;border-radius:8px;padding:8px 18px;z-index:2} [hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.hero{flex-wrap:wrap;padding:20px 0}.hero svg{width:260px}article,aside,footer{padding:17px}section{padding-left:0}h3{padding-left:39px;min-height:32px}.bar{flex-wrap:wrap}nav{font-size:13px}nav a{margin-right:10px}pre{font-size:13px}.cmd .bar{gap:4px}}
+main,.hero{width:min(880px,93%)}.hero{padding:19px 0}.hero svg{width:265px}h1{font-size:29px}article{margin-top:22px}legend{font-size:20px}fieldset{margin:0}.tabs{margin:12px 0 4px;gap:6px}.tabs button{font-size:17px;padding:11px 0}section{padding-top:28px;padding-bottom:24px}b.num{top:26px}h3{font-size:21px;margin-bottom:12px}.jump{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px;margin-top:14px}section+section:before{content:"";position:absolute;height:1px;background:#e3e9f1;top:0;left:0;right:0}#login{background:#f1f6fd;border-radius:12px;padding:20px;margin-top:22px}#login h3{padding:0}section{scroll-margin-top:10px}details{margin-top:12px;padding-bottom:0}footer{margin-top:15px}#key{min-height:72px}.mini{float:right}summary{overflow-wrap:anywhere}@media(max-width:640px){.hero svg{display:none}.hero h1{font-size:24px}.tabs button{font-size:15px}.jump{font-size:12px}#login{padding:12px}section h3{font-size:18px}} 
+@media (max-width: 1490px) {
+  #gwozai-components .gwozai-brand { position: static; width: fit-content; margin: 20px auto; }
+}
+</style>
+<header><div class="hero"><div><h1>从 Mac 免密连接电脑</h1><p>已内置我的 Mac 公钥。选好系统，按顺序在对方电脑执行命令。</p></div>
+<svg viewBox="0 0 370 105" aria-label="连接示意图" role="img"><g stroke="#9ccaff" stroke-width="2.5" fill="none" stroke-linejoin="round"><rect x="15" y="14" width="79" height="51" rx="5"/><path d="M6 66h97l-6 6H12zM39 32l8 7-8 7m13 0h14"/><rect x="275" y="12" width="82" height="50" rx="4"/><path d="M316 62v9m-18 0h36M108 40h49m55 0h55" stroke-dasharray="5 4"/><circle cx="185" cy="40" r="23" fill="#144b68" stroke="#65e2d0"/><path stroke="#65e2d0" d="M179 37v-5a6 6 0 0 1 12 0v5m-15 0h18v14h-18z"/></g><g fill="white" text-anchor="middle" font-size="14"><text x="54" y="96">我的 Mac</text><text x="185" y="96" id="route">局域网</text><text x="316" y="96" id="dest">Windows</text><text x="316" y="43" font-family="monospace" id="portpic">:22</text></g></svg></div></header>
+<main id="form"><article id="guide"><button id="reset" class="mini">清空输入</button>
+<fieldset><legend>选择对方的电脑</legend><div class="tabs" id="systems"><button aria-pressed="true">Windows</button><button aria-pressed="false">macOS</button><button aria-pressed="false">Linux</button></div></fieldset>
+<div class="jump"><a href="#one">1　Tailscale</a><a href="#two">2　OpenSSH</a><a href="#three">3　写入公钥</a><a href="#login">测试登录 ↓</a></div>
+<section id="one"><b class="num">1</b><h3>安装 Tailscale</h3><div id="tsbody"></div>
+<details id="network"><summary>备用方案 · 局域网直连或无法访问外网</summary>
+<label for="net">两台电脑怎么互通？</label><select id="net"><option value="ts">异地 · Tailscale</option><option value="lan">同一局域网 / 已有内网 VPN</option><option value="off">无法访问外网 · 离线准备</option></select></details></section>
+<section id="two"><b class="num">2</b><h3>安装并启动 OpenSSH</h3><div id="linux" hidden><label for="dist">Linux 发行版</label><select id="dist"><option>Ubuntu / Debian</option><option>Fedora / Rocky / RHEL</option></select></div><div id="sshbody"></div></section>
+<section id="three"><b class="num">3</b><h3>在对方电脑写入我的公钥</h3><div id="account"></div><div id="win"><label for="role">Windows 登录账户</label><select id="role"><option value="user">普通用户（推荐）</option><option value="admin">管理员（共享授权）</option></select></div><div id="authbody"></div></section>
+<div id="login"><h3>回到我的 Mac 测试登录</h3><p>填写第 1 步得到的 IP 和第 3 步查到的用户名。</p>
+<label for="usr">对方的登录用户名</label><input id="usr" placeholder="例如 chen" autocomplete="off" spellcheck="false"><div class="pair"><div><label for="addr">目标 IPv4 或主机名</label><input id="addr" placeholder="192.168.1.25" spellcheck="false"></div><div><label for="port">端口</label><input id="port" inputmode="numeric" value="22"></div></div><p id="err" class="error"></p><div id="connect"></div><details><summary>可选 · 保存成 ssh 快捷命令</summary><label for="alias">Mac 上的新别名</label><input id="alias" placeholder="例如 win-chen" spellcheck="false"><p class="hint">用未占用的名字，避免覆盖原有配置。</p><div id="save"></div></details></div></article>
+<footer><h2>排错与撤销</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<details id="help"><summary>连接失败，先看哪一步？</summary><p><strong>超时</strong>　检查对方是否休眠、地址是否变化、无线网络有无客户端隔离、VPN 路由和访问规则是否允许。不要关闭整个防火墙或映射公网端口。</p><p><strong>Connection refused</strong>　确认目标端口与服务配置一致。Windows 查 Get-Service sshd，Mac 查远程登录，Linux 查 systemctl status ssh 或 sshd。</p><p><strong>Invalid user</strong>　按实际账户名重填。例如 Windows 的目录为 C:\Users\58425，但 whoami 输出为电脑名\gwozai，登录名应填 gwozai。</p><p><strong>Permission denied</strong>　确认公私钥配对、账户类型、文件位置和权限。Windows 可查下方日志。Linux 启用 SELinux 时可在目标用户下执行 restorecon -Rv ~/.ssh。若提示输入密钥口令，这是本地私钥的保护口令。</p><div id="logs"></div><p><strong>主机指纹改变</strong>　先暂停，通过可信渠道和机主核对，确认重装或换机后再更新本地记录。</p></details>
+<details><summary>用完如何撤销？</summary><p>机主在授权步骤所示文件中，只删除对应公钥那一行。Windows 管理员文件由管理员共享。终止现有会话并撤销 Tailscale 分享。若 SSH 仅为本次开启且无人再用，可关闭服务及专用防火墙规则。我的 Mac 删除 ~/.ssh/config 中对应的 Host 段即可清理别名。</p><div id="revoke"></div></details>
+<details><summary>官方参考</summary><a href="https://learn.microsoft.com/windows-server/administration/openssh/openssh_install_firstuse">Windows 安装</a><a href="https://learn.microsoft.com/windows-server/administration/openssh/openssh_keymanagement">Windows 公钥</a><a href="https://github.com/PowerShell/Win32-OpenSSH/wiki/Install-Win32-OpenSSH">ZIP 安装</a><a href="https://support.apple.com/guide/mac-help/mchlp1066/mac">Mac 远程登录</a><a href="https://ubuntu.com/server/docs/how-to/security/openssh-server/">Ubuntu</a><a href="https://tailscale.com/docs/features/sharing">Tailscale 分享</a></details></footer></main><div id="toast" hidden role="status"></div>
+<script>
+const $=id=>document.getElementById(id), val=id=>$(id).value.trim(), esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let os='Windows',timer
+const cmd=(s,t='我的 Mac · 终端')=>'<div class="cmd"><div class="bar">'+t+'<button class="copy">复制</button></div><pre>'+esc(s)+'</pre></div>'
+const files=['windows-setup/OpenSSH-Win64-v10.0.0.0.msi','windows-setup/tailscale-setup-1.104.4.exe','tailscale-install.sh','OpenSSH-Win64.zip','mac-setup/Tailscale-1.104.4-macos.pkg']
+const bundle=i=>{
+ const name=files[i].split('/').pop(),url='http://117.72.56.34:3001/album/'+files[i],win=[0,1,3].includes(i),ps='Windows · 管理员 PowerShell',target=win?ps:i===4?'macOS · 终端':'Linux · 终端'
+ const curl='curl -fS --retry 2 -o '+name+' '+url
+ const dl=win?'Invoke-WebRequest -UseBasicParsing -Uri "'+url+'" -OutFile ".\\'+name+'"':curl
+ const verify=i===3?'Get-FileHash .\\'+name+' -Algorithm SHA256':win?'$s=Get-AuthenticodeSignature .\\'+name+'; $s.Status; $s.SignerCertificate.Subject':i===4?'pkgutil --check-signature ./'+name+' && spctl -a -vv -t install ./'+name:'sha256sum '+name
+ const install=[
+ 'Start-Process msiexec.exe -ArgumentList \'/i "OpenSSH-Win64-v10.0.0.0.msi" ADDLOCAL=Server /qn /norestart\' -Wait -PassThru | Select-Object ExitCode',
+ 'Start-Process .\\'+name+' -ArgumentList "/quiet","/norestart" -Wait -PassThru | Select-Object ExitCode',
+ 'sh ./tailscale-install.sh',
+ '$ErrorActionPreference="Stop"; $dir="$env:ProgramFiles\\OpenSSH-Win64"; if (Test-Path $dir) { throw "目录已存在，请先检查现有安装" }; Expand-Archive -LiteralPath .\\OpenSSH-Win64.zip -DestinationPath $dir; & "$dir\\OpenSSH-Win64\\install-sshd.ps1"',
+ 'sudo installer -pkg ./'+name+' -target / && open -a Tailscale'][i]
+ return '<details><summary>'+['Windows · OpenSSH MSI（首选）','Windows · Tailscale EXE','Linux · Tailscale 安装脚本','Windows · OpenSSH ZIP（备选）','macOS · Tailscale PKG'][i]+'</summary><p>在新的空目录运行。若目标离线，在联网设备下载后转移文件，从目标机上的校验命令开始。</p>'+cmd(dl,target+' · 下载')+(win?cmd(curl,'用 Mac / Linux 代下载'):cmd('Invoke-WebRequest -UseBasicParsing -Uri "'+url+'" -OutFile ".\\'+name+'"','用 Windows 代下载'))+cmd(verify,target+' · 校验')+'<p class="note warn">'+(i===2||i===3?'与从可信发布方独立取得的 SHA-256 比对，缺少可信值或不一致就停止。':'只有签名有效且发布者确认为 '+(i===0?'Microsoft':'Tailscale')+' 时才继续。')+'</p>'+cmd(install,target+' · 验证后安装')+'<p>'+['退出码 0 表示完成，3010 表示需要重启。之后按教程启动 sshd。','安装器可能还要联网。若静默安装失败，先检查退出码和网络。','脚本需要访问软件源，完全离线时请使用内网直连方案。','先用 tar -tf .\\OpenSSH-Win64.zip 核对顶层目录为 OpenSSH-Win64。若策略禁止脚本，请联系管理员。','首次启动可能要求机主批准网络扩展。'][i]+'</p></details>'
+}
+
+
+
+
+$('logs').innerHTML=cmd('Get-WinEvent -LogName OpenSSH/Operational -MaxEvents 5 | Format-List Message','对方 · 管理员 PowerShell')
+document.addEventListener('click',async e=>{
+ if(!e.target.matches('.copy'))return
+ const pre=e.target.parentElement.nextElementSibling
+ let ok=false
+ try{await navigator.clipboard.writeText(pre.textContent);ok=true}catch{const r=document.createRange(),s=getSelection();r.selectNodeContents(pre);s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch{}}
+ clearTimeout(timer);$('toast').hidden=false;$('toast').textContent=ok?'命令已复制':'已选中，请手动复制';timer=setTimeout(()=>$('toast').hidden=true,2100)
+})
+const key='ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAxr1Di9+j3HdIlglkomqYIVhIq7tvLkAbHDP0+SOTh/'
+function render(){
+const w=os==='Windows',m=os==='macOS',admin=w&&val('role')==='admin',deb=$('dist').selectedIndex===0,off=val('net')==='off',ts=val('net')==='ts'
+$('win').hidden=!w;$('linux').hidden=w||m
+for(let b of $('systems').children)b.setAttribute('aria-pressed',b.textContent===os)
+$('route').textContent=ts?'Tailscale':off?'内网直连':'局域网 / VPN';$('dest').textContent=os
+let u=val('usr'),h=val('addr'),a=val('alias'),p=val('port'),id='id_ed25519'
+const good=s=>/^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,62}$/.test(s),host=/^[\d.]+$/.test(h)?h.split('.').length===4&&h.split('.').every(x=>/^(0|[1-9]\d{0,2})$/.test(x)&&+x<256):h.length<=253&&h.split('.').every(x=>/^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$/.test(x)),port=/^[1-9]\d{0,4}$/.test(p)&&+p<=65535
+$('portpic').textContent=port?':'+p:':?'
+$('err').textContent=[u&&!good(u)&&'请用简单英文账户名（可含数字、点、横线、下划线）',h&&!host&&'检查地址，不含协议和端口',!port&&'端口范围 1–65535',a&&!good(a)&&'检查别名，只用英文、数字、点、横线和下划线'].filter(Boolean).join('。')
+
+let n=0;const targets=['tsbody','sshbody','authbody','connect','save']
+function step(title,body){const el=$(targets[n++]);if(el.innerHTML!==body){const opened=[...el.querySelectorAll('details[open]')].map(d=>d.firstElementChild.textContent);el.innerHTML=body;for(const d of el.querySelectorAll('details'))d.open=opened.includes(d.firstElementChild.textContent)}}
+const note=(s,warn=false)=>'<p class="note'+(warn?' warn':'')+'">'+s+'</p>',detail=(t,s)=>'<details><summary>'+t+'</summary>'+s+'</details>',ps='对方 · 管理员 PowerShell',term='对方 · 终端'
+const macTS='/Applications/Tailscale.app/Contents/MacOS/Tailscale'
+const tsCmd=w?'& "$env:ProgramFiles\\Tailscale\\tailscale.exe"':m?macTS:'tailscale'
+const tsStart=(exe,sudo=false)=>cmd((sudo?'sudo ':'')+exe+' up\n'+exe+' ip -4\n'+exe+' status',exe===macTS?'macOS · 终端':w?'Windows · PowerShell':'Linux · 终端')
+const notice=note('下方为 HTTP 镜像。核验来源和签名后再安装，已安装则跳过。',true)
+const install=w?'winget install --id Tailscale.Tailscale --exact':m?'brew install --cask tailscale-app && open -a Tailscale':'curl -fsSL https://tailscale.com/install.sh -o tailscale-install.sh && sh tailscale-install.sh'
+const target=w?ps:'对方 · '+os+' 终端'
+step('安装 Tailscale',ts?'<p>在对方电脑执行。已安装就跳到登录命令。'+(w?'需要 winget。':m?'需要 Homebrew，首次启动请批准网络扩展。':'需要能访问官方软件源。')+'</p>'+cmd(install,target+' · 下载安装')+detail('没有安装工具或访问不了官网？使用备用下载',notice+bundle(w?1:m?4:2))+'<p>按终端提示登录，记下对方的 100.x 地址。</p>'+cmd((!w&&!m?'sudo ':'')+tsCmd+' up\n'+tsCmd+' ip -4',target+' · 登录并查询 IP')+'<p>两台电脑需在同一 Tailscale 网络内，或由机主分享设备。我的 Mac 执行下方命令，确认能看到对方。</p>'+cmd(macTS+' status')+detail('不同账号如何共享？','<p>机主打开设备管理页，选中目标电脑，通过 Share 私发邀请。我接受后再检查状态。</p>'+cmd((w?'Start-Process ':m?'open ':'xdg-open ')+'https://login.tailscale.com/admin/machines',target)):(off?note('用网线接入同一路由器，或加入允许设备互访的同一热点。也可使用已有专网。异地且没有任何互通路径时，先请机主或网管建立连接，离线安装包无法替代网络。',true):'<p>两台电脑接入可互访的局域网或已有 VPN。无需安装 Tailscale，也不用开放公网端口。</p>')+'<p>本次跳过 Tailscale。查看对方当前网卡的 IPv4，留到最后测试登录。忽略 127.0.0.1 和无关的虚拟网卡。</p>'+cmd(w?'ipconfig':m?"ifconfig | grep 'inet '":'ip -4 addr show',w?'对方 · PowerShell':term))
+const backup=notice+'<p>Windows x64 只选一种。已安装 SSH 时跳过。完全离线时用联网设备代下载，核验后再安装。</p>'+bundle(0)+bundle(3)
+const service=deb?'ssh':'sshd'
+step('对方开启 SSH 服务', (w?'<p>先查服务。已安装就跳过安装步骤。</p>'+cmd('Get-Service sshd -ErrorAction SilentlyContinue',ps)+(off?backup:cmd('Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0',ps+' · 仅未安装时')+detail('Windows Update 不可用？用 MSI 或 ZIP',backup))+'<p>若提示需要重启，重启后再执行。确认状态为 Running。</p>'+cmd('Set-Service sshd -StartupType Automatic; Start-Service sshd; Get-Service sshd',ps):m?cmd('sudo systemsetup -getremotelogin',term)+'<p>已开启则跳过。下面命令沿用本机已有的登录权限，首次开启前确认授权范围。若提示需要完全磁盘访问权限，需机主在系统隐私设置中批准终端后再试。</p>'+cmd('sudo systemsetup -setremotelogin on && sudo systemsetup -getremotelogin',term)+cmd('dseditgroup -o checkmember -m "$(id -un)" com.apple.access_ssh',term+' · 已限制用户时检查组成员'):'<p>以下适用于使用 systemd 的系统。已有 openssh-server 可跳过安装。</p>'+(off?cmd(deb?'sudo apt update && sudo apt-get --download-only --reinstall install openssh-server && mkdir -p ssh-debs && cp /var/cache/apt/archives/*.deb ssh-debs/':'mkdir -p ssh-rpms && dnf download --resolve --alldeps --destdir ssh-rpms openssh-server','联网的同版本 Linux · 准备安装包')+note('Debian 下载只包含准备机缺少的依赖，建议使用与目标一致的干净环境。RPM 命令需 dnf download 插件。从相同发行版、版本和架构的可信安装介质或内网软件仓库取得 openssh-server 和全部依赖。在只放这些已验证软件包的目录执行。缺少依赖时补齐后再继续。')+cmd(deb?'sudo apt --no-download install ./*.deb':"sudo dnf --disablerepo='*' install ./*.rpm",term):cmd(deb?'sudo apt update && sudo apt install openssh-server':'sudo dnf install openssh-server',term))+cmd('sudo systemctl enable --now '+service+' && systemctl is-active '+service,term))+note('仅允许受信任的来源访问 SSH。默认端口是 22，页面修改端口只会调整客户端命令。若被拦截，让机主检查入站规则，限制到你的 Mac 地址。') )
+const loc=w?(admin?'$env:ProgramData\\ssh\\administrators_authorized_keys':'$env:USERPROFILE\\.ssh\\authorized_keys'):'~/.ssh/authorized_keys'
+const auth=w?"$key='"+key+"'; "+(admin?'':'New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\\.ssh" | Out-Null; ')+'$file="'+loc+'"; if (!(Test-Path $file) -or !(Select-String -LiteralPath $file -SimpleMatch $key -Quiet)) { Add-Content -LiteralPath $file -Value ("`r`n"+$key) -Encoding ascii }'+(admin?"; icacls.exe $file /inheritance:r /grant '*S-1-5-32-544:F' /grant '*S-1-5-18:F'":""):"key='"+key+"'; mkdir -p ~/.ssh && chmod 700 ~/.ssh && touch ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys && { grep -qF -- \"$key\" ~/.ssh/authorized_keys || printf '\\n%s\\n' \"$key\" >> ~/.ssh/authorized_keys; }"
+$('account').innerHTML='<p>请机主用准备授权的账户执行，记下用户名。'+(w?'根据输出选择下面的账户类型。登录名以实际输出为准，不能从用户目录推断。':'请勿用 sudo 写入其他用户的主目录。')+'</p>'+cmd(w?'$env:USERNAME; if (whoami /groups | Select-String "S-1-5-32-544\\s") { "管理员" } else { "普通用户" }':'id -un',w?'对方 · PowerShell':term)
+step('授权',(admin?note('默认管理员授权文件由多个管理员共享。仅在机主同意这一权限范围时继续。',true):'')+'<p>机主同意后，在对方电脑执行下面一行。授权文件为 <code>'+loc+'</code></p>'+cmd(auth,w?admin?ps:'对方 · 普通用户 PowerShell':term)+'<p>请机主把下面的主机指纹通过可信渠道发给你，用于首次连接核对。</p>'+cmd(w?'ssh-keygen -lf "$env:ProgramData\\ssh\\ssh_host_ed25519_key.pub"':(m?'sudo ':'')+'ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub',w?ps:term))
+let ready=host&&port&&good(u)
+step('我的 Mac 测试登录',(host&&port?cmd('nc -vz -G 5 '+h+' '+p):'')+(ready?'<p>端口可达后执行。出现提示时，确认 SHA256 指纹与机主提供的一致才输入 yes。返回预期用户名即为成功。</p>'+cmd('ssh -o HostKeyAlgorithms=ssh-ed25519 -o PreferredAuthentications=publickey -o IdentitiesOnly=yes -i ~/.ssh/'+id+' -p '+p+' '+u+'@'+h+' whoami'):note('请填写<a href="#usr">用户名、地址和端口</a>，生成连通性测试和公钥登录命令。'))+'<a href="#help">连接失败？查看排错说明</a>','connect')
+const conf=['Host '+a,'    HostName '+h,'    User '+u,'    Port '+p,'    IdentityFile ~/.ssh/'+id,'    IdentitiesOnly yes']
+step('保存快捷命令',ready&&good(a)?'<p>测试通过后执行一次。命令检查主配置中的同名 Host，备份原配置后追加。若已有通配规则，核对最后输出的实际主机、用户和端口。</p>'+cmd("(\nset -e\nmkdir -p ~/.ssh\nchmod 700 ~/.ssh\ntouch ~/.ssh/config\nchmod 600 ~/.ssh/config\nif awk -v aliasname='"+a+"' 'tolower($1)==\"host\" {for(i=2;i<=NF;i++) if(tolower($i)==tolower(aliasname)) found=1} END {exit !found}' ~/.ssh/config; then echo '同名 Host 已存在，请换一个别名'; exit 1; fi\ncp -p ~/.ssh/config ~/.ssh/config.bak.$(date +%Y%m%d%H%M%S)\nprintf '%s\\n' '' "+conf.map(s=>"'"+s+"'").join(' ')+" >> ~/.ssh/config\nssh -G "+a+" | grep -E '^(hostname|user|port|identityfile) '\n)")+'<p>以后直接登录。退出时输入 exit。</p>'+cmd('ssh '+a):note('填写连接参数和新别名后，生成 SSH 配置和快捷命令。'))
+$('revoke').innerHTML=cmd(w?'$file="'+loc+'"; Get-Content $file; $line=Read-Host "粘贴要撤销的完整公钥行"; if ($line -match "^(ssh-|ecdsa-)" -and (Get-Content $file) -ccontains $line) { $rows=@(Get-Content $file | Where-Object { $_ -cne $line }); [IO.File]::WriteAllLines($file,[string[]]$rows,[Text.UTF8Encoding]::new($false)) }':'nano ~/.ssh/authorized_keys',w?admin?ps:'对方 · PowerShell':term)+cmd('nano ~/.ssh/config')+cmd(w?'Stop-Service sshd':m?'sudo systemsetup -setremotelogin off':'sudo systemctl stop '+service,(w?ps:term)+' · 仅需临时停服时，本地执行')
+
+}
+$('systems').onclick=e=>{if(e.target.tagName==='BUTTON'){os=e.target.textContent;render()}}
+$('form').oninput=e=>{render();if(e.target.id==='net')$('one').scrollIntoView()}
+$('reset').onclick=()=>{for(let el of document.querySelectorAll('input,textarea,select'))el.value=el.tagName==='SELECT'?el.options[0].value:el.defaultValue;os='Windows';render()}
+render()
+</script>
+<div id="gwozai-components"></div>
+<script src="../../js/components.js"></script>
+</html>
+
+

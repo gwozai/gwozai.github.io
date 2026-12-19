@@ -30,6 +30,7 @@ class AutoNav {
     getToolsData() {
         return {
             'dev': [
+                { file: 'ssh-guide.html', title: 'Mac 免密连接 Windows', desc: '生成 Windows 授权命令和 Mac SSH 登录命令' },
                 { file: 'conda_path_generator.html', title: 'Conda路径生成器', desc: 'Conda环境变量配置生成工具' },
                 { file: 'links.html', title: '链接转 PowerShell', desc: '生成批量打开链接、下载文件和检查签名的 PowerShell 命令' },
                 { file: 'java_env.html', title: 'Java环境配置', desc: 'Java环境变量生成工具' },
