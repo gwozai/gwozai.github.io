@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 客户端下载 - Gwozai工具导航</title>
+  <meta name="description" content="ChatGPT、Codex、Claude、Gemini、Grok Bot 的 Windows 和 Mac 安装包">
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      background: #f6f7fc;
+      color: #1d233b;
+      font: 15px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { width: min(960px, 92%); margin: 32px auto }
+    a { color: #5146af; text-underline-offset: 4px }
+    a:not(:hover) { text-decoration: none }
+    :focus-visible, input:focus-visible + label { outline: 3px solid #3874ef; outline-offset: 3px }
+    .back { color: #545e76 }
+    h1 { margin: 24px 0 6px; font-size: clamp(26px, 5vw, 38px); letter-spacing: -.03em }
+    p { margin: 0; color: #58627a }
+    .platforms {
+      display: flex;
+      width: fit-content;
+      margin: 26px 0 14px;
+      padding: 4px;
+      background: #e7e9f4;
+      border-radius: 13px;
+    }
+    input { position: absolute; opacity: 0; width: 1px; height: 1px }
+    label {
+      padding: 9px 20px;
+      cursor: pointer;
+      border-radius: 10px;
+      color: #49516b;
+      font-weight: 600;
+    }
+    label svg { width: 16px; height: 16px; vertical-align: -2px; margin-right: 8px; fill: currentColor }
+    input:checked + label {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      box-shadow: 0 2px 5px #3d308529;
+    }
+    main:has(#windows:checked) :is(.mac, .arm),
+    main:has(#mac:checked) :is(.windows, .arm),
+    main:has(#arm:checked) :is(.windows, .mac, .no-arm) { display: none }
+    .hint { font-size: 14px; margin-bottom: 16px }
+    .catalog {
+      background: white;
+      border: 1px solid #dfe2ef;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 25px #333b7008;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr 1fr 72px;
+      align-items: center;
+      gap: 12px;
+      padding: 21px 26px;
+    }
+    .row + .row { border-top: 1px solid #e9ebf3 }
+    .head { padding-block: 13px; background: #eef0fa; color: #525b76; font-size: 14px }
+    .arm { grid-column: 2 / 4 }
+    .site { justify-self: end }
+    a.site::after { content: " ↗" }
+    h2 { font-size: 20px; margin: 30px 0 10px }
+    h3 { display: flex; align-items: center; gap: 13px; margin: 0; font-size: 17px }
+    h3 svg { width: 40px; height: 40px; flex: none }
+    .row > span { color: #727a90; font-size: 14px }
+    .get {
+      display: inline-flex;
+      justify-self: start;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-weight: 600;
+      background: #efefff;
+    }
+    .get::before {
+      content: "";
+      width: 17px; height: 17px;
+      background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235146af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5'/%3E%3C/svg%3E");
+    }
+    .get:hover { background: #e0dfff; text-decoration: none }
+    ul { padding-left: 20px; color: #48526a; margin: 0 0 16px }
+    li { margin: 6px 0 }
+    li::marker { color: #7771ca }
+    footer { font-size: 13px; color: #616b82 }
+    #gwozai-components .gwozai-brand { position: static; width: fit-content; margin: 24px auto }
+    @media (max-width: 760px) {
+      main { margin-top: 18px }
+      .platforms { width: 100%; font-size: clamp(11px, 3.4vw, 15px) }
+      label { padding: 11px 2px; flex: auto; text-align: center }
+      label svg { display: none }
+      .head { display: none }
+      .row:not(.head) { grid-template-columns: 1fr 1fr; padding: 16px; gap: 12px 8px }
+      h3 { grid-column: 1 / 3; grid-row: 1; font-size: 16px; gap: 9px }
+      h3 svg { width: 32px; height: 32px }
+      .site { grid-column: 2; grid-row: 1; font-size: 14px }
+      .arm { grid-column: 1 / 3 }
+      .get, .row > span { justify-self: stretch; justify-content: center; text-align: center; font-size: 13px; padding-inline: 2px }
+      .row > .mac::after { content: " · " attr(data-chip) }
+      .get.mac::before { display: none }
+      .get.mac { gap: 3px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../../index.html">← 返回导航</a>
+    <h1>AI 客户端官方下载链接</h1>
+    <p>选择电脑的系统和芯片。ChatGPT 与 Codex 共用一个客户端，安装一次即可。</p>
+    <div class="platforms" role="radiogroup" aria-label="系统和处理器">
+      <input type="radio" name="platform" id="windows" checked>
+      <label for="windows"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="panes" d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z"/></svg>Windows x64</label>
+      <input type="radio" name="platform" id="mac">
+      <label for="mac"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 5Q11 1 15 0Q15 4 11 5M10 6C3 2 0 11 6 18Q7 20 10 18Q11 17 14 19Q16 19 18 14Q13 11 17 7Q15 4 10 6"/></svg>Mac</label>
+      <input type="radio" name="platform" id="arm">
+      <label for="arm"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#panes"/></svg>Windows ARM64</label>
+    </div>
+    <p class="hint windows">适用于搭载 Intel 或 AMD 处理器的 Windows 电脑。</p>
+    <p class="hint mac">在苹果菜单 的「关于本机」中查看芯片。M 系列请选择 Apple Silicon。</p>
+    <p class="hint arm">适用于搭载骁龙等 ARM 处理器的 Windows 电脑。这里只列出已有 ARM64 专用链接的客户端。</p>
+    <div class="catalog">
+      <div class="row head">
+        <div>客户端</div>
+        <div class="windows">MSIX 安装包</div><div class="windows">EXE / 其他格式</div>
+        <div class="mac">Apple Silicon（M 系列）</div><div class="mac">Intel</div>
+        <div class="arm">ARM64 安装包</div>
+        <div class="site">下载页</div>
+      </div>
+      <section class="row">
+        <h3>
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#17191e"/>
+            <g fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round">
+              <path id="loop" d="M15 22.9V12a7 7 0 0 1 13.1-3.4L20 13.3"/>
+              <use href="#loop" transform="rotate(60 20 20)"/><use href="#loop" transform="rotate(120 20 20)"/>
+              <use href="#loop" transform="rotate(180 20 20)"/><use href="#loop" transform="rotate(240 20 20)"/>
+              <use href="#loop" transform="rotate(300 20 20)"/>
+            </g>
+          </svg>ChatGPT / Codex
+        </h3>
+        <a class="get windows" href="https://persistent.oaistatic.com/codex-app-prod/ChatGPT-x64.msix">下载 MSIX</a>
+        <span class="windows">EXE 暂未确认</span>
+        <a class="get mac" data-chip="M 系列" aria-label="下载 ChatGPT M 系列 DMG" href="https://persistent.oaistatic.com/codex-app-prod/ChatGPT.dmg">下载 DMG</a>
+        <a class="get mac" data-chip="Intel" aria-label="下载 ChatGPT Intel DMG" href="https://persistent.oaistatic.com/codex-app-prod/ChatGPT-latest-x64.dmg">下载 DMG</a>
+        <a class="get arm" href="https://persistent.oaistatic.com/codex-app-prod/ChatGPT-arm64.msix">下载 MSIX</a>
+        <a class="site" href="https://chatgpt.com/download/">官网</a>
+      </section>
+      <section class="row">
+        <h3>
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#fff0e8"/>
+            <path stroke="#cc623d" stroke-width="3.5" d="M5 20h30M20 5v30M7 12l26 16M12 7l16 26M7 28l26-16M12 33 28 7"/>
+          </svg>Claude
+        </h3>
+        <a class="get windows" href="https://claude.ai/api/desktop/win32/x64/msix/latest/redirect">下载 MSIX</a>
+        <a class="get windows" href="https://claude.ai/api/desktop/win32/x64/setup/latest/redirect">下载 EXE</a>
+        <a class="get mac" data-chip="M 系列" aria-label="下载 Claude M 系列通用 DMG" href="https://claude.ai/api/desktop/darwin/universal/dmg/latest/redirect">下载 DMG</a>
+        <a class="get mac" data-chip="Intel" aria-label="下载 Claude Intel 通用 DMG" href="https://claude.ai/api/desktop/darwin/universal/dmg/latest/redirect">下载 DMG</a>
+        <a class="get arm" href="https://claude.ai/api/desktop/win32/arm64/msix/latest/redirect">下载 MSIX</a>
+        <a class="site" href="https://claude.com/download">官网</a>
+      </section>
+      <section class="row no-arm">
+        <h3>
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <linearGradient id="spark" x2=".8" y2=".7"><stop stop-color="#ff5249"/><stop offset=".4" stop-color="#9474ec"/><stop offset="1" stop-color="#187afb"/></linearGradient>
+            <path fill="url(#spark)" d="M20 1Q22 18 39 20Q22 22 20 39Q18 22 1 20Q18 18 20 1"/>
+          </svg>Gemini
+        </h3>
+        <span class="windows">暂无 MSIX 链接</span>
+        <a class="get windows" href="https://gemini.google/download/windows/">下载 EXE</a>
+        <a class="get mac" data-chip="M 系列" href="https://gemini.google/download/mac/">下载</a>
+        <span class="mac" data-chip="Intel">不支持</span>
+        <a class="site" href="https://gemini.google/desktop/">官网</a>
+      </section>
+      <section class="row no-arm">
+        <h3>
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#101116"/>
+            <path fill="none" stroke="white" stroke-width="3" d="M24 9a12 12 0 1 0 7 7"/>
+            <path fill="white" d="m35 4-18 17 6-1-17 16 20-16-4 1z"/>
+          </svg>Grok Bot
+        </h3>
+        <span class="windows">暂无 MSIX 链接</span>
+        <a class="get windows" href="https://api2.cursor.sh/updates/download/stable/win32-x64/grok-bot-cf55d121b6d17368">下载 x64</a>
+        <a class="get mac" data-chip="M 系列" href="https://api2.cursor.sh/updates/download/stable/darwin-arm64/grok-bot-bd824e1890d8b96f">下载</a>
+        <a class="get mac" data-chip="Intel" href="https://api2.cursor.sh/updates/download/stable/darwin-x64/grok-bot-101a8917d3e40552">下载</a>
+        <a class="site" href="https://grok.com/product/download">官网</a>
+      </section>
+    </div>
+    <h2>安装注意事项</h2>
+    <ul>
+      <li><strong>ChatGPT / Codex</strong> 需要 macOS 14 或以上版本。Intel Mac 的官方支持将于 2027 年 1 月 15 日结束。<a href="https://help.openai.com/en/articles/9275200-downloading-the-chatgpt-macos-app">查看 OpenAI 说明</a></li>
+      <li><strong>Claude</strong> 的 Mac 版为 Universal 通用安装包，两种芯片的下载地址相同。</li>
+      <li><strong>Gemini</strong> 的 Mac 版要求 M 系列芯片和 macOS 15.0 或以上版本。<a href="https://gemini.google/desktop/">查看系统要求</a></li>
+      <li><strong>Grok Bot</strong> 的 Windows x64 安装包扩展名尚未确认。只需聊天也可以使用 <a href="https://grok.com/">Grok 网页版</a>。</li>
+    </ul>
+    <footer>链接指向官方分发地址或下载页，未逐个下载安装测试。若直链失效，请从对应官网获取。<a href="https://github.com/openai/codex/issues/13993">Codex Windows 安装讨论</a></footer>
+  </main>
+  <div id="gwozai-components"></div>
+  <script src="../../js/components.js"></script>
+</body>
+</html>

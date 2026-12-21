@@ -55,6 +55,7 @@ class AutoNav {
                 { file: 'random.html', title: '随机图片', desc: '随机二次元图片展示' }
             ],
             'fun': [
+                { file: '勇者割草记.html', title: '勇者割草记', desc: '击退怪潮，升级武器，搭配道具' },
                 { file: 'saltline.html', title: 'Saltline FPS', desc: '第一人称射击游戏' },
                 { file: 'ai.html', title: 'AI聊天助手', desc: 'AI对话和智能问答' },
                 { file: 'danmaku-wall.html', title: '弹幕墙', desc: '动态弹幕展示墙' },
@@ -62,6 +63,7 @@ class AutoNav {
                 { file: 'site-navigation.html', title: '网址导航', desc: '各类网站导航和资源链接' }
             ],
             'utility': [
+                { file: 'ai-download.html', title: 'AI 客户端下载', desc: 'ChatGPT、Codex、Claude、Gemini、Grok Bot 的 Windows 和 Mac 安装包' },
                 { file: 'currenttime.html', title: '当前时间', desc: '实时时间显示工具' },
                 { file: 'miniolink.html', title: 'MinIO连接', desc: 'MinIO对象存储管理' },
                 { file: 'text-converter.html', title: '文本转换器', desc: '将文本转换为不同格式的实用工具' }
@@ -212,11 +214,13 @@ const icons = {
     'encrypt-tool.html': ['#59d7c7','#09878c','M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3'],
     'video-player.html': ['#ff859c','#f32153','M6 3v18l15-9Z'],
     'random.html': ['#61baff','#5861ef','M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M16 8h.1'],
+    '勇者割草记.html': ['#89cc47','#3f8a3a','M8 13 17 4l4-1-1 4-9 9M5 10l9 9M9.5 14.5 4 20M3 19l2 2'],
     'saltline.html': ['#64748b','#20293c','M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 2v6m0 8v6M2 12h6m8 0h6'],
     'ai.html': ['#ba98ff','#8742ea','M12 2Q12 12 2 12q10 0 10 10 0-10 10-10Q12 12 12 2Z'],
     'danmaku-wall.html': ['#64df95','#14ae57','M3 4h18v13H9l-6 4zM7 9h10M7 13h6'],
     'random-text.html': ['#ff9a66','#fa4755','M4 12q0-7 6-7M4 12h6v7H4zM14 12q0-7 6-7m-6 7h6v7h-6z'],
     'site-navigation.html': ['#5ccaff','#2066ea','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M16 8l-3 6-5 2 3-6Z'],
+    'ai-download.html': ['#667eea','#764ba2','M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5'],
     'currenttime.html': ['#576272','#131823','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2'],
     'miniolink.html': ['#ff7f83','#cc2542','m8 14 8-8M10 8l3-3a5 5 0 0 1 7 7l-3 3M14 16l-3 3a5 5 0 0 1-7-7l3-3'],
     'text-converter.html': ['#5ec3fc','#3864ef','M4 9V5h16v4M12 5v14M8 19h8']

@@ -125,6 +125,26 @@ h2{margin-top:0}
 @media(max-width:380px){
   .categories button{font-size:12px}
 }
+
+#macGuide{margin-bottom:16px;line-height:1.8;overflow-wrap:anywhere}
+#macGuide summary{cursor:pointer;font-weight:650;color:var(--accent);padding:14px var(--pad);background:#f1f0ff}
+#macGuide summary:focus-visible{outline-offset:-3px}
+#macGuide .chapter{border-top:1px solid var(--line)}
+#macGuide .chapter summary{background:white;padding-inline:0;color:var(--ink)}
+#macGuide summary:hover,#macGuide .chapter[open] summary{color:var(--accent)}
+.guideBody{padding:6px var(--pad) 0}
+.guideBody p,.guideBody li{font-size:15px;margin:10px 0;color:var(--ink)}
+.guideBody strong{display:inline;font-size:inherit}
+.guideBody blockquote{border-left:3px solid var(--accent);margin:16px 0;padding:1px 14px;background:#f5f6fc}
+.guideBody a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.guideBody img{display:block;max-width:100%;height:auto;margin:16px auto;border-radius:8px}
+.guideBody table{border-collapse:collapse;width:100%;font-size:14px;margin:14px 0}
+.guideBody th,.guideBody td{text-align:left;vertical-align:top;border:1px solid var(--line);padding:8px}
+.guideBody th{background:#f3f6fc}
+.guideBody code{display:inline;background:#eef1fa;color:#283c69;margin:0;padding:2px 4px}
+.guideBody pre{background:var(--terminal);min-height:0;margin:6px 0 18px;border-radius:8px}
+.guideBody pre code{color:#c3e8d9;background:none;padding:0}
+.guideBody button.copy{margin-left:auto;font-size:13px;padding:6px 10px}
 </style>
 </head>
 <body>
@@ -253,6 +273,301 @@ h2{margin-top:0}
 <div class="group" id="images" data-label="系统镜像" hidden>
 <h2>系统镜像与启动盘</h2>
 <p>在官方或国内镜像目录中选择下方同名文件。下载后，在文件所在目录打开 PowerShell，运行对应的 SHA-256 校验命令。返回 True 表示匹配，False 表示文件不符，请勿使用。</p>
+<article id="macGuide">
+<details>
+<summary>Intel Mac 安装 Ubuntu 22.04 · VMware Fusion</summary>
+<div class="guideBody">
+<p><strong>适用环境</strong>　MacBook Pro 2015 · Intel Core i7 · 16 GB
+内存 · macOS Catalina 10.15.7</p>
+<p>第一次安装从第 1 节开始。已经创建了虚拟机、启动时报
+<code>/dev/vmmon: Broken pipe</code>，直接看第 4
+节。若最近一次检查已经显示三个驱动和设备文件，跳到第 5 节。</p>
+<blockquote>
+<p><strong>原教程验证进度</strong>　最后一次终端输出确认三个 VMware
+驱动已同时加载，且存在 <code>/dev/vmmon</code>。尚未看到 Ubuntu
+安装界面。第 5、6 节是接下来要做的启动和安装验证。</p>
+</blockquote>
+<details class="chapter"><summary>1　先看芯片和系统，再选 Fusion</summary>
+<p>点击苹果菜单  → <strong>About This
+Mac（关于本机）</strong>。看系统版本和 Processor（处理器）两行。</p>
+<p><img alt="图 1　关于本机显示 Catalina 10.15.7 和 Intel Core i7" height="318" loading="lazy" src="../../assets/guides/intel-mac-ubuntu/01-mac.png" width="902"/></p>
+<table>
+<thead>
+<tr class="header">
+<th>本机情况</th>
+<th>怎么选</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>图中这台 Intel Mac，系统为 10.15.7</td>
+<td>选择 <strong>VMware Fusion 12.1.2</strong>。下载页只写「Mac 版 12
+Pro」时，先确认小版本。Fusion 12.2 及以上不适用。</td>
+</tr>
+<tr class="even">
+<td>已安装本次使用的 Fusion 12.0.0</td>
+<td>先按下文检查驱动和启动状态。需要更新时，核对 Catalina
+兼容性，避免直接升级到最新版。</td>
+</tr>
+<tr class="odd">
+<td>关于本机显示 Apple M 系列芯片</td>
+<td>选择与本机 macOS 兼容的新版 Fusion 和 ARM64 镜像。跳过本文的 Intel
+驱动命令。</td>
+</tr>
+</tbody>
+</table>
+<p>在 Mac 上选择 <strong>Fusion</strong>。Windows 或 Linux 用的
+Workstation Pro 安装包不能用在这里。</p>
+<ol type="1">
+<li>从 <a href="https://support.broadcom.com/" rel="noopener noreferrer" target="_blank">Broadcom 支持门户</a>
+查找 VMware Fusion，或使用已有的可信原版
+DMG。旧版下载可能需要相应授权，新版免费政策不保证能取得 12.x。</li>
+<li>双击 DMG，按照窗口提示启动安装器，完成后确认「应用程序」中有 VMware
+Fusion。按提示输入本机管理员密码，使用有效授权。</li>
+<li>在 <strong>VMware Fusion → About VMware Fusion</strong>
+核对版本。只使用可信安装包，遇到签名损坏提示先停下。</li>
+</ol>
+</details>
+<details class="chapter"><summary>2　下载 Ubuntu 桌面版</summary>
+<p>选择 <strong>Ubuntu 22.04.5 LTS Desktop AMD64</strong>。文件名中的
+amd64 指 64 位 x86 架构，适用于本机的 Intel i7。下载后保留 ISO
+文件，无需解压或制作 U 盘。</p>
+<ul>
+<li><a href="https://releases.ubuntu.com/22.04/ubuntu-22.04.5-desktop-amd64.iso" rel="noopener noreferrer" target="_blank">Ubuntu
+官方 ISO 直链（约 4.4 GiB）</a></li>
+<li><a href="https://mirrors.tuna.tsinghua.edu.cn/ubuntu-releases/22.04/ubuntu-22.04.5-desktop-amd64.iso" rel="noopener noreferrer" target="_blank">清华大学镜像站备用下载</a>（若未同步，使用上方官方链接）</li>
+<li><a href="https://releases.ubuntu.com/22.04/" rel="noopener noreferrer" target="_blank">官方版本目录</a> · <a href="https://releases.ubuntu.com/22.04/SHA256SUMS" rel="noopener noreferrer" target="_blank">官方 SHA256
+校验值</a></li>
+</ul>
+<p><strong>可选校验</strong>　假设文件保存在「下载」目录，在 Mac
+终端执行下方命令。将结果与官方校验文件中同名 ISO
+的整串字符比较，不一致就重新下载。</p>
+<pre class="bash"><code>shasum -a 256 "$HOME/Downloads/ubuntu-22.04.5-desktop-amd64.iso"</code></pre>
+</details>
+<details class="chapter"><summary>3　创建虚拟机，先保存配置</summary>
+<ol type="1">
+<li>打开 Fusion，选择 <strong>File → New</strong>。将下载好的 ISO 拖入
+<strong>Install from disc or image</strong> 区域，点
+<strong>Continue</strong>。</li>
+<li>如果未自动识别，选择 <strong>Linux → Ubuntu 64-bit</strong>。若有
+<strong>Use Easy Install</strong>，取消勾选即可按本文手动安装。</li>
+</ol>
+<p><img alt="图 2　将 ISO 拖到窗口上方的 Install from disc or image 区域" height="684" loading="lazy" src="../../assets/guides/intel-mac-ubuntu/02-iso.png" width="826"/></p>
+<ol start="3" type="1">
+<li>出现 <strong>Choose Firmware Type</strong> 时，这台新虚拟机沿用默认
+<strong>Legacy BIOS</strong>，点
+<strong>Continue</strong>。如果已安装好系统，保留安装时的启动方式。</li>
+</ol>
+<p><img alt="图 3　新建虚拟机时沿用 Legacy BIOS" height="754" loading="lazy" src="../../assets/guides/intel-mac-ubuntu/03-bios.png" width="902"/></p>
+<ol start="4" type="1">
+<li>到 <strong>Finish</strong> 页面后选择 <strong>Customize
+Settings</strong>，保存为
+<code>Ubuntu 64-bit 22.04.5</code>。选择创建新的虚拟磁盘，避免连接 Mac
+实体硬盘。已创建的虚拟机直接点扳手图标修改设置。</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>设置项</th>
+<th>本机建议</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Processors &amp; Memory</td>
+<td>2 个虚拟处理器，4096 MB 内存</td>
+</tr>
+<tr class="even">
+<td>Hard Disk</td>
+<td>新建 50 GB 虚拟磁盘，确保 Mac 有足够剩余空间</td>
+</tr>
+<tr class="odd">
+<td>Network Adapter</td>
+<td>Share with my Mac（NAT）</td>
+</tr>
+<tr class="even">
+<td>CD/DVD</td>
+<td>选中下载的 ISO，启用启动时连接</td>
+</tr>
+<tr class="odd">
+<td>Display</td>
+<td>先保留默认设置，遇到图形黑屏再关掉 3D 加速</td>
+</tr>
+</tbody>
+</table>
+<p>正常安装由 Fusion
+自动加载驱动。若系统提示拦截，或已遇到下图的错误，先按第 4
+节处理。已经进入 Ubuntu 安装界面的读者可直接看第 6 节。</p>
+</details>
+<details class="chapter"><summary>4　处理驱动拦截，确认加载状态</summary>
+<p><img alt="图 4　Fusion 提示 Could not open /dev/vmmon: Broken pipe" height="182" loading="lazy" src="../../assets/guides/intel-mac-ubuntu/04-vmmon.png" width="594"/></p>
+<p>这个弹窗说明 Fusion 无法打开虚拟机监控设备。先检查 Mac
+上的驱动。此时重新下载 Ubuntu 镜像不会解决该报错。</p>
+<h3 id="41-先查当前状态">4.1　先查当前状态</h3>
+<p>按 <strong>⌘ + 空格</strong>，搜索
+<strong>Terminal</strong>。以下到第 5 节的命令都在 <strong>Mac
+终端</strong> 执行。只复制代码框里的内容。看到 <code>Password:</code>
+时输入 Mac 管理员密码并回车，屏幕不显示字符。不要把
+<code>Password:</code> 当成命令输入。</p>
+<pre class="bash"><code>kextstat | grep -i vmware; ls -l /dev/vmmon</code></pre>
+<p>对照第 4.3 节。若三项齐全且设备存在，跳过手动加载。Fusion
+退出后驱动状态可能变化，空闲时缺一项不能单独证明安装损坏。</p>
+<h3 id="42-仅在驱动缺失或被拦截时操作">4.2　仅在驱动缺失或被拦截时操作</h3>
+<p>先确认没有其他虚拟机在运行，退出 Fusion。对安装在「应用程序」里的
+Fusion 进行签名检查。</p>
+<pre class="bash"><code>codesign --verify --deep --strict --verbose=2 "/Applications/VMware Fusion.app"</code></pre>
+<p>最后出现 <code>valid on disk</code> 和
+<code>satisfies its Designated Requirement</code>
+表示通过这项校验。若校验失败，停止加载，换用可信原版。签名校验通过后，仍可能需要系统批准内核扩展。</p>
+<p><strong>一次尝试三个驱动</strong>　整段复制执行。循环会逐项显示名称，即使其中一项被系统拒绝，也会继续检查下一项。</p>
+<pre class="bash"><code>(
+  cd "/Applications/VMware Fusion.app/Contents/Library/kexts" || exit 1
+  sudo -v || exit 1
+  for driver in vmmon vmnet vmioplug; do
+    echo "正在加载 ${driver}.kext"
+    sudo kextutil "$PWD/${driver}.kext"
+  done
+  open "x-apple.systempreferences:com.apple.preference.security?General"
+)</code></pre>
+<p>如果看到 <code>Kext rejected due to system policy</code>，立即查看
+<strong>System Preferences → Security &amp; Privacy →
+General（系统偏好设置 → 安全性与隐私 → 通用）</strong>。</p>
+<p><img alt="图 5　通用页的位置。此截图拍摄时没有显示 Allow 按钮" height="810" loading="lazy" src="../../assets/guides/intel-mac-ubuntu/05-security.png" width="944"/></p>
+<ol type="1">
+<li>必要时点左下角小锁解锁。查看窗口下方的开发者提示，确认是
+<strong>VMware, Inc.</strong> 后点
+<strong>Allow（允许）</strong>。上方的 App Store 来源选项保持原样。</li>
+<li>如果远程点击无效，让电脑旁边的人用触控板操作。系统要求重启时，先确认有人能协助恢复远程连接，再正常重启。</li>
+<li>苹果说明审批入口通常只显示 30
+分钟。错过后可再尝试一次加载并重新打开该页。若仍无按钮，先复查实际加载状态。仍被拒绝时按第
+7 节收集日志，不要反复执行或关闭 SIP。</li>
+</ol>
+<h3 id="43-用最新结果决定是否启动">4.3　用最新结果决定是否启动</h3>
+<pre class="bash"><code>kextstat | grep -i vmware; ls -l /dev/vmmon</code></pre>
+<p>本机最后一次成功加载时，同一轮检查中看到了以下四项。数字、顺序和末尾版本号可能不同。</p>
+<table>
+<thead>
+<tr class="header">
+<th>输出中要找的内容</th>
+<th>对应项目</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>com.vmware.kext.vmx86</code></td>
+<td>vmmon 核心驱动，显示名为 vmx86</td>
+</tr>
+<tr class="even">
+<td><code>com.vmware.kext.vmnet</code></td>
+<td>虚拟网络驱动</td>
+</tr>
+<tr class="odd">
+<td><code>com.vmware.kext.vmioplug.19.9.0</code></td>
+<td>输入输出插件</td>
+</tr>
+<tr class="even">
+<td><code>crw------- … root wheel … /dev/vmmon</code></td>
+<td>设备文件已创建，保留默认权限</td>
+</tr>
+</tbody>
+</table>
+<p>如果只缺 vmmon，且已批准
+VMware，可单独尝试一次，再运行上方检查命令。</p>
+<pre class="bash"><code>sudo kextutil "/Applications/VMware Fusion.app/Contents/Library/kexts/vmmon.kext"</code></pre>
+</details>
+<details class="chapter"><summary>5　检查通过后启动 VMware</summary>
+<p>在 Mac 终端执行下面的命令，或从「应用程序」打开 Fusion。</p>
+<pre class="bash"><code>open -a "VMware Fusion"</code></pre>
+<p>选择已保存的 <strong>Ubuntu 64-bit 22.04.5</strong>，点击窗口中央的
+<strong>▶</strong>。打开 Fusion
+只会启动应用，还需要点击播放按钮给虚拟机开机。</p>
+<p><img alt="图 6　虚拟机窗口中央的启动按钮" height="458" loading="lazy" src="../../assets/guides/intel-mac-ubuntu/06-start.png" width="575"/></p>
+<ul>
+<li>出现 <strong>Try or Install Ubuntu</strong>
+时按回车，或直接进入图形安装界面，继续第 6 节。</li>
+<li>再次弹出 <strong>Broken pipe</strong> 时，保留弹窗并跳到第 7
+节。驱动已加载只能证明检查当时的状态。</li>
+</ul>
+</details>
+<details class="chapter"><summary>6　安装 Ubuntu 并验证</summary>
+<ol type="1">
+<li>选择 <strong>中文（简体）→ 安装
+Ubuntu</strong>。若先进入试用桌面，双击桌面上的安装图标。</li>
+<li>键盘按实际布局选择，常用 <strong>English
+(US)</strong>。选「正常安装」，网络较慢时可稍后再下载更新。</li>
+<li><strong>核对磁盘后再继续。</strong> 仅当安装器在 VMware
+窗口内，且目标是刚创建的约 50 GB
+空白虚拟磁盘时，选择「清除整个磁盘并安装
+Ubuntu」。该操作会删除目标盘上的所有内容。容量或设备不符、连接了实体盘或盘内已有资料时，先停下。</li>
+<li>选择「现在安装」，确认分区变更。按实际所在地选择时区，例如上海。创建用户名和密码，等待复制文件完成。</li>
+<li>点击「现在重启」。如提示移除安装介质，在 Fusion 的 <strong>Virtual
+Machine → CD/DVD</strong> 菜单断开
+ISO，回到虚拟机按回车。再次进入安装界面时也先检查光驱连接。</li>
+<li>登录自己的 Ubuntu 桌面后，按 <strong>Ctrl + Alt + T</strong> 打开
+<strong>Ubuntu 终端</strong>，执行下列命令。</li>
+</ol>
+<pre class="bash"><code>cat /etc/os-release | grep PRETTY_NAME
+uname -m
+findmnt -no SOURCE /</code></pre>
+<p>看到 Ubuntu 22.04 系列、<code>x86_64</code>，且断开 ISO
+后仍能从虚拟磁盘启动并登录自己的账号，即可确认安装完成。若根文件系统显示
+<code>overlay</code>，先确认是否仍在试用环境。</p>
+</details>
+<details class="chapter"><summary>7　启动仍失败怎么办</summary>
+<table>
+<thead>
+<tr class="header">
+<th>现象</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>zsh: command not found: Password:</code></td>
+<td>终端把提示符当成了命令。重新执行所需的 sudo
+命令，等提示出现再输密码。</td>
+</tr>
+<tr class="even">
+<td><code>No Java runtime present</code>，之前输入了 apt</td>
+<td>当前在 Mac 终端。进入 Ubuntu 后再运行 apt，无需为此安装 Java。</td>
+</tr>
+<tr class="odd">
+<td><code>No bootable device</code></td>
+<td>关掉虚拟机，检查 CD/DVD 是否已连接正确
+ISO。安装完成后应改从虚拟磁盘启动。</td>
+</tr>
+<tr class="even">
+<td>已看到 Ubuntu 菜单，接着黑屏</td>
+<td>尝试 Ubuntu (safe graphics)，或关闭虚拟机后取消 Display 中的 3D
+加速。</td>
+</tr>
+<tr class="odd">
+<td>三个驱动都在，仍提示 Broken pipe</td>
+<td>在弹窗出现时重新执行第 4.3
+节，再检查下方的本次启动日志。先保留原虚拟机。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>只提取这台虚拟机的日志。</strong> 在 Fusion
+虚拟机资源库中找到该虚拟机，右键选 <strong>Show in
+Finder</strong>，再右键虚拟机文件，选「显示包内容」。找到
+<code>vmware.log</code>。在 Mac 终端执行下面的命令，在文件选择框中用
+<strong>⌘ + Shift + G</strong>
+输入日志所在的完整路径，也可以将日志拖入选择框定位。</p>
+<pre class="bash"><code>logfile=$(osascript -e 'POSIX path of (choose file with prompt "选择这台 Ubuntu 虚拟机的 vmware.log")') &amp;&amp; grep -iE 'vmmon|vmnet|broken pipe|permission|denied|failed|error' "$logfile" | tail -30</code></pre>
+<p>如需他人协助，只分享本次报错附近的日志和第 4.3
+节结果，遮住用户名、连接密码和令牌。若没有日志或没有匹配结果，记录报错时间和
+Fusion 版本，使用 Fusion
+帮助菜单中的支持信息收集功能。不要修改设备权限或关闭系统完整性保护。</p>
+<hr/>
+<p><strong>参考资料</strong>　<a href="https://community.broadcom.com/vmware-cloud-foundation/communities/community-home/digestviewer/viewthread?CommunityKey=0c3a2021-5113-4ad1-af9e-018f5da40bc0&amp;MessageKey=4217f0b3-d66f-4b16-a9ea-2c3ef891647f" rel="noopener noreferrer" target="_blank">VMware
+社区的 Catalina 版本说明</a> · <a href="https://developer.apple.com/library/archive/technotes/tn2459/_index.html" rel="noopener noreferrer" target="_blank">Apple
+内核扩展审批说明</a> · <a href="https://ubuntu.com/tutorials/install-ubuntu-desktop" rel="noopener noreferrer" target="_blank">Ubuntu
+桌面安装指南</a>（新版界面文字可能不同）</p>
+</details>
+</div>
+</details>
+</article>
 <article id="downloads"></article>
 <h3>用 Ventoy 制作 Ubuntu 启动盘</h3>
 <p>首次安装 Ventoy 会格式化 U 盘。请先备份数据，并核对盘符和容量。</p>
@@ -631,6 +946,13 @@ for(const {title,file,hash,sources,note,downloadSource} of downloads){
   $('downloads').append(row)
 }
 
+const macGuide=$('macGuide').querySelector('details')
+for(const pre of macGuide.querySelectorAll('pre')){
+  const button=$('commandRow').content.querySelector('button').cloneNode(true)
+  pre.before(button)
+  bindCopy(button,pre.querySelector('code'))
+}
+
 const glyphs={
   desktop:'M3 4h18v13H3zM8 21h8m-4-4v4M8 13l7-6m-5 0h5v5',
   images:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0M14 7l2-2M8 19l2-2',
@@ -674,6 +996,14 @@ for(const group of groups){
 }
 function filterGroups(){
   const words=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  if(words.length){
+    const guideText=macGuide.textContent.toLowerCase()
+    macGuide.open=words.every(word=>guideText.includes(word))
+    for(const chapter of macGuide.querySelectorAll('.chapter')){
+      const content=chapter.textContent.toLowerCase()
+      chapter.open=macGuide.open&&words.every(word=>content.includes(word))
+    }
+  }
   let found=false
   groups.forEach((group,i)=>{
     const selected=active===group.id
