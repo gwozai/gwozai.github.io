@@ -50,6 +50,7 @@ class AutoNav {
                 { file: 'encrypt-tool.html', title: '加密工具', desc: '文本加密解密和压缩工具' }
             ],
             'media': [
+                { file: 'douyin-live-command.html', title: '抖音直播命令生成器', desc: '提取抖音直播链接并去重，生成追加到 DouyinLiveRecorder 配置的 PowerShell 命令' },
                 { file: 'lolicon-api-v2.html', title: 'Lolicon API v2', desc: '生成插画请求命令，粘贴返回结果浏览图片' },
                 { file: 'video-player.html', title: '视频播放器', desc: '智能视频播放器，支持本地视频动态加载和在线播放' },
                 { file: 'random.html', title: '随机图片', desc: '随机二次元图片展示' }
@@ -212,6 +213,7 @@ const icons = {
     'SQL 时间随机化': ['#928aff','#5641ca','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2'],
     'md5.html': ['#768ba9','#34445d','M10 3 6 21M18 3l-4 18M4 9h17M3 15h17'],
     'encrypt-tool.html': ['#59d7c7','#09878c','M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3'],
+    'douyin-live-command.html': ['#667eea','#764ba2','M3 4h18v16H3zM7 9l3 3-3 3m6 0h4'],
     'video-player.html': ['#ff859c','#f32153','M6 3v18l15-9Z'],
     'random.html': ['#61baff','#5861ef','M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M16 8h.1'],
     '勇者割草记.html': ['#89cc47','#3f8a3a','M8 13 17 4l4-1-1 4-9 9M5 10l9 9M9.5 14.5 4 20M3 19l2 2'],

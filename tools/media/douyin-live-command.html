@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>抖音直播命令生成器 - Gwozai工具导航</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f2f5f8;
+        color: #162537;
+        font:
+          15px/1.6 system-ui,
+          "Microsoft YaHei",
+          sans-serif;
+      }
+      main {
+        max-width: 810px;
+        margin: 5vh auto;
+        padding: 0 18px 90px;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 18px;
+        color: #59449a;
+      }
+      header,
+      .row {
+        flex-wrap: wrap;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      header {
+        font-size: 13px;
+        color: #526277;
+      }
+      i {
+        display: inline-block;
+        background: #136b61;
+        color: white;
+        font: bold 16px monospace;
+        border-radius: 9px;
+        padding: 9px;
+        margin-right: 9px;
+      }
+      small {
+        color: #12665b;
+        background: #d8f2ea;
+        padding: 4px 10px;
+        border-radius: 16px;
+      }
+      h1 {
+        font-size: clamp(24px, 5vw, 32px);
+        margin: 22px 0 4px;
+      }
+      p {
+        color: #607186;
+        margin: 0 0 20px;
+      }
+      section {
+        background: white;
+        border: 1px solid #dce3ea;
+        box-shadow: 0 6px 26px #20384908;
+        border-radius: 18px;
+        padding: clamp(14px, 4vw, 26px);
+      }
+      button {
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        color: #136b61;
+        font: 600 14px system-ui;
+        padding: 8px;
+      }
+      textarea {
+        display: block;
+        resize: vertical;
+        width: 100%;
+        border: 1px solid #d1dae4;
+        padding: 14px;
+        border-radius: 10px;
+        font: inherit;
+        color: inherit;
+        margin: 9px 0;
+        min-height: 124px;
+      }
+      textarea:focus {
+        outline: 2px solid #249784;
+      }
+      #info,
+      footer {
+        font-size: 13px;
+        color: #617185;
+      }
+      details {
+        margin: 15px 0;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+        color: #44536a;
+      }
+      summary {
+        cursor: pointer;
+      }
+      code {
+        display: block;
+        padding: 10px;
+        background: #f5f7fa;
+      }
+      article {
+        border-radius: 12px;
+        background: #152338;
+        color: white;
+        padding: 14px 16px;
+      }
+      #out {
+        background: transparent;
+        border: 0;
+        color: #b9f3df;
+        padding: 4px 0;
+        font:
+          14px/1.6 Consolas,
+          monospace;
+        min-height: 115px;
+        margin-bottom: 0;
+      }
+      #out::placeholder {
+        color: #93a6bf;
+      }
+      #copy {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 8px;
+        padding: 9px 15px;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      footer {
+        margin: 15px 2px;
+      }
+      #links {
+        white-space: pre-wrap;
+        max-height: 135px;
+        overflow: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <a class="back-link" href="../../index.html">← 返回导航</a>
+      <header>
+        <b><i>&gt;_</i> DouyinLiveRecorder</b><small>● 离线可用</small>
+      </header>
+      <h1>抖音直播命令生成器</h1>
+      <p>粘贴分享文案或直播链接，自动生成 PowerShell 追加命令。</p>
+      <section>
+        <div class="row">
+          <label for="src"><b>分享内容</b></label>
+          <div>
+            <button id="demo">填入示例</button><button id="clear">清空</button>
+          </div>
+        </div>
+        <textarea
+          id="src"
+          autofocus
+          placeholder="在这里粘贴整段分享文案，支持一次输入多条…"
+        ></textarea>
+        <div id="info" role="status"></div>
+        <details id="preview" hidden>
+          <summary>查看提取的链接</summary>
+          <code id="links"></code>
+        </details>
+        <details open>
+          <summary>目标配置文件</summary>
+          <code id="path"
+            >D:\a\DouyinLiveRecorder_v4.0.7\config\URL_config.ini</code
+          >
+        </details>
+        <article>
+          <div class="row">
+            <b>PowerShell</b><button id="copy" disabled>复制命令</button>
+          </div>
+          <textarea
+            id="out"
+            aria-label="生成的命令"
+            readonly
+            spellcheck="false"
+            placeholder="识别到链接后，命令将显示在这里…"
+          ></textarea>
+        </article>
+      </section>
+      <footer>
+        复制后在 Windows PowerShell
+        中粘贴并回车。命令仅追加新链接，跳过文件中已独占一行的相同链接。网页不会直接修改文件。
+      </footer>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id),
+        src = el("src"),
+        out = el("out"),
+        copy = el("copy");
+      function update() {
+        const matches =
+          src.value.match(
+            /https?:\/\/(?:v\.douyin\.com\/[a-z0-9_-]+\/?|live\.douyin\.com\/\d+\/?)(?![\w/-])/gi,
+          ) || [];
+        const urls = [...new Set(matches)];
+        el("info").textContent = urls.length
+          ? "已提取 " +
+            urls.length +
+            " 条链接，已去除 " +
+            (matches.length - urls.length) +
+            " 条重复项"
+          : src.value.trim()
+            ? "未识别到链接，请检查分享文案。"
+            : "支持 v.douyin.com 短链接和 live.douyin.com 数字直播间链接";
+        el("preview").hidden = !urls.length;
+        el("links").textContent = urls.join("\n");
+        copy.disabled = !urls.length;
+        copy.textContent = "复制命令";
+        out.value = urls.length
+          ? "& { $ErrorActionPreference='Stop'; $p='" +
+            el("path").textContent +
+            "'; $s=[IO.File]::ReadAllText($p); $old=$s -split '\\r?\\n'; $new=@(@('" +
+            urls.join("','") +
+            "') | Where-Object { $old -cnotcontains $_ }); if ($new.Count) { $nl=[Environment]::NewLine; $prefix=if ($s -and !$s.EndsWith([string][char]10)) { $nl }; [IO.File]::AppendAllText($p, ($prefix + ($new -join $nl) + $nl)) }; Write-Host ('新增链接数 ' + $new.Count) }"
+          : "";
+      }
+      src.oninput = update;
+      el("clear").onclick = () => {
+        src.value = "";
+        update();
+        src.focus();
+      };
+      el("demo").onclick = () => {
+        src.value =
+          "7- #在抖音，记录美好生活#【失业程序员的救赎】正在直播，来和我一起支持Ta吧。复制下方链接，打开【抖音】，直接观看直播！ https://v.douyin.com/nbniOAhsYZs/ 3@3.com :3pm";
+        update();
+      };
+      copy.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(out.value);
+        } catch {
+          out.select();
+          if (!document.execCommand("copy")) {
+            copy.textContent = "请按 Ctrl+C";
+            return;
+          }
+        }
+        copy.textContent = "已复制 ✓";
+      };
+      update();
+    </script>
+    <div id="gwozai-components"></div>
+    <script src="../../js/components.js"></script>
+  </body>
+</html>
