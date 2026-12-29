@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PowerShell 命令手册 - Gwozai工具导航</title>
-<meta name="description" content="Windows 系统、端口、MySQL、npm、Python、Conda 和链接处理命令">
+<meta name="description" content="Windows 系统、端口、MySQL 安装、Java 环境配置、npm、Python、Conda 和链接处理命令">
 <style>
 :root{
   --ink:#192542;
@@ -87,6 +87,8 @@ aside{justify-content:center;margin-top:24px}
 .categories svg{width:20px;height:20px}
 #search{margin-left:auto;background:white;width:min(36%,360px);border-radius:12px}
 .group{margin-bottom:26px}
+.group iframe{display:block;width:100%;min-height:360px;border:0;border-radius:14px}
+.group p a{color:var(--accent);text-decoration:underline}
 h2{margin-top:0}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:none;box-shadow:none;border:0;overflow:visible}
 .grid .shortcut{background:white;border:1px solid var(--line);border-radius:12px;min-width:0;--pad:16px}
@@ -242,6 +244,16 @@ h2{margin-top:0}
 <p>需要 MySQL 客户端。请核对示例路径和服务名，管理服务时使用管理员 PowerShell。</p>
 
 <article class="grid"></article>
+</div>
+<div class="group" id="mysqlSetup" data-label="MySQL 安装" hidden>
+<h2>MySQL 安装配置</h2>
+<p>生成 my.ini 配置文件，查看安装步骤和常见问题。 <a href="mysql-setup.html" target="_blank" rel="noopener">单独打开 ↗</a></p>
+<iframe title="MySQL 安装配置工具"></iframe>
+</div>
+<div class="group" id="java" data-label="Java 环境" hidden>
+<h2>Java 环境变量配置</h2>
+<p>填写 JDK、Maven 等路径，生成设置 JAVA_HOME 和 PATH 的 PowerShell 脚本。 <a href="java_powershell.html" target="_blank" rel="noopener">单独打开 ↗</a></p>
+<iframe title="Java 环境变量配置工具"></iframe>
 </div>
 <div class="group" id="npm" data-label="Node.js" hidden>
 <h2>Node.js 与 npm</h2>
@@ -960,6 +972,8 @@ const glyphs={
   files:'M2 6V4h8l2 3h10v13H2zM2 10h20',
   ports:'M9 3h6v6H9zM3 16h6v5H3zM15 16h6v5h-6zM12 9v4m-6 3v-3h12v3',
   mysql:'M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',
+  mysqlSetup:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  java:'M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h2a3 3 0 0 1 0 6h-2M8 6V3m5 3V3',
   npm:'M12 2l9 5v10l-9 5-9-5V7zM9 15V9l6 6V9',
   python:'M8 7l-5 5 5 5m8-10 5 5-5 5M14 4l-4 16',
   conda:'M20 8a9 9 0 1 0 0 8M15 8h5V3M9 12h6',
@@ -994,6 +1008,22 @@ for(const group of groups){
     entries.push({button,code,template})
   }
 }
+function loadTool(group){
+  const frame=group.querySelector('iframe')
+  if(!frame||frame.src)return
+  frame.onload=()=>{
+    const doc=frame.contentDocument
+    if(!doc)return
+    const style=doc.createElement('style')
+    style.textContent='.gwozai-brand,h1{display:none!important}body{margin:0;min-height:0!important}.container{padding:12px;overflow-wrap:anywhere}pre{white-space:pre-wrap}'
+    doc.head.append(style)
+    const content=doc.querySelector('.container')
+    new ResizeObserver(()=>{
+      if(content.offsetHeight)frame.style.height=content.offsetHeight+'px'
+    }).observe(content)
+  }
+  frame.src=group.querySelector('a').href
+}
 function filterGroups(){
   const words=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
   if(words.length){
@@ -1013,7 +1043,10 @@ function filterGroups(){
     const matches=row=>words.every(word=>(heading+' '+row.textContent+' '+(row.querySelector('input')?.value||'')).toLowerCase().includes(word))
     for(const row of rows)row.hidden=!matches(row)
     group.hidden=words.length?(rows.length?![...rows].some(row=>!row.hidden):!matches(group)):!selected
-    if(!group.hidden)found=true
+    if(!group.hidden){
+      found=true
+      loadTool(group)
+    }
   })
   $('empty').hidden=found
 }

@@ -57,7 +57,7 @@ def entry_for(file):
         parser = Metadata()
         parser.feed(file.read_text(encoding='utf-8-sig'))
         parser.close()
-        if parser.redirect:
+        if parser.redirect or parser.custom.get('hidden') is True:
             return None
         info = parser.custom
         title = ''.join(parser.fields['title']).strip() or ''.join(parser.fields['h1']).strip()

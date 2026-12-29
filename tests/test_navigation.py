@@ -46,6 +46,11 @@ class NavigationTest(unittest.TestCase):
         self.assertNotIn('curl-notepad.html', tools)
         self.assertEqual([item['file'] for item in catalog['api']], ['curl-notepad.html'])
 
+    def test_embedded_tools(self):
+        for name in ('mysql-setup.html', 'java_powershell.html'):
+            self.assertIsNone(entry_for(Path('tools/dev') / name))
+        self.assertEqual(entry_for(Path('tools/dev/links.html'))['file'], 'links.html')
+
     def test_bad_url(self):
         file = self.dev / 'bad.link.json'
         file.write_text('{"title":"Link","url":"javascript:void(0)"}')
